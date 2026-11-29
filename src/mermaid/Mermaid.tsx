@@ -5,7 +5,8 @@ import { fillFor } from './geometry';
 import { Defs } from './parts/Defs';
 import { HairBack, HairFront } from './parts/Hair';
 import { Tail, Sash } from './parts/Tail';
-import { Torso, ShellTop, Head } from './parts/Body';
+import { Torso, Head } from './parts/Body';
+import { Top } from './parts/Top';
 import { Face } from './parts/Face';
 import { Accessory, Pet, Twinkles, Wisps, Zzz } from './parts/Extras';
 import { wearArt } from '../town/items';
@@ -21,15 +22,24 @@ type Props = {
   still?: boolean;
   /** Pretend outfit pieces from the Boutique (hat, glasses, necklace, fins). */
   wear?: Partial<Record<'hat' | 'glasses' | 'necklace' | 'fins', string>>;
+  /** Zoom in on part of her (Dress Up option pictures). */
+  viewBox?: string;
+};
+
+/** Body sizes: the head and the body scale separately around the neck (100,150). */
+const SIZE: Record<string, { head: string; body: string }> = {
+  kid: { head: '', body: '' },
+  baby: { head: 'translate(100 150) scale(1.12) translate(-100 -150)', body: 'translate(100 150) scale(0.66) translate(-100 -150)' },
+  grownup: { head: 'translate(100 150) scale(0.84) translate(-100 -150)', body: 'translate(100 150) scale(1 1.24) translate(-100 -150)' },
 };
 
 /** Where each outfit piece sits on her (centre x, centre y, size) in the 200×330 drawing. */
 const WEAR_AT = { fins: [100, 306, 110], necklace: [100, 170, 64], glasses: [100, 106, 100], hat: [100, 32, 130] } as const;
 
-function Worn({ wear }: { wear: NonNullable<Props['wear']> }) {
+function Worn({ wear, slots }: { wear: NonNullable<Props['wear']>; slots: (keyof typeof WEAR_AT)[] }) {
   return (
     <>
-      {(Object.keys(WEAR_AT) as (keyof typeof WEAR_AT)[]).map((slot) => {
+      {slots.map((slot) => {
         const kind = wear[slot];
         const Draw = kind ? wearArt(kind) : undefined;
         if (!Draw) return null;
@@ -41,27 +51,36 @@ function Worn({ wear }: { wear: NonNullable<Props['wear']> }) {
 }
 
 /** The mermaid, drawn in layers from back to front. */
-export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear }: Props) {
+export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear, viewBox }: Props) {
   const uid = useId().replace(/:/g, '');
   const r = resolveLook(look, twin);
   const hair = fillFor(r.hair, uid), tail = fillFor(r.tail, uid);
   const hairSheen = tier >= 2 && r.hairStyle !== 1 ? `url(#sh${uid})` : undefined;
 
+  const sz = SIZE[r.size] ?? SIZE.kid;
+  // What she has on: Dress Up choices, with any pretend town outfit on top.
+  const worn = twin ? {} : { hat: wear?.hat ?? r.hat, glasses: wear?.glasses ?? r.glasses, necklace: wear?.necklace ?? r.necklace, fins: wear?.fins ?? r.fins };
+
   return (
-    <svg className="mm" viewBox="0 0 200 330" aria-hidden="true">
+    <svg className="mm" viewBox={viewBox ?? '0 0 200 330'} aria-hidden="true">
       <Defs uid={uid} />
       <g className={still ? '' : 'float'}>
         {twin && <Wisps />}
-        <HairBack style={r.hairStyle} fill={hair} />
-        <g className={still ? '' : 'tailSwish'}><Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} /></g>
-        <Torso skin={r.skin} />
-        <Sash />
-        <ShellTop fill={tail} />
-        <Head skin={r.skin} />
-        <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} />
-        <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
-        <Accessory index={r.acc} twin={twin} />
-        {wear && !twin && <Worn wear={wear} />}
+        <g transform={sz.head}><HairBack style={r.hairStyle} fill={hair} /></g>
+        <g transform={sz.body}>
+          <g className={still ? '' : 'tailSwish'}><Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} /></g>
+          <Torso skin={r.skin} />
+          <Top kind={r.top} color={r.topColor} tail={tail} />
+          <Sash />
+          <Worn wear={worn} slots={['fins', 'necklace']} />
+        </g>
+        <g transform={sz.head}>
+          <Head skin={r.skin} />
+          <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
+          <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
+          <Accessory index={r.acc} twin={twin} />
+          <Worn wear={worn} slots={['glasses', 'hat']} />
+        </g>
         <Pet emoji={r.pet} />
         {!twin && <Twinkles tier={tier} />}
         {sleeping && <Zzz />}

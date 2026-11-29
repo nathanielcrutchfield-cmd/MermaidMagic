@@ -38,9 +38,13 @@ export function flipIndex(len: number, i: number) {
 
 /** Colours and style indexes the drawing needs, for the mermaid or her twin. */
 export type Resolved = {
-  skin: string; hair: string; tail: string; eye: string;
+  skin: string; hair: string; tail: string; eye: string; lip: string; topColor: string;
   hairStyle: number; tailStyle: number; eyes: number; acc: number; pet: string;
+  size: string; brows: string; cheeks: string; mouth: string; top: string;
+  hat?: string; glasses?: string; necklace?: string; fins?: string;
 };
+
+const wornOrNone = (v: string) => (v === 'none' ? undefined : v);
 
 export function resolveLook(look: Look, twin = false): Resolved {
   const val = (k: keyof Look) => findOption(k, look[k]).option.value;
@@ -48,15 +52,27 @@ export function resolveLook(look: Look, twin = false): Resolved {
   const len = (k: keyof Look) => CATEGORIES[k].options.length;
   const flip = (k: keyof Look) => (twin ? flipIndex(len(k), idx(k)) : idx(k));
   const col = (k: keyof Look) => (twin ? opposite(val(k)) : val(k));
+  const topIdx = flip('top');
   return {
-    skin: val('skin'), // twins share skin
+    skin: val('skin'), // twins share skin and size
+    size: val('size'),
     hair: col('hairColor'),
     tail: col('tailColor'),
     eye: col('eyeColor'),
+    topColor: col('topColor'),
+    lip: twin ? '#5a2a4a' : val('lipColor'),
     hairStyle: flip('hairStyle'),
     tailStyle: flip('tailStyle'),
     eyes: idx('eyes'),
     acc: idx('acc'),
+    brows: twin ? 'angry' : val('brows'),
+    cheeks: twin ? 'none' : val('cheeks'),
+    mouth: twin ? 'smirk' : val('mouth'),
+    top: CATEGORIES.top.options[topIdx].value,
     pet: twin ? (idx('pet') > 0 ? '🦈' : '') : val('pet'),
+    hat: twin ? undefined : wornOrNone(val('hat')),
+    glasses: twin ? undefined : wornOrNone(val('glasses')),
+    necklace: twin ? undefined : wornOrNone(val('necklace')),
+    fins: twin ? undefined : wornOrNone(val('fins')),
   };
 }

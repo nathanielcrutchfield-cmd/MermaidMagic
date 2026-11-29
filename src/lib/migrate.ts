@@ -1,5 +1,6 @@
 // Upgrades saved games from older versions. One step per version; never lose progress.
 import { SCHEMA_VERSION, type GameState } from './game';
+import { completeLook } from '../content/cosmetics';
 
 type Old = Record<string, unknown>;
 
@@ -11,6 +12,8 @@ export function migrate(saved: Old, from: number): GameState {
     s.lastWelcomeDay = '';
     delete s.introSeen;
   }
+  // v2 → v3 (and every later version): new Dress Up categories get their default.
+  s.look = completeLook(s.look as never);
   s.schemaVersion = SCHEMA_VERSION;
   return s as unknown as GameState;
 }

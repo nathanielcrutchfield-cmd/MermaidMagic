@@ -1,58 +1,124 @@
+// Dress Up: a dressing room. Left: the mermaid on a stand. Right: categories, colours and picture options.
+import { useState } from 'react';
 import { useGame } from '../store';
-import { CATEGORIES, CATEGORY_IDS, type CategoryId, type Option } from '../content/cosmetics';
+import { CATEGORIES, CATEGORY_IDS, type CategoryId, type Look, type Option, type Preview } from '../content/cosmetics';
 import { isOwned, pickOption, tierIndex } from '../lib/game';
 import { chime, say } from '../lib/sound';
 import { confetti } from '../ui/effects';
 import { useUI } from '../ui/uiStore';
 import { Mermaid } from '../mermaid/Mermaid';
+import { OUT, ol } from '../mermaid/style';
 
-const RAINBOW_SWATCH = 'linear-gradient(#FFB3C7,#FFE4A8,#B8F2C2,#A8D4F5,#D3B8F5)';
+/** Which part of her each option picture zooms in on (in her 200×330 drawing). */
+const ZOOM: Record<Preview, string> = {
+  full: '-20 -10 240 350', face: '48 72 104 76', head: '8 -12 184 184', body: '54 138 92 84',
+  tail: '10 170 180 165', neck: '62 138 76 62', fins: '30 258 140 84',
+};
+const RAINBOW = 'linear-gradient(#FFB3C7,#FFE4A8,#B8F2C2,#A8D4F5,#D3B8F5)';
+const MAIN = CATEGORY_IDS.filter((k) => !(CATEGORIES[k] as { paired?: boolean }).paired);
 
-function OptionFace({ cat, o }: { cat: CategoryId; o: Option }) {
-  const type = CATEGORIES[cat].type;
-  if (type === 'color') return <div className="sw" style={{ background: o.value === 'rainbow' ? RAINBOW_SWATCH : o.value }} />;
-  if (type === 'pet') return o.value ? <span className="pe">{o.value}</span> : <>None</>;
-  return <>{o.label}</>;
+function Room() {
+  return (
+    <svg className="drRoom" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="700" fill="#bfeaf3" />
+      <path d="M90 470 V170 C90 80 270 80 270 170 V470 Z" fill="#5ec8e8" stroke={OUT} strokeWidth="4" />
+      <path d="M180 100 V470 M90 300 H270" stroke="#e8f8ff" strokeWidth="10" />
+      <path d="M90 470 V170 C90 80 270 80 270 170 V470 Z" fill="none" stroke="#e8f8ff" strokeWidth="12" />
+      <path d="M120 470 C110 420 130 400 122 360 M240 470 C250 420 232 400 244 370" stroke="#3fb57a" strokeWidth="10" strokeLinecap="round" fill="none" />
+      <rect x="400" y="150" width="130" height="320" rx="65" fill="#ffd84d" {...ol} />
+      <rect x="414" y="164" width="102" height="292" rx="51" fill="#e8f8ff" {...ol} />
+      <path d="M430 240 C436 210 450 196 466 190" stroke="#fff" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <rect y="500" width="600" height="200" fill="#9fd8e6" />
+      <path d="M0 500 H600" stroke={OUT} strokeWidth="3" />
+      <ellipse cx="300" cy="610" rx="170" ry="36" fill="#e8f8ff" {...ol} />
+      <ellipse cx="300" cy="600" rx="150" ry="26" fill="#fff" />
+    </svg>
+  );
+}
+
+function OptionTile({ cat, o, look, sel, owned }: { cat: CategoryId; o: Option; look: Look; sel: boolean; owned: boolean }) {
+  const C = CATEGORIES[cat];
+  let face: JSX.Element;
+  if (C.type === 'color') face = <div className="sw" style={{ background: o.value === 'rainbow' ? RAINBOW : o.value }} />;
+  else if (C.type === 'pet') face = o.value ? <span className="pe">{o.value}</span> : <span className="none">∅</span>;
+  else face = <div className="optPic"><Mermaid look={{ ...look, [cat]: o.id }} viewBox={ZOOM[(C as { preview?: Preview }).preview ?? 'full']} still /></div>;
+  return (
+    <>
+      {face}
+      {C.type !== 'color' && <div className="optLabel">{o.label}</div>}
+      {!owned && <div className="lk">🔒 {o.cost}🐚</div>}
+      {sel && <div className="tick">✓</div>}
+    </>
+  );
 }
 
 export function DressUp() {
-  const cat = useUI((s) => s.dressCat);
+  const [cat, setCat] = useState<CategoryId>('eyes');
+  const [past, setPast] = useState<Look[]>([]);
+  const [future, setFuture] = useState<Look[]>([]);
   const setUI = useUI((s) => s.set);
   const g = useGame();
   const C = CATEGORIES[cat];
+  const pairId = (C as { pair?: CategoryId }).pair;
 
-  const pick = (o: Option) => {
-    const r = pickOption(g, cat, o.id);
-    if (r.kind === 'tooPoor') return say(`You need ${r.missing} more shells. Do chores to earn shells!`);
+  const pick = (k: CategoryId, o: Option) => {
+    const before = g.look;
+    const r = pickOption(g, k, o.id);
+    if (r.kind === 'tooPoor') return say(`${o.label} costs ${o.cost} shells. You need ${r.missing} more. Do chores to earn shells!`);
+    if (r.state.look[k] === before[k]) return;
     g.apply(() => r.state);
-    if (r.kind === 'bought') { chime(4); confetti(); say('You unlocked it!'); return; }
+    setPast((p) => [...p.slice(-30), before]); setFuture([]);
+    if (r.kind === 'bought') { chime(4); confetti(); say(`You unlocked ${o.label}!`); return; }
     chime(1);
-    if (C.type === 'style' && o.id !== 'none') say(o.label);
+    if (CATEGORIES[k].type !== 'color') say(o.label);
   };
 
+  const undo = () => {
+    const prev = past[past.length - 1];
+    if (!prev) return;
+    setFuture((f) => [g.look, ...f]); setPast((p) => p.slice(0, -1));
+    g.apply((s) => ({ ...s, look: prev })); chime(1);
+  };
+  const redo = () => {
+    const next = future[0];
+    if (!next) return;
+    setPast((p) => [...p, g.look]); setFuture((f) => f.slice(1));
+    g.apply((s) => ({ ...s, look: next })); chime(1);
+  };
+
+  const grid = (k: CategoryId, className: string) => (
+    <div className={className}>
+      {(CATEGORIES[k].options as Option[]).map((o) => (
+        <button key={o.id} className={`drOpt ${g.look[k] === o.id ? 'sel' : ''}`} onClick={() => pick(k, o)} aria-label={o.label}>
+          <OptionTile cat={k} o={o} look={g.look} sel={g.look[k] === o.id} owned={isOwned(g, k, o.id)} />
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="dress">
-      <div className="preview">
-        <div className="stage"><Mermaid look={g.look} tier={tierIndex(g.sparkle)} /></div>
-        <input className="nameIn" value={g.mermaidName} maxLength={14} aria-label="Mermaid name"
+    <div className="dressRoom">
+      <div className="drStage">
+        <Room />
+        <div className="drMermaid"><div className="swimBob"><Mermaid look={g.look} tier={tierIndex(g.sparkle)} /></div></div>
+        <input className="nameIn drName" value={g.mermaidName} maxLength={14} aria-label="Mermaid name"
           onChange={(e) => g.apply((s) => ({ ...s, mermaidName: e.target.value.slice(0, 14) }))} />
+        <div className="drButtons">
+          <button className="drDone" aria-label="Done" onClick={() => { chime(3); say('Looking fabulous!'); setUI({ tab: 'home' }); }}>✓</button>
+          <button className="drRound" aria-label="Undo" disabled={!past.length} onClick={undo}>↶</button>
+          <button className="drRound" aria-label="Redo" disabled={!future.length} onClick={redo}>↷</button>
+        </div>
       </div>
-      <div>
-        <div className="cats">
-          {CATEGORY_IDS.map((k) => (
-            <button key={k} className={`cat ${k === cat ? 'on' : ''}`} onClick={() => { setUI({ dressCat: k }); say(CATEGORIES[k].label); }}>
+      <div className={`drPanel ${pairId ? 'withColors' : ''}`}>
+        <div className="drCats">
+          {MAIN.map((k) => (
+            <button key={k} className={`drCat ${k === cat ? 'on' : ''}`} onClick={() => { setCat(k); say(CATEGORIES[k].label); }} aria-label={CATEGORIES[k].label}>
               <span>{CATEGORIES[k].icon}</span>{CATEGORIES[k].label}
             </button>
           ))}
         </div>
-        <div className="opts">
-          {C.options.map((o: Option) => (
-            <button key={o.id} className={`opt ${g.look[cat] === o.id ? 'sel' : ''}`} onClick={() => pick(o)} aria-label={o.label}>
-              <OptionFace cat={cat} o={o} />
-              {!isOwned(g, cat, o.id) && <div className="lk">🔒 {o.cost} 🐚</div>}
-            </button>
-          ))}
-        </div>
+        {pairId && grid(pairId, 'drColors')}
+        {grid(cat, `drOpts ${C.type === 'color' ? 'colors' : ''}`)}
       </div>
     </div>
   );

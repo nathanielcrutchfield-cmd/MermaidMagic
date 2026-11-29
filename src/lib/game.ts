@@ -4,7 +4,7 @@ import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type L
 import { defaultChores, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {

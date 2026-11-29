@@ -1,10 +1,19 @@
 import { star } from '../geometry';
 import { OUT } from '../style';
 
-// Eye style index: 0 Round, 1 Sparkly, 2 Happy, 3 Big.
+// Eye style index: 0 Round, 1 Sparkly, 2 Happy, 3 Big, 4 Long Lashes, 5 Wink, 6 Starry, 7 Sleepy.
 type EyeProps = { cx: number; cy: number; right: boolean; style: number; color: string; skin: string; twin: boolean; sleeping: boolean };
 
 const LASH = { fill: 'none', stroke: OUT, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+function ClosedEye({ cx, cy, s }: { cx: number; cy: number; s: number }) {
+  return (
+    <>
+      <path d={`M${cx - 12} ${cy + 5} Q${cx} ${cy - 10} ${cx + 12} ${cy + 5}`} {...LASH} strokeWidth="4" />
+      <path d={`M${cx + s * 11} ${cy + 1} l${s * 5} -4`} {...LASH} strokeWidth="2.6" />
+    </>
+  );
+}
 
 function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
   const s = right ? 1 : -1; // outer corner direction
@@ -16,22 +25,17 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
       </>
     );
   }
-  if (style === 2 && !twin) {
-    return (
-      <>
-        <path d={`M${cx - 12} ${cy + 5} Q${cx} ${cy - 10} ${cx + 12} ${cy + 5}`} {...LASH} strokeWidth="4" />
-        <path d={`M${cx + s * 11} ${cy + 1} l${s * 5} -4`} {...LASH} strokeWidth="2.6" />
-      </>
-    );
-  }
-  const big = style === 3;
+  if (!twin && (style === 2 || (style === 5 && right))) return <ClosedEye cx={cx} cy={cy} s={s} />;
+  const big = style === 3 || style === 6;
   const rx = big ? 15 : 13.5, ry = big ? 18 : 16, ir = big ? 12.5 : 11;
   return (
     <>
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" stroke={OUT} strokeWidth="2" />
       <circle cx={cx} cy={cy + 2} r={ir} fill={color} />
       <ellipse cx={cx} cy={cy + 7} rx={ir * 0.75} ry={ir * 0.45} fill="#fff" opacity=".28" />
-      <circle cx={cx} cy={cy + 2} r={ir * 0.45} fill="#1d0e26" />
+      {style === 6 && !twin
+        ? <path d={star(cx, cy + 2, ir * 0.62, ir * 0.27)} fill="#1d0e26" />
+        : <circle cx={cx} cy={cy + 2} r={ir * 0.45} fill="#1d0e26" />}
       {style === 1 && !twin ? (
         <>
           <path d={star(cx + 4.5, cy - 3, 5.5, 2.2)} fill="#fff" />
@@ -50,39 +54,95 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
           <path d={`M${cx - 17} ${cy - 20} L${cx + 17} ${cy - 20} L${cx + 17} ${cy - (right ? 6 : -2)} L${cx - 17} ${cy - (right ? -2 : 6)} Z`} fill={skin} />
           <path d={`M${cx - 15} ${cy - (right ? -2 : 6)} L${cx + 15} ${cy - (right ? 6 : -2)}`} {...LASH} strokeWidth="4" />
         </>
+      ) : style === 7 ? (
+        <>
+          {/* sleepy: soft lid over the top third */}
+          <path d={`M${cx - rx - 2} ${cy - ry - 4} H${cx + rx + 2} V${cy - 5} C${cx + 8} ${cy - 1} ${cx - 8} ${cy - 1} ${cx - rx - 2} ${cy - 5} Z`} fill={skin} />
+          <path d={`M${cx - rx} ${cy - 5} C${cx - 8} ${cy - 1} ${cx + 8} ${cy - 1} ${cx + rx} ${cy - 5}`} {...LASH} strokeWidth="3.6" />
+          <path d={`M${cx + s * rx} ${cy - 5} l${s * 6} -2`} {...LASH} strokeWidth="2.4" />
+        </>
       ) : (
         <>
           <path d={`M${cx - rx - 1} ${cy - 2} C${cx - rx + 2} ${cy - ry - 2} ${cx + rx - 2} ${cy - ry - 2} ${cx + rx + 1} ${cy - 4}`} {...LASH} strokeWidth="3.8" />
           <path d={`M${cx + s * (rx - 1)} ${cy - 8} l${s * 6} -5 M${cx + s * (rx + 1)} ${cy - 3} l${s * 6} -2`} {...LASH} strokeWidth="2.4" />
+          {style === 4 && <path d={`M${cx + s * (rx - 5)} ${cy - 13} l${s * 5} -8 M${cx} ${cy - ry - 1} l${s * 1} -8 M${cx - s * 6} ${cy - ry} l${-s * 2} -7`} {...LASH} strokeWidth="2.4" />}
         </>
       )}
     </>
   );
 }
 
-export function Face(p: { style: number; color: string; skin: string; twin: boolean; sleeping: boolean }) {
+function Brows({ kind }: { kind: string }) {
+  switch (kind) {
+    case 'angry': return <path d="M60 82 L92 92 M140 82 L108 92" {...LASH} strokeWidth="4" />;
+    case 'thick': return <path d="M63 84 Q76 77 89 82 M137 84 Q124 77 111 82" {...LASH} strokeWidth="5" strokeOpacity=".75" />;
+    case 'arched': return <path d="M64 86 Q72 74 88 80 M136 86 Q128 74 112 80" {...LASH} strokeWidth="2.8" strokeOpacity=".65" />;
+    case 'straight': return <path d="M65 82 L88 81 M135 82 L112 81" {...LASH} strokeWidth="3.4" strokeOpacity=".65" />;
+    case 'none': return null;
+    default: return <path d="M64 84 Q76 78 88 83 M136 84 Q124 78 112 83" {...LASH} strokeWidth="2.6" strokeOpacity=".6" />;
+  }
+}
+
+function Heart({ x, y, r }: { x: number; y: number; r: number }) {
+  return <path d={`M${x} ${y + r} C${x - r * 1.6} ${y} ${x - r} ${y - r} ${x} ${y - r * 0.3} C${x + r} ${y - r} ${x + r * 1.6} ${y} ${x} ${y + r} Z`} fill="#ff6f9f" />;
+}
+
+function Cheeks({ kind, twin }: { kind: string; twin: boolean }) {
+  const pts: [number, number][] = [[62, 128], [138, 128]];
+  switch (kind) {
+    case 'none': return twin ? <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="10" ry="6" fill="#ff7f9f" opacity=".15" />)}</> : null;
+    case 'rosy': return <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="14" ry="9" fill="#ff6f8f" opacity=".5" />)}</>;
+    case 'freckles': return (
+      <>
+        {pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="10" ry="6" fill="#ff7f9f" opacity=".3" />)}
+        {pts.flatMap(([x, y]) => [[-6, -3], [0, 1], [6, -2], [-3, 5], [4, 5]].map(([dx, dy], i) => <circle key={`${x}${i}`} cx={x + dx} cy={y + dy} r="1.4" fill="#a0603c" />))}
+      </>
+    );
+    case 'hearts': return <>{pts.map(([x, y]) => <Heart key={x} x={x} y={y} r={6} />)}</>;
+    case 'stars': return <>{pts.map(([x, y]) => <path key={x} d={star(x, y, 7, 3)} fill="#ffd84d" stroke={OUT} strokeWidth="1" />)}</>;
+    default: return <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="10" ry="6" fill="#ff7f9f" opacity=".45" />)}</>;
+  }
+}
+
+function Mouth({ kind, lip, sleeping }: { kind: string; lip: string; sleeping: boolean }) {
+  if (kind === 'smirk') return <path d="M90 134 Q103 138 112 127" {...LASH} strokeWidth="3" />;
+  if (sleeping) return <path d="M93 132 Q100 137 107 132" fill="none" stroke={lip} strokeWidth="2.8" strokeLinecap="round" />;
+  const mouthFill = '#8a2a4c';
+  switch (kind) {
+    case 'grin': return (
+      <>
+        <path d="M84 127 Q100 150 116 127 Q100 131 84 127 Z" fill={mouthFill} stroke={lip} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M88 129 Q100 133 112 129 L111 133 Q100 136 89 133 Z" fill="#fff" />
+      </>
+    );
+    case 'cute': return <path d="M93 131 Q100 138 107 131" fill="none" stroke={lip} strokeWidth="3.2" strokeLinecap="round" />;
+    case 'cat': return <path d="M90 130 Q95 136 100 131 Q105 136 110 130" fill="none" stroke={lip} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />;
+    case 'o': return <ellipse cx="100" cy="133" rx="5" ry="6" fill={mouthFill} stroke={lip} strokeWidth="2.6" />;
+    case 'tongue': return (
+      <>
+        <path d="M88 129 Q100 142 112 129 Q100 133 88 129 Z" fill={mouthFill} stroke={lip} strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M100 134 C98 144 110 146 108 134 Z" fill="#ff8fab" stroke={OUT} strokeWidth="1.6" />
+      </>
+    );
+    default: return (
+      <>
+        <path d="M88 129 Q100 146 112 129 Q100 133 88 129 Z" fill={mouthFill} stroke={lip} strokeWidth="2.4" strokeLinejoin="round" />
+        <ellipse cx="100" cy="138" rx="5.5" ry="2.6" fill="#ff8fab" />
+      </>
+    );
+  }
+}
+
+export function Face(p: { style: number; color: string; skin: string; twin: boolean; sleeping: boolean; brows?: string; cheeks?: string; mouth?: string; lip?: string }) {
+  const { brows = 'soft', cheeks = 'blush', mouth = 'smile', lip = '#D0587A', ...eye } = p;
   return (
     <>
-      {p.twin ? (
-        <path d="M60 82 L92 92 M140 82 L108 92" {...LASH} strokeWidth="4" />
-      ) : (
-        <path d="M64 84 Q76 78 88 83 M136 84 Q124 78 112 83" {...LASH} strokeWidth="2.6" strokeOpacity=".6" />
-      )}
-      <Eye cx={76} cy={106} right={false} {...p} />
-      <Eye cx={124} cy={106} right {...p} />
-      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff7f9f" opacity={p.twin ? 0.15 : 0.45} />
-      <ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff7f9f" opacity={p.twin ? 0.15 : 0.45} />
+      <Brows kind={p.twin ? 'angry' : brows} />
+      <Eye cx={76} cy={106} right={false} {...eye} />
+      <Eye cx={124} cy={106} right {...eye} />
+      <Cheeks kind={p.twin ? 'none' : cheeks} twin={p.twin} />
       <path d="M98 120 q2 2.5 4 0" {...LASH} strokeWidth="2" strokeOpacity=".5" />
-      {p.twin ? (
-        <path d="M90 134 Q103 138 112 127" {...LASH} strokeWidth="3" />
-      ) : p.sleeping ? (
-        <path d="M93 132 Q100 137 107 132" {...LASH} strokeWidth="2.8" />
-      ) : (
-        <>
-          <path d="M88 129 Q100 146 112 129 Q100 133 88 129 Z" fill="#8a2a4c" stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
-          <ellipse cx="100" cy="138" rx="5.5" ry="2.6" fill="#ff8fab" />
-        </>
-      )}
+      <Mouth kind={p.twin ? 'smirk' : mouth} lip={lip} sleeping={p.sleeping} />
     </>
   );
 }

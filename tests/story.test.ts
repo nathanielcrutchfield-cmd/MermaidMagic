@@ -69,7 +69,7 @@ describe('save upgrade v1 → v2', () => {
     const v1 = { ...G.freshState(DAY), introSeen: true, shells: 40, sparkle: 7, rescued: ['f0'] } as Record<string, unknown>;
     delete v1.seenBeats; delete v1.lastWelcomeDay;
     const s = migrate(v1, 1);
-    expect(s).toMatchObject({ shells: 40, sparkle: 7, rescued: ['f0'], seenBeats: ['intro'], schemaVersion: 2 });
+    expect(s).toMatchObject({ shells: 40, sparkle: 7, rescued: ['f0'], seenBeats: ['intro'], schemaVersion: 3 });
     expect('introSeen' in s).toBe(false);
     // She will now see the story moments she earned before the update (but not the intro again).
     expect(ids(newPages(s))).toEqual(['first-sparkle', 'tier-shimmer', 'rescue:f0']);

@@ -1,7 +1,7 @@
 import { SHINE, ol } from '../style';
 
 // Hair is two layers: behind the head and in front (bangs).
-// Style index: 0 Long, 1 Curly, 2 Pigtails, 3 Bob, 4 Space Buns, 5 Mega Waves.
+// Style index: 0 Long, 1 Curly, 2 Pigtails, 3 Bob, 4 Space Buns, 5 Mega Waves, 6 Ponytail, 7 Braids.
 
 const CAP = 'M34 104 C26 52 64 24 100 24 C136 24 174 52 166 104 Z';
 const LONG = 'M38 98 C26 44 68 22 100 22 C132 22 174 44 162 98 C170 142 172 192 160 230 C150 238 136 226 126 232 C112 240 88 240 74 232 C64 226 50 238 40 230 C28 192 30 142 38 98 Z';
@@ -55,6 +55,17 @@ export function HairBack({ style, fill }: { style: number; fill: string }) {
           <path d={CAP} fill={fill} {...ol} />
         </>
       );
+    case 6:
+      return (
+        <>
+          <path d="M120 40 C170 30 186 90 176 150 C170 190 150 210 146 222 C134 200 150 170 150 140 C150 100 138 70 116 60 Z" fill={fill} {...ol} />
+          <path d="M160 80 C168 110 166 150 154 184" {...SHINE} strokeWidth="4" />
+          <path d={CAP} fill={fill} {...ol} />
+          <circle cx="124" cy="44" r="9" fill="#ff6fae" {...ol} />
+        </>
+      );
+    case 7:
+      return <path d={CAP} fill={fill} {...ol} />;
     case 5:
       return (
         <>
@@ -83,6 +94,7 @@ export function HairFront({ style, fill, sheen }: { style: number; fill: string;
   }
   const d = style === 3 ? BOB_BANGS : BANGS;
   const locks = style === 0 || style === 5;
+  const braids = style === 7;
   return (
     <>
       {locks && (
@@ -91,6 +103,12 @@ export function HairFront({ style, fill, sheen }: { style: number; fill: string;
           <path d={SIDE_LOCK} fill={fill} {...ol} transform="translate(200 0) scale(-1 1)" />
         </>
       )}
+      {braids && [44, 156].map((x) => (
+        <g key={x}>
+          {[118, 140, 162, 184, 206].map((y, i) => <ellipse key={y} cx={x + (i % 2 ? 2 : -2)} cy={y} rx={13 - i} ry="13" fill={fill} {...ol} />)}
+          <circle cx={x} cy="222" r="6" fill="#ff6fae" {...ol} />
+        </g>
+      ))}
       <path d={d} fill={fill} {...ol} />
       {sheen && <path d={d} fill={sheen} />}
       <Shine big={style === 3} />

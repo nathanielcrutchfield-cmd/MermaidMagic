@@ -3,7 +3,7 @@ import type { PlaceDef } from './types';
 import { CATEGORIES } from '../cosmetics';
 
 const SHELF1 = 205, SHELF2 = 365;
-const dyes = CATEGORIES.hairColor.options;
+const dyes = CATEGORIES.hairColor.options.slice(0, 9);
 const dyeX = [975, 1085, 1195, 1305, 1415, 975, 1085, 1195, 1305];
 
 export const SALON: PlaceDef = {

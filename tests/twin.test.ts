@@ -21,7 +21,7 @@ describe('evil twin', () => {
     const me = resolveLook(DEFAULT_LOOK);
     const twin = resolveLook(DEFAULT_LOOK, true);
     expect(twin.skin).toBe(me.skin);
-    expect(twin.hairStyle).toBe(5); // Long ↔ Mega Waves
+    expect(twin.hairStyle).toBe(7); // Long ↔ Braids (last in the list)
     expect(twin.tailStyle).toBe(3); // Classic ↔ Double Fins
   });
 
