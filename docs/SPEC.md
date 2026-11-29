@@ -99,33 +99,47 @@ Nate will add reference images to `design-refs/`. Approach:
 
 ---
 
-## 6. Ocean Explorer (free-play world, works offline)
+## 6. Ocean Town (free-play world, works offline)
 
-A Toca Boca / Avatar World style place where the child's mermaid swims around, taps things, and plays with no chores required. This gives kids a reason to open the app daily and gives grown-ups a way to reward extra effort.
+A Toca Boca / Avatar World style world: the mermaid swims between underwater towns and places, and every place is full of objects to tap, drag, combine and play with. No chores needed to play. (Replaces the earlier "Ocean Explorer" area list, per Nate, Nov 2026.)
 
 ### Map
-An ocean map with areas the child taps to swim to:
-1. Coral Reef — starting area. Fish to feed, anemones that wiggle, a hidden pearl.
-2. Kelp Forest — hide-and-seek with a seahorse, a treasure chest.
-3. Sunken Ship — dress-up trunk, telescope, a locked chest.
-4. Pearl Lagoon — the mermaid's home to decorate (place furniture and stickers).
-5. Ice Cave — unlocked at Glitter tier. Penguins, snowflake power.
-6. Volcano Vent — unlocked by rescuing the whole family. The twin's hideout (Chapter 2 hook).
+A scrolling ocean map with neighbourhoods ("towns"). Tap a place and the mermaid swims there.
+- **Main Street:** Café, Diner, Hair Salon, School
+- **Fun Zone:** Play Place (climbing wall, ball pit, slide), Playground (swings, seesaw), Bowling Alley
+- **Wave Park:** Bike & Skate Park (sea-bike, skateboard, scooter, ramps)
+- **Pearl Lagoon:** the mermaid's home to decorate
+- Later: Ice Cave (Glitter tier), Volcano Vent (twin's hideout, Chapter 2), more towns over time
 
-### What you can do in an area
-- Tap creatures and objects for animations, sounds, and voice lines.
-- Drag the mermaid and her pet around the scene.
-- Find 3 hidden collectibles per area (stickers for a sticker book).
-- Decorate the home in Pearl Lagoon with items bought with shells or found while exploring.
+### How places work (one engine, many places)
+Every place is a scene made of objects, defined as data in `src/content/places/`, so new places are mostly content, not new code.
+- **Tap:** object animates and makes a sound (bowling pins fall, swing swings, oven light turns on).
+- **Drag:** the mermaid, her pet, and loose objects (cups, food, balls) can be picked up and moved.
+- **Combine:** dropping one thing on another makes something new. Recipes live in data:
+  - Café: cup + coffee machine → coffee; coffee + milk → latte; add sprinkles/whipped cream; cupcakes in the oven.
+  - Diner: egg + pan on stove → fried egg; batter + griddle → pancakes; bread + toaster → toast; plate it up and serve.
+  - Hair Salon: wash, dry, cut and recolor at the salon chair; tries any style for fun, keeps only owned ones (unowned show their shell price).
+  - School: chalkboard to draw on, books that read aloud, desks, a class pet.
+  - Play Place: climbing wall (drag to climb), ball pit (balls fly up), slide.
+  - Bowling: drag/fling the ball, pins knock over and reset.
+  - Bike & Skate Park: put the mermaid on a sea-bike/skateboard/scooter and roll it over ramps.
+- **Hidden collectibles:** 3 per place (stickers for a sticker book).
+- **Seat spots:** chairs, swings, bikes snap the mermaid into a pose.
 
-### Earning in Explorer
+### Art for places
+- Same chunky-outline style as the mermaid, drawn as SVG in code so objects can animate, change state (empty cup → full cup) and recolor.
+- Backgrounds may be drawn in code or be flat images, but anything interactive is a separate piece.
+- Match the general style of Nate's reference screenshots; never copy another game's characters, logos or layouts.
+
+### Earning in Ocean Town
 - Free play earns stickers and decor items, plus a small daily treasure: up to 5 shells a day from exploring (capped, configurable).
-- "Going above and beyond" = Bonus Quests. The grown-up creates or picks a bonus (e.g. "Helped a sibling without being asked", "Read an extra book", "Kindness to a friend"). It appears in Explorer as a glowing treasure chest; it opens only after the grown-up approves it, and pays bonus shells and sparkle.
-- Why the cap: if exploring paid as much as chores, kids would skip the chores. Real-life effort always earns the most.
+- Bonus Quests: the grown-up creates or picks a bonus ("Helped a sibling without being asked"). It appears in town as a glowing treasure chest; it opens only after the grown-up approves it, and pays bonus shells and sparkle.
+- Why the cap: real-life effort always earns the most.
+- No real-money purchases anywhere, ever.
 
 ### Limits
-- Optional daily play-time limit set by the grown-up (e.g. 20 minutes). When time is up, the mermaid yawns and swims home; no hard cutoff mid-action.
-- After the bedtime routine is approved, Explorer is closed for the night.
+- Optional daily play-time limit set by the grown-up. When time is up, the mermaid yawns and swims home; no hard cutoff mid-action.
+- After the bedtime routine is approved, Ocean Town is closed for the night.
 
 ---
 
@@ -183,7 +197,7 @@ Each milestone ends with a working build Nate can open on the iPad.
 
 **M4 — New mermaid art.** Rebuild the SVG parts to match `design-refs/`, add the expanded categories, keep the twin logic working. Done when Nate signs off on the look.
 
-**M5 — Ocean Explorer.** Map + Coral Reef + Pearl Lagoon home first, then the remaining areas. Stickers, daily capped shells, Bonus Quest chests, play-time limit.
+**M5 — Ocean Town.** Place engine (tap / drag / combine / seat spots) + town map. First places: Café and Play Place. Then Diner, Hair Salon, Bowling, Bike & Skate Park, Playground, School, Pearl Lagoon home. Stickers, daily capped shells, Bonus Quest chests, play-time limit.
 
 **M6 — App Store prep.** Capacitor iOS wrap, app icon, splash screen, recorded voice lines, privacy policy page, Kids category checklist, TestFlight build.
 
