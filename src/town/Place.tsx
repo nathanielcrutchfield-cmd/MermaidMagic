@@ -8,7 +8,11 @@ import { chime, say } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
 import { ItemArt, ITEM_NAMES } from './items';
 import { SCENE_ART } from './scenes';
-import { SceneBubbles, Splash } from './Ambient';
+import { FxBurst, SceneBubbles, Splash } from './Ambient';
+import { applyEffect, changes, keepLook, tryOnCost } from '../lib/salon';
+import { CATEGORIES, findOption, type CategoryId, type Look } from '../content/cosmetics';
+import { isOwned } from '../lib/game';
+import type { Toy } from '../content/places/types';
 import { useStageScale } from './useStageScale';
 
 const W = 1600, H = 900, ITEM = 96;
@@ -37,7 +41,10 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const mermaidRef = useRef<HTMLDivElement>(null);
   const [splash, setSplash] = useState(0);
   const [hop, setHop] = useState<string | null>(null);
-  const look = useGame((s) => s.look);
+  const realLook = useGame((s) => s.look);
+  const [preview, setPreview] = useState<Look | null>(null);
+  const look = preview ?? realLook;
+  const [fx, setFx] = useState<{ n: number; x: number; y: number; kind: 'notes' | 'bubbles' | 'sparkle' } | null>(null);
   const sparkle = useGame((s) => s.sparkle);
   const lineRef = useRef(0);
 
@@ -91,7 +98,15 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const r = T.dropItem(sceneRef.current, rules, d.id, { x: d.x, y: d.y });
     setScene(r.state);
     if (r.sound) chime(SOUND[r.sound]);
-    if (r.say) say(r.say);
+    if (r.effect) {
+      const next = applyEffect(look, r.effect);
+      setPreview(next);
+      setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 60, kind: 'sparkle' });
+      const cat = (r.effect.set?.cat ?? r.effect.toggle?.cat ?? r.effect.cycle?.cat) as CategoryId;
+      const g = useGame.getState();
+      const opt = findOption(cat, next[cat]).option;
+      say(isOwned(g, cat, opt.id) ? (r.say ?? '') : `${r.say ?? ''} To keep it, you need ${opt.cost} shells.`);
+    } else if (r.say) say(r.say);
     if (r.cook) {
       const c = r.cook;
       setCooking((l) => [...l, c.itemId]);
@@ -143,6 +158,27 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     setScene(s); chime(1); if (d.say) say(d.say);
   }
 
+  function playToy(t: Toy) {
+    chime(2); say(t.say);
+    setFx({ n: Date.now(), x: t.x + t.w / 2, y: t.y + t.h / 3, kind: t.fx });
+  }
+
+  const tried = preview ? changes(realLook, preview) : [];
+  const cost = preview ? tryOnCost(useGame.getState(), preview) : 0;
+  function keep() {
+    if (!preview) return;
+    const r = keepLook(useGame.getState(), preview);
+    useGame.getState().apply(() => r.state);
+    if (r.tooPricey.length) {
+      const m = r.tooPricey[0];
+      setPreview(null);
+      say(`You need ${m.missing} more shells for the ${CATEGORIES[m.cat].label.toLowerCase()}. Do chores to earn shells!`);
+    } else {
+      setPreview(null); chime(4); say('Love it! It is your new look!');
+    }
+    setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 60, kind: 'sparkle' });
+  }
+
   const mz = rules.zones.find((z) => z.id === scene.mermaid.zone);
   const mermaidAt = drag?.id === 'mermaid' ? drag : scene.mermaid;
   const pit = rules.zones.find((z) => z.kind === 'pit');
@@ -158,6 +194,12 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             </button>
             {art.Front && <div className="layer"><art.Front /></div>}
             {rules.dispensers.map((d) => <button key={d.id} className="hit" style={{ left: d.x, top: d.y, width: d.w, height: d.h }} onClick={() => dispense(d)} aria-label={d.say} />)}
+            {(place.toys ?? []).map((t) => <button key={t.id} className="hit" style={{ left: t.x, top: t.y, width: t.w, height: t.h }} onClick={() => playToy(t)} aria-label={t.say} />)}
+            {art.mirror && (
+              <div className="mirror" style={{ left: art.mirror.x, top: art.mirror.y, width: art.mirror.w, height: art.mirror.h }}>
+                <div className="mirrorMe"><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} /></div></div>
+              </div>
+            )}
             {pit && <button className="hit" style={{ left: pit.x, top: pit.y + 220, width: pit.w, height: pit.h - 220, zIndex: 5001 }} onClick={() => { setSplash((n) => n + 1); chime(2); say('Splash!'); }} aria-label="Ball pit" />}
             {cooking.some((id) => scene.items.find((i) => i.id === id)?.station === 'oven') && <div className="ovenGlow" />}
             <SceneBubbles w={W} h={H} />
@@ -190,11 +232,18 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
 
             {art.Over && <div className="layer" style={{ zIndex: 5000 }}><art.Over /></div>}
             {splash > 0 && pit && <Splash key={splash} x={pit.x + pit.w / 2} y={pit.y + 250} />}
+            {fx && <FxBurst key={fx.n} x={fx.x} y={fx.y} kind={fx.kind} />}
             {bubble && <div className="speechBubble" style={{ left: place.npc.x + place.npc.w * 0.5, top: place.npc.y - 20 }}>{bubble}</div>}
           </div>
         </div>
       </div>
       <button className="backBtn" onClick={onExit} aria-label="Back to town">⬅</button>
+      {tried.length > 0 && (
+        <div className="keepBar">
+          <button className="keepBtn" onClick={keep}>💖 Keep it{cost ? ` · ${cost} 🐚` : ''}</button>
+          <button className="undoBtn" onClick={() => { setPreview(null); say('Back to your old look.'); }}>↩ Undo</button>
+        </div>
+      )}
       <div className="placeName">{place.name}</div>
     </div>
   );

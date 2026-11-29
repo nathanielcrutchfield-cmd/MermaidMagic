@@ -19,3 +19,15 @@ export function Splash({ x, y }: { x: number; y: number }) {
     </div>
   );
 }
+
+const FX = { notes: ['🎵', '🎶', '🎵', '✨'], bubbles: ['🫧', '🫧', '🫧', '✨'], sparkle: ['✨', '⭐', '💖', '✨'] };
+
+/** Little burst of notes / bubbles / sparkles when you tap a toy or try on a look. */
+export function FxBurst({ x, y, kind }: { x: number; y: number; kind: keyof typeof FX }) {
+  const parts = useMemo(() => Array.from({ length: 8 }, (_, i) => ({ dx: (Math.random() - 0.5) * 220, dy: -100 - Math.random() * 160, e: FX[kind][i % 4], d: Math.random() * 0.2 })), [kind]);
+  return (
+    <div className="fxBurst" style={{ left: x, top: y }}>
+      {parts.map((p, i) => <span key={i} style={{ ['--dx' as string]: `${p.dx}px`, ['--dy' as string]: `${p.dy}px`, animationDelay: `${p.d}s` }}>{p.e}</span>)}
+    </div>
+  );
+}

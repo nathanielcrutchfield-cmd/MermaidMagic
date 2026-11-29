@@ -11,6 +11,9 @@ export type Station = Rect & { id: string; kind: string; slot: Pt };
 export type ZoneKind = 'seat' | 'slide' | 'pit' | 'trampoline' | 'wall';
 export type Zone = Rect & { id: string; kind: ZoneKind; snap?: Pt; to?: Pt; path?: Pt[] };
 export type Dispenser = Rect & { id: string; spawns: string; out: Pt; max?: number; say?: string };
+/** What happens when a tool is dropped on the mermaid (salon). Applied by lib/salon.ts. */
+export type MermaidEffect = { set?: { cat: string; id: string }; toggle?: { cat: string; id: string }; cycle?: { cat: string; dir: 1 | -1 }; say?: string };
+
 export type Recipe = { station?: string; target?: string; drop: string; makes: string; time?: number; say?: string };
 
 /** A shelf, counter, table or floor that things settle onto. y = centre of an item resting there. */
@@ -30,6 +33,8 @@ export type PlaceRules = {
   recipes: Recipe[];
   /** What a held item becomes when eaten/drunk (null = all gone). Missing = not edible. */
   eat: Record<string, string | null>;
+  /** Tools that change the mermaid's look when dropped on her. */
+  onMermaid?: Record<string, MermaidEffect>;
   start: { items: Omit<Item, 'id'>[]; mermaid: Pt };
 };
 
@@ -51,6 +56,7 @@ export type DropResult = {
   cook?: { itemId: string; makes: string; time: number; say?: string };
   say?: string;
   sound?: 'pop' | 'trash' | 'magic' | 'grab';
+  effect?: MermaidEffect;
 };
 
 /** Where something let go at p comes to rest: the nearest surface underneath it. */
@@ -74,6 +80,13 @@ export function dropItem(s: SceneState, rules: PlaceRules, id: string, p: Pt): D
   if (s.mermaid.holding === id) s = { ...s, mermaid: { ...s.mermaid, holding: undefined } };
 
   if (rules.trash && inRect(p, rules.trash) && !item.tool) return { state: remove(s, id), sound: 'trash' };
+
+  // Salon tools change her look, then go back to their spot.
+  const fx = rules.onMermaid?.[item.kind];
+  if (fx && inRect(p, mermaidRect(s.mermaid))) {
+    const home = item.home ?? settle(rules, p);
+    return { state: update(s, id, { x: home.x, y: home.y, station: undefined }), effect: fx, say: fx.say, sound: 'magic' };
+  }
 
   // Drop it onto another item to combine (milk on coffee → latte).
   const target = s.items.find((o) => o.id !== id && o.id !== s.mermaid.holding && Math.hypot(o.x - p.x, o.y - p.y) < ITEM_REACH && rules.recipes.some((r) => r.target === o.kind && r.drop === item.kind));

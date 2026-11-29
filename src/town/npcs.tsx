@@ -72,3 +72,58 @@ export function Turtle({ talking }: { talking: boolean }) {
     </svg>
   );
 }
+
+/** Chef Pinchy: a crab in a chef hat, behind the diner counter. Drawn 210 × 170. */
+export function Crab({ talking }: { talking: boolean }) {
+  const claw = 'M40 96 C10 90 2 60 18 46 C26 40 36 44 34 54 L46 50 C46 40 56 36 62 44 C72 58 64 88 52 100 Z';
+  return (
+    <svg viewBox="0 0 210 170" className="npcSvg" aria-hidden="true">
+      <g className="armL"><path d={claw} fill="#ff7a6b" {...ol} /></g>
+      <g className="armR" transform="translate(210 0) scale(-1 1)"><path d={claw} fill="#ff7a6b" {...ol} /></g>
+      <path d="M40 120 C30 64 180 64 170 120 C166 160 44 160 40 120 Z" fill="#ff8f7f" {...ol} />
+      <path d="M62 92 C74 80 92 76 104 76" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" />
+      {/* eye stalks */}
+      {[80, 130].map((x) => <path key={x} d={`M${x} 84 L${x} 54`} stroke={OUT} strokeWidth="9" strokeLinecap="round" />)}
+      {[80, 130].map((x) => <path key={x + 1} d={`M${x} 84 L${x} 54`} stroke="#ff8f7f" strokeWidth="4" strokeLinecap="round" />)}
+      <Eyes cx={105} cy={48} gap={25} r={14} color="#3a2a6a" />
+      {/* chef hat */}
+      <path d="M70 26 C54 20 58 -6 80 0 C86 -12 124 -12 130 0 C152 -6 156 20 140 26 Z" fill="#fff" {...ol} transform="translate(0 -6)" />
+      <ellipse cx="74" cy="126" rx="10" ry="6" fill="#ff5f8f" opacity=".45" />
+      <ellipse cx="136" cy="126" rx="10" ry="6" fill="#ff5f8f" opacity=".45" />
+      {talking
+        ? <path d="M90 118 Q105 140 120 118 Q105 124 90 118 Z" fill="#8a2a4c" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+        : <path d="M92 120 Q105 132 118 120" fill="none" stroke={OUT} strokeWidth="3" strokeLinecap="round" />}
+      <path d="M88 150 L122 150 L118 166 L92 166 Z" fill="#fff" {...olThin} />
+    </svg>
+  );
+}
+
+/** Stella the Seahorse: salon stylist with a curly tail and a comb. Drawn 150 × 300. */
+export function Seahorse({ talking }: { talking: boolean }) {
+  return (
+    <svg viewBox="0 0 150 300" className="npcSvg" aria-hidden="true">
+      {/* curly tail */}
+      <path d="M70 180 C60 230 40 250 50 276 C58 296 92 292 92 268 C92 252 72 250 70 262" fill="none" stroke={OUT} strokeWidth="26" strokeLinecap="round" />
+      <path d="M70 180 C60 230 40 250 50 276 C58 296 92 292 92 268 C92 252 72 250 70 262" fill="none" stroke="#ffb3d1" strokeWidth="19" strokeLinecap="round" />
+      {/* body */}
+      <path d="M44 110 C36 150 50 196 74 200 C104 204 116 160 104 118 Z" fill="#ffb3d1" {...ol} />
+      {[130, 148, 166, 184].map((y) => <path key={y} d={`M56 ${y} Q78 ${y + 8} 100 ${y}`} fill="none" stroke={OUT} strokeOpacity=".3" strokeWidth="3" />)}
+      {/* fin */}
+      <g className="armR"><path d="M104 140 C130 130 140 150 132 166 C124 160 114 162 104 158 Z" fill="#ffd84d" {...ol} /></g>
+      {/* head */}
+      <g className="npcHead">
+        <path d="M40 76 C30 30 80 14 104 40 C112 50 112 62 106 72 L140 82 C146 90 140 100 130 98 L100 96 C92 120 46 124 40 76 Z" fill="#ffb3d1" {...ol} />
+        {/* crest */}
+        <path d="M48 40 C40 22 52 10 60 22 C62 8 76 6 76 20 C82 8 96 12 90 28" fill="#ff8fc0" {...ol} />
+        <Eyes cx={74} cy={66} gap={0} r={16} color="#8e5bd9" />
+        <ellipse cx="60" cy="92" rx="8" ry="5" fill="#ff5f8f" opacity=".45" />
+        {talking
+          ? <ellipse cx="140" cy="90" rx="6" ry="7" fill="#8a2a4c" stroke={OUT} strokeWidth="2" />
+          : <path d="M134 90 L144 90" stroke={OUT} strokeWidth="3" strokeLinecap="round" />}
+        <path d="M58 40 C64 34 72 32 78 34" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="5" strokeLinecap="round" />
+      </g>
+      {/* comb in fin */}
+      <rect x="118" y="150" width="30" height="10" rx="4" fill="#b48cff" {...olThin} />
+    </svg>
+  );
+}
