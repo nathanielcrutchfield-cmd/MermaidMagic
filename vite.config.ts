@@ -4,8 +4,12 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // base './' lets the same build work at any web address (e.g. GitHub Pages /mermaid-magic/).
+const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
+const stamp = env.STAMP ?? new Date().toISOString().slice(0, 16).replace('T', ' ');
+
 export default defineConfig({
   base: './',
+  define: { __BUILD__: JSON.stringify(stamp) },
   plugins: [
     react(),
     VitePWA({

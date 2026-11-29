@@ -220,3 +220,4 @@ body.night .twinCorner{display:none}
 .mapShadow{position:absolute;top:745px;width:100px;height:22px;border-radius:50%;background:radial-gradient(rgba(40,30,70,.25),rgba(40,30,70,0) 70%);transition:left 1.2s cubic-bezier(.45,0,.25,1);z-index:1999;pointer-events:none}
 .mapMermaid{transition:left 1.2s cubic-bezier(.45,0,.25,1),top 1.2s cubic-bezier(.45,0,.25,1)}
 @media(prefers-reduced-motion:reduce){.swimBob,.tailSwish,.breath span{animation:none!important}.breath{display:none}}
+.version{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 8px);font-size:14px;font-weight:700;color:#fff;opacity:.85}
