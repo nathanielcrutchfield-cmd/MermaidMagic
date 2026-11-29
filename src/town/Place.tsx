@@ -17,7 +17,7 @@ const HAND = { x: 120, y: 165 }; // where held things sit, inside the mermaid's 
 /** Scenes stay as you left them while the app is open. */
 const memory = new Map<string, T.SceneState>();
 
-type Drag = { id: string; dx: number; dy: number; x: number; y: number; sx: number; sy: number; moved: boolean };
+type Drag = { id: string; dx: number; dy: number; x: number; y: number; sx: number; sy: number; moved: boolean; lean: number };
 
 const SOUND = { pop: 1, grab: 1, trash: 2, magic: 3 } as const;
 
@@ -34,6 +34,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const [bubble, setBubble] = useState<string | null>(null);
   const [talking, setTalking] = useState(false);
   const [anim, setAnim] = useState<'' | 'slide' | 'hop'>('');
+  const mermaidRef = useRef<HTMLDivElement>(null);
   const [splash, setSplash] = useState(0);
   const [hop, setHop] = useState<string | null>(null);
   const look = useGame((s) => s.look);
@@ -68,14 +69,17 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const p = toStage(e);
     let at: T.Pt = pos(id);
     if (id !== 'mermaid' && scene.mermaid.holding === id) at = { x: scene.mermaid.x - 80 + HAND.x, y: scene.mermaid.y - 132 + HAND.y };
-    setDrag({ id, dx: p.x - at.x, dy: p.y - at.y, x: at.x, y: at.y, sx: p.x, sy: p.y, moved: false });
+    setDrag({ id, dx: p.x - at.x, dy: p.y - at.y, x: at.x, y: at.y, sx: p.x, sy: p.y, moved: false, lean: 0 });
   }
 
   function move(e: React.PointerEvent) {
     if (!drag) return;
     const p = toStage(e);
     const moved = drag.moved || Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8;
-    setDrag({ ...drag, x: clamp(p.x - drag.dx, 40, W - 40), y: clamp(p.y - drag.dy, 40, H - 30), moved });
+    const x = clamp(p.x - drag.dx, 40, W - 40), y = clamp(p.y - drag.dy, 40, H - 30);
+    // Lean into the direction she's swimming (smoothed).
+    const lean = drag.lean * 0.7 + clamp((x - drag.x) * 1.2, -22, 22) * 0.3;
+    setDrag({ ...drag, x, y, moved, lean });
   }
 
   function end() {
@@ -104,10 +108,13 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   function dropMermaid(p: T.Pt) {
     const r = T.dropMermaid(sceneRef.current, rules, p);
     const z = r.zone;
-    if (z?.kind === 'slide' && z.snap) {
-      setScene({ ...r.state, mermaid: { ...r.state.mermaid, x: z.snap.x, y: z.snap.y } });
-      requestAnimationFrame(() => requestAnimationFrame(() => { setAnim('slide'); setScene(r.state); }));
-      setTimeout(() => setAnim(''), 1500);
+    if (z?.kind === 'slide' && z.path && mermaidRef.current) {
+      // Ride smoothly along the curve of the chute.
+      const frames = z.path.map((pt) => ({ left: `${pt.x - T.MERMAID_SIZE.w / 2}px`, top: `${pt.y - T.MERMAID_SIZE.h / 2}px` }));
+      setAnim('slide');
+      setScene(r.state);
+      mermaidRef.current.animate(frames, { duration: 1700, easing: 'cubic-bezier(.4,0,.6,1)' });
+      setTimeout(() => setAnim(''), 1700);
       chime(3); say('Wheeee!');
       return;
     }
@@ -159,7 +166,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               const dragging = drag?.id === i.id;
               const x = dragging ? drag.x : i.x, y = dragging ? drag.y : i.y;
               return (
-                <div key={i.id} className={`ent item ${dragging ? 'dragging' : ''} ${cooking.includes(i.id) ? 'cooking' : ''} ${hop === i.id ? 'hop' : ''}`}
+                <div key={i.id} className={`ent item ${dragging ? 'dragging' : 'settle'} ${cooking.includes(i.id) ? 'cooking' : ''} ${hop === i.id ? 'hop' : ''}`}
                   style={{ left: x - ITEM / 2, top: y - ITEM / 2, width: ITEM, height: ITEM, zIndex: dragging ? 4900 : 1000 + Math.round(y) }}
                   data-kind={i.kind} onPointerDown={(e) => start(i.id, e)}>
                   <ItemArt kind={i.kind} />
@@ -167,10 +174,14 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               );
             })}
 
-            <div className={`ent mermaidEnt ${drag?.id === 'mermaid' ? 'dragging' : ''} ${anim} ${mz?.kind === 'trampoline' && !drag ? 'bouncing' : ''}`}
+            <div className="floorShadow" style={{ left: mermaidAt.x - 60, top: rules.floorY - 14, zIndex: 999, transform: `scale(${clamp(1 - (rules.floorY - mermaidAt.y - 132) / 600, 0.35, 1)})`, transition: drag?.id === 'mermaid' ? 'none' : undefined }} />
+            <div ref={mermaidRef} className={`ent mermaidEnt ${drag?.id === 'mermaid' ? 'dragging' : 'glide'} ${anim} ${mz?.kind === 'trampoline' && !drag ? 'bouncing' : ''}`}
               style={{ left: mermaidAt.x - T.MERMAID_SIZE.w / 2, top: mermaidAt.y - T.MERMAID_SIZE.h / 2, width: T.MERMAID_SIZE.w, height: T.MERMAID_SIZE.h, zIndex: drag?.id === 'mermaid' ? 4900 : 1000 + Math.round(mermaidAt.y) }}
               onPointerDown={(e) => start('mermaid', e)}>
-              <Mermaid look={look} tier={tierIndex(sparkle)} still={!!drag} />
+              <div className="mmInner" style={{ transform: `rotate(${drag?.id === 'mermaid' ? drag.lean : 0}deg)` }}>
+                <div className={drag?.id === 'mermaid' ? '' : 'swimBob'}><Mermaid look={look} tier={tierIndex(sparkle)} still={drag?.id === 'mermaid'} /></div>
+              </div>
+              <div className="breath" aria-hidden="true"><span /><span /><span /></div>
               {scene.mermaid.holding && drag?.id !== scene.mermaid.holding && (() => {
                 const held = scene.items.find((i) => i.id === scene.mermaid.holding);
                 return held && <div className="held" style={{ left: HAND.x - 36, top: HAND.y - 36 }} onPointerDown={(e) => start(held.id, e)}><ItemArt kind={held.kind} /></div>;

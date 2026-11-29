@@ -33,7 +33,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
       <g className={still ? '' : 'float'}>
         {twin && <Wisps />}
         <HairBack style={r.hairStyle} fill={hair} />
-        <Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} />
+        <g className={still ? '' : 'tailSwish'}><Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} /></g>
         <Torso skin={r.skin} />
         <Sash />
         <ShellTop fill={tail} />

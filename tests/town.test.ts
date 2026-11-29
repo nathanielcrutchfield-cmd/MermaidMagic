@@ -98,6 +98,27 @@ describe('café', () => {
   });
 });
 
+describe('underwater: floating and sinking', () => {
+  it('things let go in open water sink to the floor', () => {
+    const s = T.spawn(T.initialScene(R), R, disp('cup').id);
+    const r = T.dropItem(s, R, newest(s).id, { x: 1000, y: 300 });
+    expect(r.state.items.find((i) => i.id === newest(s).id)).toMatchObject({ x: 1000, y: 800 });
+  });
+  it('things let go above the counter land on the counter', () => {
+    const s = T.spawn(T.initialScene(R), R, disp('cup').id);
+    const r = T.dropItem(s, R, newest(s).id, { x: 500, y: 250 });
+    expect(r.state.items.find((i) => i.id === newest(s).id)?.y).toBe(418);
+  });
+  it('the mermaid floats back up if let go near the floor', () => {
+    const r = T.dropMermaid(T.initialScene(R), R, { x: 900, y: 860 });
+    expect(r.state.mermaid.y).toBe(R.swimMaxY);
+  });
+  it('she hovers above a chair, not on it', () => {
+    const seat = R.zones.find((z) => z.kind === 'seat')!;
+    expect(seat.snap!.y).toBeLessThanOrEqual(R.swimMaxY);
+  });
+});
+
 describe('play place', () => {
   const P = PLAYPLACE.rules;
   it('slide takes her from the top to the bottom', () => {
@@ -109,5 +130,7 @@ describe('play place', () => {
   it('dropping her anywhere else just moves her', () => {
     const r = T.dropMermaid(T.initialScene(P), P, { x: 800, y: 150 });
     expect(r.state.mermaid).toMatchObject({ x: 800, y: 150, zone: undefined });
+    const slide = P.zones.find((z) => z.kind === 'slide')!;
+    expect(slide.path!.at(-1)).toEqual(slide.to);
   });
 });

@@ -9,12 +9,21 @@ export type SceneState = { items: Item[]; mermaid: MermaidState; nextId: number 
 
 export type Station = Rect & { id: string; kind: string; slot: Pt };
 export type ZoneKind = 'seat' | 'slide' | 'pit' | 'trampoline' | 'wall';
-export type Zone = Rect & { id: string; kind: ZoneKind; snap?: Pt; to?: Pt };
+export type Zone = Rect & { id: string; kind: ZoneKind; snap?: Pt; to?: Pt; path?: Pt[] };
 export type Dispenser = Rect & { id: string; spawns: string; out: Pt; max?: number; say?: string };
 export type Recipe = { station?: string; target?: string; drop: string; makes: string; time?: number; say?: string };
 
+/** A shelf, counter, table or floor that things settle onto. y = centre of an item resting there. */
+export type Surface = { x1: number; x2: number; y: number };
+
 export type PlaceRules = {
   stations: Station[];
+  /** Things dropped in open water sink slowly onto the nearest surface below. */
+  surfaces: Surface[];
+  /** Lowest the mermaid's centre goes when she's let go (she floats, never stands on the floor). */
+  swimMaxY: number;
+  /** Where her shadow falls on the sea floor. */
+  floorY: number;
   zones: Zone[];
   dispensers: Dispenser[];
   trash?: Rect;
@@ -43,6 +52,12 @@ export type DropResult = {
   say?: string;
   sound?: 'pop' | 'trash' | 'magic' | 'grab';
 };
+
+/** Where something let go at p comes to rest: the nearest surface underneath it. */
+export function settle(rules: PlaceRules, p: Pt): Pt {
+  const below = rules.surfaces.filter((sf) => p.x >= sf.x1 && p.x <= sf.x2 && sf.y >= p.y - 30).sort((a, b) => a.y - b.y)[0];
+  return below ? { x: p.x, y: below.y } : p;
+}
 
 const update = (s: SceneState, id: string, patch: Partial<Item>): SceneState => ({
   ...s, items: s.items.map((i) => (i.id === id ? { ...i, ...patch } : i)),
@@ -102,7 +117,8 @@ export function dropItem(s: SceneState, rules: PlaceRules, id: string, p: Pt): D
     return { state: { ...st, mermaid: { ...st.mermaid, holding: id } }, sound: 'grab' };
   }
 
-  return { state: update(s, id, { x: p.x, y: p.y, station: undefined }) };
+  const rest = settle(rules, p);
+  return { state: update(s, id, { x: rest.x, y: rest.y, station: undefined }) };
 }
 
 /** Cooking finished: only changes the item if it is still in the machine. */
@@ -122,7 +138,7 @@ export function eatHeld(s: SceneState, rules: PlaceRules): { state: SceneState; 
 /** The mermaid was dragged and let go at p: snap into seats, slides, ball pits… */
 export function dropMermaid(s: SceneState, rules: PlaceRules, p: Pt): { state: SceneState; zone?: Zone } {
   const zone = rules.zones.find((z) => inRect(p, z));
-  const at = zone?.snap ?? p;
+  const at = zone?.snap ?? { x: p.x, y: Math.min(p.y, rules.swimMaxY) };
   const end = zone?.kind === 'slide' && zone.to ? zone.to : at;
   return { state: { ...s, mermaid: { ...s.mermaid, x: end.x, y: end.y, zone: zone?.id } }, zone };
 }

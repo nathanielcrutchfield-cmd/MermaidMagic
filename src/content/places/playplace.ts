@@ -18,18 +18,23 @@ export const PLAYPLACE: PlaceDef = {
     ],
   },
   rules: {
+    surfaces: [{ x1: 0, x2: 1600, y: 840 }],
+    swimMaxY: 580,
+    floorY: 875,
     stations: [],
     dispensers: [],
     zones: [
-      { id: 'slide', kind: 'slide', x: 400, y: 120, w: 240, h: 260, snap: { x: 525, y: 190 }, to: { x: 960, y: 735 } },
-      { id: 'tramp', kind: 'trampoline', x: 1000, y: 540, w: 210, h: 340, snap: { x: 1105, y: 640 } },
+      { id: 'slide', kind: 'slide', x: 400, y: 120, w: 240, h: 260, snap: { x: 560, y: 195 }, to: { x: 1040, y: 575 },
+        // follows the curve of the chute
+        path: [{ x: 560, y: 195 }, { x: 640, y: 212 }, { x: 710, y: 250 }, { x: 762, y: 330 }, { x: 805, y: 450 }, { x: 848, y: 560 }, { x: 905, y: 645 }, { x: 975, y: 650 }, { x: 1040, y: 575 }] },
+      { id: 'tramp', kind: 'trampoline', x: 1000, y: 540, w: 210, h: 340, snap: { x: 1105, y: 575 } },
       { id: 'pit', kind: 'pit', x: 1220, y: 500, w: 370, h: 390, snap: { x: 1400, y: 690 } },
       { id: 'wall', kind: 'wall', x: 40, y: 40, w: 340, h: 700 },
     ],
     recipes: [],
     eat: {},
     start: {
-      mermaid: { x: 720, y: 720 },
+      mermaid: { x: 720, y: 570 },
       items: [
         { kind: 'ball-red', x: 640, y: 840 },
         { kind: 'ball-blue', x: 820, y: 850 },

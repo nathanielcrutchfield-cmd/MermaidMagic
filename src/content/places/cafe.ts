@@ -20,6 +20,13 @@ export const CAFE: PlaceDef = {
     ],
   },
   rules: {
+    surfaces: [
+      { x1: 40, x2: 810, y: COUNTER_Y },
+      { x1: 1250, x2: 1450, y: 712 },
+      { x1: 0, x2: 1600, y: 800 },
+    ],
+    swimMaxY: 600,
+    floorY: 870,
     stations: [
       { id: 'machine', kind: 'coffee', x: 70, y: 280, w: 200, h: 200, slot: { x: 170, y: COUNTER_Y } },
       { id: 'oven', kind: 'oven', x: 860, y: 380, w: 220, h: 280, slot: { x: 970, y: 535 } },
@@ -30,8 +37,8 @@ export const CAFE: PlaceDef = {
       { id: 'case', spawns: 'donut', x: 1120, y: 430, w: 440, h: 210, out: { x: 1350, y: 712 }, max: 4, say: 'A donut!' },
     ],
     zones: [
-      { id: 'chairL', kind: 'seat', x: 1120, y: 620, w: 140, h: 270, snap: { x: 1190, y: 715 } },
-      { id: 'chairR', kind: 'seat', x: 1440, y: 620, w: 150, h: 270, snap: { x: 1510, y: 715 } },
+      { id: 'chairL', kind: 'seat', x: 1120, y: 620, w: 140, h: 270, snap: { x: 1190, y: 595 } },
+      { id: 'chairR', kind: 'seat', x: 1440, y: 620, w: 150, h: 270, snap: { x: 1510, y: 595 } },
     ],
     trash: { x: 10, y: 760, w: 110, h: 135 },
     recipes: [
@@ -45,7 +52,7 @@ export const CAFE: PlaceDef = {
     ],
     eat: { coffee: 'cup', latte: 'cup', 'latte-sprinkles': 'cup', cupcake: null, 'cupcake-sprinkles': null, donut: null, 'donut-sprinkles': null },
     start: {
-      mermaid: { x: 560, y: 745 },
+      mermaid: { x: 560, y: 600 },
       items: [
         { kind: 'milk', x: 585, y: COUNTER_Y, tool: true },
         { kind: 'sprinkles', x: 645, y: COUNTER_Y, tool: true },

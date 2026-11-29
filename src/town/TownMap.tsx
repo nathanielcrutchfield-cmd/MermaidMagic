@@ -80,9 +80,10 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
   const k = useStageScale(1600, H);
   const look = useGame((s) => s.look);
   const sparkle = useGame((s) => s.sparkle);
-  const [me, setMe] = useState({ x: 720, y: 640 });
+  const [me, setMe] = useState({ x: 720, y: 600 });
   const [busy, setBusy] = useState(false);
   const [wobble, setWobble] = useState<string | null>(null);
+  const [lean, setLean] = useState(0);
 
   function go(p: MapPlace) {
     if (busy) return;
@@ -91,7 +92,9 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
       return say(`The ${p.name} is coming soon!`);
     }
     setBusy(true);
-    setMe({ x: p.x + 150, y: 640 });
+    setLean(p.x + 150 > me.x ? 12 : -12);
+    setMe({ x: p.x + 150, y: 600 });
+    setTimeout(() => setLean(0), 1000);
     chime(2); say(`Let's go to the ${p.name}!`);
     setTimeout(() => { setBusy(false); onEnter(p.id); }, 1100);
   }
@@ -108,8 +111,10 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
                 <svg viewBox={`${p.x - 10} 250 320 520`} className="sceneSvg"><Building p={p} /></svg>
               </button>
             ))}
+            <div className="mapShadow" style={{ left: me.x - 50 }} />
             <div className="ent mapMermaid" style={{ left: me.x - 70, top: me.y - 115, width: 140, height: 231 }}>
-              <Mermaid look={look} tier={tierIndex(sparkle)} />
+              <div className="mmInner" style={{ transform: `rotate(${lean}deg)` }}><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} /></div></div>
+              <div className="breath" aria-hidden="true"><span /><span /><span /></div>
             </div>
             <SceneBubbles w={W} h={H} n={20} />
           </div>
