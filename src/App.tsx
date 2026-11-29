@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useGame } from './store';
-import { dailyReset, isAsleep } from './lib/game';
+import { dailyReset, isAsleep, todayKey } from './lib/game';
+import { markShown, storyToShow } from './lib/story';
 import { chime, say } from './lib/sound';
 import { useUI, type Tab } from './ui/uiStore';
 import { confetti, toast } from './ui/effects';
@@ -13,9 +14,7 @@ import { DressUp } from './screens/DressUp';
 import { Rescue } from './screens/Rescue';
 import { ParentGate } from './grownup/ParentGate';
 import { GrownUpCorner } from './grownup/GrownUpCorner';
-import { Mermaid } from './mermaid/Mermaid';
-
-const INTRO = 'Oh no! Your evil twin trapped your family in magic bubbles! She is your exact opposite. Only sparkle magic can pop the bubbles, and you earn sparkle by doing your chores!';
+import { StoryCard } from './ui/StoryCard';
 
 /** Wait until saved progress has loaded from the device. */
 function useHydrated() {
@@ -29,10 +28,15 @@ export function App() {
   const ui = useUI();
   const g = useGame();
 
-  // Show the story intro the first time.
+  // Story: when nothing else is open, show any new story moment (or the once-a-day welcome).
+  // A short pause lets celebrations (confetti, level-up) play first.
   useEffect(() => {
-    if (hydrated && !useGame.getState().introSeen) useUI.getState().set({ modal: 'intro' });
-  }, [hydrated]);
+    if (!hydrated || ui.modal) return;
+    const pages = storyToShow(g, todayKey(), new Date().getHours());
+    if (!pages.length) return;
+    const t = setTimeout(() => useUI.getState().set({ modal: 'story', story: { pages, replay: false } }), 900);
+    return () => clearTimeout(t);
+  }, [hydrated, ui.modal, g]);
 
   // New day while the app stayed open → reset chores when it comes back.
   useEffect(() => {
@@ -58,10 +62,12 @@ export function App() {
     if (msg) setTimeout(() => { toast(`✨ ${msg} ✨`); confetti(); chime(4); say(msg); }, 250);
   };
 
-  const startGame = () => {
-    g.apply((s) => ({ ...s, introSeen: true }));
-    ui.set({ modal: null, tab: 'dress' });
-    say('First, design your very own mermaid!');
+  const finishStory = () => {
+    const st = useUI.getState().story;
+    const firstTime = !!st && !st.replay && st.pages.some((p) => p.id === 'intro');
+    if (st && !st.replay) g.apply((s) => markShown(s, st.pages, todayKey()));
+    ui.set({ modal: null, story: null, ...(firstTime ? { tab: 'dress' as Tab } : {}) });
+    if (firstTime) say('First, design your very own mermaid!');
   };
 
   const screen = { home: <Lagoon />, chores: <Chores />, dress: <DressUp />, rescue: <Rescue /> }[ui.tab];
@@ -76,17 +82,7 @@ export function App() {
       </div>
       <div id="modal" className={ui.modal ? 'show' : ''}>
         <div className="box">
-          {ui.modal === 'intro' && (
-            <>
-              <div className="introMm"><Mermaid look={g.look} twin /></div>
-              <h3>Oh no! Your evil twin trapped your family in magic bubbles!</h3>
-              <p style={{ fontSize: 19 }}>She's your exact opposite. Only <b>sparkle magic</b> can pop the bubbles — and you earn sparkle by doing your chores!</p>
-              <div className="row" style={{ justifyContent: 'center' }}>
-                <button className="btn" onClick={() => say(INTRO)}>🔊 Hear it</button>
-                <button className="btn go" onClick={startGame}>Let's go! 🧜‍♀️</button>
-              </div>
-            </>
-          )}
+          {ui.modal === 'story' && ui.story && <StoryCard key={ui.story.pages.map((p) => p.id).join()} pages={ui.story.pages} replay={ui.story.replay} onDone={finishStory} />}
           {ui.modal === 'gate' && <ParentGate onPass={() => ui.set({ modal: 'parent' })} onCancel={() => ui.set({ modal: null })} />}
           {ui.modal === 'parent' && <GrownUpCorner onClose={closeGrownUp} />}
         </div>

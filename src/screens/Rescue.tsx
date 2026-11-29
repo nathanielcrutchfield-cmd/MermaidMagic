@@ -3,6 +3,8 @@ import { allRescued, popBubble, rescueCost } from '../lib/game';
 import { twinName } from '../lib/twin';
 import { chime, say } from '../lib/sound';
 import { confetti } from '../ui/effects';
+import { seenPages } from '../lib/story';
+import { useUI } from '../ui/uiStore';
 
 export function Rescue() {
   const g = useGame();
@@ -33,6 +35,7 @@ export function Rescue() {
         })}
       </div>
       {allRescued(g) && <div className="banner">🎉 You saved the whole family! Chapter 2 is coming soon…</div>}
+      <button className="storyBtn" disabled={!seenPages(g).length} onClick={() => useUI.getState().set({ modal: 'story', story: { pages: seenPages(g), replay: true } })}>📖 Story so far</button>
     </>
   );
 }

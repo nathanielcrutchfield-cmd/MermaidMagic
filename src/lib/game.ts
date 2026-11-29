@@ -4,12 +4,15 @@ import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type L
 import { defaultChores, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {
   schemaVersion: number;
-  introSeen: boolean;
+  /** Story moments already shown (see content/story.ts). */
+  seenBeats: string[];
+  /** Last day the "welcome back" card was shown. */
+  lastWelcomeDay: string;
   mermaidName: string;
   look: Look;
   owned: string[];
@@ -33,7 +36,8 @@ export function freshState(day = todayKey()): GameState {
   const chores = defaultChores();
   return {
     schemaVersion: SCHEMA_VERSION,
-    introSeen: false,
+    seenBeats: [],
+    lastWelcomeDay: '',
     mermaidName: 'Marina',
     look: { ...DEFAULT_LOOK },
     owned: [],

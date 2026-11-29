@@ -113,3 +113,13 @@ body.night .twinCorner{display:none}
 @media(prefers-reduced-motion:reduce){.float,.bub,.fam.ready,.petb{animation:none}}
 .loading{display:flex;align-items:center;justify-content:center;height:100%;font-size:64px}
 #root{height:100%}
+/* story cards */
+.storyArt{display:flex;justify-content:center;align-items:flex-end;gap:8px;height:230px;margin:0 auto}
+.storyArt .sa{height:100%;aspect-ratio:200/330}
+.storyFam{font-size:84px;line-height:1;margin-bottom:30px}
+.storyText{font-size:20px;margin:0 0 8px;line-height:1.35}
+.dots{display:flex;gap:8px;justify-content:center;margin:4px 0 8px}
+.dots span{width:12px;height:12px;border-radius:50%;background:#e1eaf3}
+.dots span.on{background:var(--pink)}
+.storyBtn{display:block;margin:16px auto 0;border:none;border-radius:999px;background:#fff;padding:10px 22px;font-size:20px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.1);min-height:60px}
+.btn{min-height:60px}
