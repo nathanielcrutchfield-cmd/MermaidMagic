@@ -127,3 +127,25 @@ export function Seahorse({ talking }: { talking: boolean }) {
     </svg>
   );
 }
+
+/** Jade the Jellyfish: boutique owner with a bow and pearl necklace. Drawn 170 × 260. */
+export function Jellyfish({ talking }: { talking: boolean }) {
+  return (
+    <svg viewBox="0 0 170 260" className="npcSvg" aria-hidden="true">
+      {[30, 55, 85, 115, 140].map((x, i) => (
+        <path key={x} className={i % 2 ? 'armL' : 'armR'} d={`M${x} 130 C${x - 14} 170 ${x + 14} 200 ${x} 250`} fill="none" stroke={OUT} strokeWidth="12" strokeLinecap="round" />
+      ))}
+      {[30, 55, 85, 115, 140].map((x) => <path key={x + 1} d={`M${x} 130 C${x - 14} 170 ${x + 14} 200 ${x} 250`} fill="none" stroke="#c9b6ff" strokeWidth="6" strokeLinecap="round" />)}
+      <path d="M10 130 C10 30 160 30 160 130 C140 120 130 140 112 128 C96 142 76 142 60 128 C44 140 30 120 10 130 Z" fill="#e8c9ff" {...ol} />
+      <path d="M34 76 C46 52 70 42 92 42" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="8" strokeLinecap="round" />
+      <path d="M85 34 C70 14 46 18 50 34 C54 48 74 44 85 34 Z M85 34 C100 14 124 18 120 34 C116 48 96 44 85 34 Z" fill="#ff6fae" {...ol} />
+      <Eyes cx={85} cy={92} gap={24} r={13} color="#2a8a7a" />
+      <ellipse cx="48" cy="112" rx="9" ry="5" fill="#ff7f9f" opacity=".5" />
+      <ellipse cx="122" cy="112" rx="9" ry="5" fill="#ff7f9f" opacity=".5" />
+      {talking
+        ? <path d="M72 112 Q85 132 98 112 Q85 118 72 112 Z" fill="#8a2a4c" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+        : <path d="M74 114 Q85 124 96 114" fill="none" stroke={OUT} strokeWidth="3" strokeLinecap="round" />}
+      {[40, 60, 85, 110, 130].map((x, i) => <circle key={x} cx={x} cy={136 + (i === 2 ? 6 : i % 2 ? 4 : 0)} r="6" fill="#fff" {...olThin} />)}
+    </svg>
+  );
+}

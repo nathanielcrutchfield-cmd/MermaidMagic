@@ -3,7 +3,8 @@ import { CafeBack, CafeFront } from './cafe';
 import { PlayBack, PlayOver } from './playplace';
 import { DinerBack, DinerFront } from './diner';
 import { SalonBack, MIRROR } from './salon';
-import { Crab, Octopus, Seahorse, Turtle } from '../npcs';
+import { BoutiqueBack, BOUTIQUE_MIRROR } from './boutique';
+import { Crab, Jellyfish, Octopus, Seahorse, Turtle } from '../npcs';
 
 /** Drawing layers for each place: Back (walls), Npc, Front (counters), [things you move], Over. */
 export type SceneArt = {
@@ -17,4 +18,5 @@ export const SCENE_ART: Record<string, SceneArt> = {
   playplace: { Back: PlayBack, Over: PlayOver, Npc: Turtle, bg: '#e6d8ff' },
   diner: { Back: DinerBack, Front: DinerFront, Npc: Crab, bg: '#fff4d6' },
   salon: { Back: SalonBack, Npc: Seahorse, bg: '#f1e4ff', mirror: MIRROR },
+  boutique: { Back: BoutiqueBack, Npc: Jellyfish, bg: '#d6fff4', mirror: BOUTIQUE_MIRROR },
 };

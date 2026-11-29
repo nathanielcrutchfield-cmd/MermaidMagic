@@ -8,6 +8,7 @@ import { Tail, Sash } from './parts/Tail';
 import { Torso, ShellTop, Head } from './parts/Body';
 import { Face } from './parts/Face';
 import { Accessory, Pet, Twinkles, Wisps, Zzz } from './parts/Extras';
+import { wearArt } from '../town/items';
 
 type Props = {
   look: Look;
@@ -18,10 +19,29 @@ type Props = {
   sleeping?: boolean;
   /** Turn off the gentle floating motion. */
   still?: boolean;
+  /** Pretend outfit pieces from the Boutique (hat, glasses, necklace, fins). */
+  wear?: Partial<Record<'hat' | 'glasses' | 'necklace' | 'fins', string>>;
 };
 
+/** Where each outfit piece sits on her (centre x, centre y, size) in the 200×330 drawing. */
+const WEAR_AT = { fins: [100, 306, 110], necklace: [100, 170, 64], glasses: [100, 106, 100], hat: [100, 32, 130] } as const;
+
+function Worn({ wear }: { wear: NonNullable<Props['wear']> }) {
+  return (
+    <>
+      {(Object.keys(WEAR_AT) as (keyof typeof WEAR_AT)[]).map((slot) => {
+        const kind = wear[slot];
+        const Draw = kind ? wearArt(kind) : undefined;
+        if (!Draw) return null;
+        const [cx, cy, size] = WEAR_AT[slot];
+        return <svg key={slot} x={cx - size / 2} y={cy - size / 2} width={size} height={size} viewBox="0 0 100 100" overflow="visible"><Draw /></svg>;
+      })}
+    </>
+  );
+}
+
 /** The mermaid, drawn in layers from back to front. */
-export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false }: Props) {
+export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear }: Props) {
   const uid = useId().replace(/:/g, '');
   const r = resolveLook(look, twin);
   const hair = fillFor(r.hair, uid), tail = fillFor(r.tail, uid);
@@ -41,6 +61,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
         <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} />
         <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
         <Accessory index={r.acc} twin={twin} />
+        {wear && !twin && <Worn wear={wear} />}
         <Pet emoji={r.pet} />
         {!twin && <Twinkles tier={tier} />}
         {sleeping && <Zzz />}

@@ -8,7 +8,9 @@ import { chime, say } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
 import { ItemArt, ITEM_NAMES } from './items';
 import { SCENE_ART } from './scenes';
-import { FxBurst, SceneBubbles, Splash } from './Ambient';
+import { FxBurst, SceneBubbles, Splash, type FxKind } from './Ambient';
+import { useTown } from './townStore';
+import { DEFAULT_LOOK } from '../content/cosmetics';
 import { applyEffect, changes, keepLook, tryOnCost } from '../lib/salon';
 import { CATEGORIES, findOption, type CategoryId, type Look } from '../content/cosmetics';
 import { isOwned } from '../lib/game';
@@ -44,7 +46,11 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const realLook = useGame((s) => s.look);
   const [preview, setPreview] = useState<Look | null>(null);
   const look = preview ?? realLook;
-  const [fx, setFx] = useState<{ n: number; x: number; y: number; kind: 'notes' | 'bubbles' | 'sparkle' } | null>(null);
+  const [fx, setFx] = useState<{ n: number; x: number; y: number; kind: FxKind } | null>(null);
+  const wear = useTown((s) => s.wear);
+  const [busyStation, setBusyStation] = useState<string | null>(null);
+  const [stirring, setStirring] = useState<string | null>(null);
+  const thanksRef = useRef(0);
   const sparkle = useGame((s) => s.sparkle);
   const lineRef = useRef(0);
 
@@ -98,7 +104,23 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const r = T.dropItem(sceneRef.current, rules, d.id, { x: d.x, y: d.y });
     setScene(r.state);
     if (r.sound) chime(SOUND[r.sound]);
-    if (r.effect) {
+    if (r.wear) {
+      const on = useTown.getState().toggleWear(r.wear.slot, r.wear.kind);
+      setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 40, kind: 'sparkle' });
+      say(on ? `${ITEM_NAMES[r.wear.kind] ?? 'So pretty'}! So cute!` : 'Taking it off!');
+    }
+    if (r.served) {
+      const c = rules.customers?.find((x) => x.id === r.served);
+      setFx({ n: Date.now(), x: (c?.x ?? 0) + (c?.w ?? 0) / 2, y: (c?.y ?? 0) + 40, kind: 'hearts' });
+      const lines = ['Yum! Thank you!', 'Mmm, delicious!', 'You are the best chef!', 'So yummy! Thank you, friend!'];
+      say(`${c?.name}: ${lines[thanksRef.current++ % lines.length]}`);
+    }
+    if (r.effect && !r.effect.set && !r.effect.toggle && !r.effect.cycle) {
+      // A free, just-for-fun effect (the brush).
+      setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 90, kind: 'sparkle' });
+      setAnim('hop'); setTimeout(() => setAnim(''), 700);
+      if (r.say) say(r.say);
+    } else if (r.effect) {
       const next = applyEffect(look, r.effect);
       setPreview(next);
       setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 60, kind: 'sparkle' });
@@ -149,13 +171,38 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
       return say(held ? `I have ${ITEM_NAMES[held.kind] ?? 'something'}!` : 'Hi!');
     }
     const item = scene.items.find((i) => i.id === id);
-    if (item) { setHop(id); setTimeout(() => setHop(null), 500); say(ITEM_NAMES[item.kind] ?? ''); }
+    if (!item) return;
+    if (rules.containers?.includes(item.kind)) {
+      if (!item.contents?.length) return say('Put things in the bowl, then tap it to stir!');
+      setStirring(id); chime(2); say('Stir, stir, stir!');
+      setTimeout(() => {
+        setStirring(null);
+        const r = T.stir(sceneRef.current, rules, id);
+        setScene(r.state); chime(3); if (r.say) say(r.say);
+      }, 900);
+      return;
+    }
+    setHop(id); setTimeout(() => setHop(null), 500); say(ITEM_NAMES[item.kind] ?? '');
   }
 
   function dispense(d: T.Dispenser) {
     const s = T.spawn(sceneRef.current, rules, d.id);
     if (s === sceneRef.current) return say('That is enough for now!');
     setScene(s); chime(1); if (d.say) say(d.say);
+  }
+
+  function tapBlender(st: T.Station) {
+    const pot = sceneRef.current.pots?.[st.id] ?? [];
+    if (!pot.length) return say('Drop some fruit in the smoothie maker first!');
+    if (busyStation) return;
+    setBusyStation(st.id); chime(2); say('Whirrrrr!');
+    setTimeout(() => {
+      setBusyStation(null);
+      const r = T.blend(sceneRef.current, rules, st.id);
+      setScene(r.state); chime(4);
+      const names = pot.filter((v, i) => pot.indexOf(v) === i).join(' ');
+      say(`A ${names} smoothie!`);
+    }, 1400);
   }
 
   function playToy(t: Toy) {
@@ -194,10 +241,22 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             </button>
             {art.Front && <div className="layer"><art.Front /></div>}
             {rules.dispensers.map((d) => <button key={d.id} className="hit" style={{ left: d.x, top: d.y, width: d.w, height: d.h }} onClick={() => dispense(d)} aria-label={d.say} />)}
+            {rules.stations.filter((st) => st.multi).map((st) => (
+              <button key={st.id} className={`hit blender ${busyStation === st.id ? 'blending' : ''}`} style={{ left: st.x, top: st.y, width: st.w, height: st.h }} onClick={() => tapBlender(st)} aria-label="Smoothie maker">
+                <div className="potView">{(scene.pots?.[st.id] ?? []).map((k, i) => <div key={i} className="potItem" style={{ bottom: 70 + i * 30 }}><ItemArt kind={k} /></div>)}</div>
+              </button>
+            ))}
+            {(rules.customers ?? []).map((c) => (
+              <div key={c.id} className="customer" style={{ left: c.x, top: c.y, width: c.w, height: c.h, zIndex: 1000 + c.y + c.h / 2 }}>
+                <div className="swimBob"><Mermaid look={{ ...DEFAULT_LOOK, ...c.look } as Look} /></div>
+                <div className="breath" aria-hidden="true"><span /><span /><span /></div>
+                <div className="nameTag">{c.name}</div>
+              </div>
+            ))}
             {(place.toys ?? []).map((t) => <button key={t.id} className="hit" style={{ left: t.x, top: t.y, width: t.w, height: t.h }} onClick={() => playToy(t)} aria-label={t.say} />)}
             {art.mirror && (
               <div className="mirror" style={{ left: art.mirror.x, top: art.mirror.y, width: art.mirror.w, height: art.mirror.h }}>
-                <div className="mirrorMe"><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} /></div></div>
+                <div className="mirrorMe"><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} wear={wear} /></div></div>
               </div>
             )}
             {pit && <button className="hit" style={{ left: pit.x, top: pit.y + 220, width: pit.w, height: pit.h - 220, zIndex: 5001 }} onClick={() => { setSplash((n) => n + 1); chime(2); say('Splash!'); }} aria-label="Ball pit" />}
@@ -208,10 +267,10 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               const dragging = drag?.id === i.id;
               const x = dragging ? drag.x : i.x, y = dragging ? drag.y : i.y;
               return (
-                <div key={i.id} className={`ent item ${dragging ? 'dragging' : 'settle'} ${cooking.includes(i.id) ? 'cooking' : ''} ${hop === i.id ? 'hop' : ''}`}
+                <div key={i.id} className={`ent item ${dragging ? 'dragging' : 'settle'} ${cooking.includes(i.id) ? 'cooking' : ''} ${hop === i.id ? 'hop' : ''} ${stirring === i.id ? 'stirring' : ''}`}
                   style={{ left: x - ITEM / 2, top: y - ITEM / 2, width: ITEM, height: ITEM, zIndex: dragging ? 4900 : 1000 + Math.round(y) }}
                   data-kind={i.kind} onPointerDown={(e) => start(i.id, e)}>
-                  <ItemArt kind={i.kind} />
+                  <ItemArt kind={i.kind} contents={i.contents} />
                 </div>
               );
             })}
@@ -221,12 +280,12 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               style={{ left: mermaidAt.x - T.MERMAID_SIZE.w / 2, top: mermaidAt.y - T.MERMAID_SIZE.h / 2, width: T.MERMAID_SIZE.w, height: T.MERMAID_SIZE.h, zIndex: drag?.id === 'mermaid' ? 4900 : 1000 + Math.round(mermaidAt.y) }}
               onPointerDown={(e) => start('mermaid', e)}>
               <div className="mmInner" style={{ transform: `rotate(${drag?.id === 'mermaid' ? drag.lean : 0}deg)` }}>
-                <div className={drag?.id === 'mermaid' ? '' : 'swimBob'}><Mermaid look={look} tier={tierIndex(sparkle)} still={drag?.id === 'mermaid'} /></div>
+                <div className={drag?.id === 'mermaid' ? '' : 'swimBob'}><Mermaid look={look} tier={tierIndex(sparkle)} still={drag?.id === 'mermaid'} wear={wear} /></div>
               </div>
               <div className="breath" aria-hidden="true"><span /><span /><span /></div>
               {scene.mermaid.holding && drag?.id !== scene.mermaid.holding && (() => {
                 const held = scene.items.find((i) => i.id === scene.mermaid.holding);
-                return held && <div className="held" style={{ left: HAND.x - 36, top: HAND.y - 36 }} onPointerDown={(e) => start(held.id, e)}><ItemArt kind={held.kind} /></div>;
+                return held && <div className="held" style={{ left: HAND.x - 36, top: HAND.y - 36 }} onPointerDown={(e) => start(held.id, e)}><ItemArt kind={held.kind} contents={held.contents} /></div>;
               })()}
             </div>
 

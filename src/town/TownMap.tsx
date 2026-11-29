@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { useGame } from '../store';
 import { tierIndex } from '../lib/game';
 import { chime, say } from '../lib/sound';
-import { MAP_PLACES, type MapPlace } from '../content/places';
+import { MAP_PLACES, MAP_W, type MapPlace } from '../content/places';
+import { useTown } from './townStore';
 import { OUT, ol, olThin } from '../mermaid/style';
 import { Mermaid } from '../mermaid/Mermaid';
 import { Building } from './Building';
@@ -11,7 +12,7 @@ import { Fish, Kelp } from './scenes/common';
 import { SceneBubbles } from './Ambient';
 import { useStageScale } from './useStageScale';
 
-const W = 3200, H = 900;
+const W = MAP_W, H = 900;
 
 function Jelly({ x, y, c, delay }: { x: number; y: number; c: string; delay: number }) {
   return (
@@ -49,10 +50,10 @@ function MapBack() {
       <rect y="700" width={W} height="200" fill="#ffe6b3" />
       <path d={`M0 700 C400 680 800 715 1200 698 C1600 682 2000 716 2400 700 C2800 684 3000 712 3200 698`} fill="none" stroke={OUT} strokeWidth="3" />
       <rect y="770" width={W} height="64" fill="#f2cf9a" />
-      {Array.from({ length: 64 }, (_, i) => <ellipse key={i} cx={i * 50 + 25} cy={802 + (i % 2) * 8} rx="16" ry="8" fill="#e8bd84" />)}
+      {Array.from({ length: Math.ceil(W / 50) }, (_, i) => <ellipse key={i} cx={i * 50 + 25} cy={802 + (i % 2) * 8} rx="16" ry="8" fill="#e8bd84" />)}
       <path d={`M0 770 H${W} M0 834 H${W}`} stroke={OUT} strokeOpacity=".35" strokeWidth="3" />
-      {Array.from({ length: 18 }, (_, i) => <Kelp key={i} x={40 + i * 180 + (i % 3) * 20} y={712} h={90 + (i % 4) * 40} color={i % 2 ? '#5cc98a' : '#3fb57a'} delay={i * 0.3} />)}
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: Math.ceil(W / 180) }, (_, i) => <Kelp key={i} x={40 + i * 180 + (i % 3) * 20} y={712} h={90 + (i % 4) * 40} color={i % 2 ? '#5cc98a' : '#3fb57a'} delay={i * 0.3} />)}
+      {Array.from({ length: Math.ceil(W / 270) }, (_, i) => (
         <g key={i}>
           <path d={`M${120 + i * 270} 870 c-10 -40 10 -40 0 -70 M${120 + i * 270} 840 c14 -14 24 -10 30 -24 M${120 + i * 270} 850 c-14 -10 -24 -6 -30 -20`} fill="none" stroke={['#ff8fab', '#ffb86b', '#b48cff'][i % 3]} strokeWidth="10" strokeLinecap="round" />
           <circle cx={200 + i * 270} cy="880" r="10" fill="#fff4f8" {...olThin} />
@@ -66,7 +67,7 @@ function MapLife() {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="sceneSvg" aria-hidden="true">
       <g className="school1"><Fish x={0} y={150} color="#ffd84d" /><Fish x={50} y={180} color="#ffd84d" scale={0.8} /><Fish x={-30} y={200} color="#ffd84d" scale={0.9} /></g>
-      <g className="school2"><Fish x={3200} y={260} color="#ff8fab" flip /><Fish x={3250} y={290} color="#ff8fab" flip scale={0.8} /></g>
+      <g className="school2"><Fish x={3600} y={260} color="#ff8fab" flip /><Fish x={3250} y={290} color="#ff8fab" flip scale={0.8} /></g>
       <g className="school3"><Fish x={0} y={620} color="#b48cff" scale={0.9} /><Fish x={-60} y={640} color="#7fd3ee" scale={0.7} /></g>
       <g transform="translate(0 110)"><TurtleBus /></g>
       <Jelly x={1060} y={180} c="#ffb3e0" delay={0} />
@@ -79,6 +80,7 @@ function MapLife() {
 export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; onExit: () => void }) {
   const k = useStageScale(1600, H);
   const look = useGame((s) => s.look);
+  const wear = useTown((s) => s.wear);
   const sparkle = useGame((s) => s.sparkle);
   const [me, setMe] = useState({ x: 720, y: 600 });
   const [busy, setBusy] = useState(false);
@@ -113,7 +115,7 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
             ))}
             <div className="mapShadow" style={{ left: me.x - 50 }} />
             <div className="ent mapMermaid" style={{ left: me.x - 70, top: me.y - 115, width: 140, height: 231 }}>
-              <div className="mmInner" style={{ transform: `rotate(${lean}deg)` }}><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} /></div></div>
+              <div className="mmInner" style={{ transform: `rotate(${lean}deg)` }}><div className="swimBob"><Mermaid look={look} tier={tierIndex(sparkle)} wear={wear} /></div></div>
               <div className="breath" aria-hidden="true"><span /><span /><span /></div>
             </div>
             <SceneBubbles w={W} h={H} n={20} />

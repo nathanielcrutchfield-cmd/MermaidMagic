@@ -17,6 +17,7 @@ export const DINER: PlaceDef = {
       'Bread in the toaster makes toast! Pop!',
       'Syrup on pancakes is my favorite!',
       'Fresh orange juice! Put a glass in the juicer!',
+      'Coral is hungry! Bring her some breakfast!',
     ],
   },
   toys: [{ id: 'bell', x: 545, y: 380, w: 70, h: 70, say: 'Ding! Order up!', fx: 'notes' }],
@@ -40,10 +41,8 @@ export const DINER: PlaceDef = {
       { id: 'jug', spawns: 'pancake-batter', x: 260, y: 80, w: 100, h: 100, out: { x: 310, y: 800 }, max: 6, say: 'Pancake batter!' },
       { id: 'glasses', spawns: 'glass', x: 400, y: 90, w: 110, h: 90, out: { x: 455, y: 800 }, max: 6, say: 'A glass!' },
     ],
-    zones: [
-      { id: 'boothL', kind: 'seat', x: 1170, y: 470, w: 130, h: 400, snap: { x: 1230, y: 560 } },
-      { id: 'boothR', kind: 'seat', x: 1470, y: 470, w: 130, h: 400, snap: { x: 1535, y: 560 } },
-    ],
+    zones: [{ id: 'boothL', kind: 'seat', x: 1170, y: 470, w: 130, h: 400, snap: { x: 1230, y: 560 } }],
+    customers: [{ id: 'coral', name: 'Coral', x: 1465, y: 420, w: 150, h: 300, look: { skin: 'peach', hairStyle: 'pigtails', hairColor: 'sky', eyes: 'happy', eyeColor: 'blue', tailStyle: 'classic', tailColor: 'apricot', acc: 'bow', pet: 'none' } }],
     trash: { x: 10, y: 760, w: 110, h: 135 },
     recipes: [
       { station: 'stove', drop: 'egg', makes: 'egg-fried', time: 2600, say: 'Sizzle! A fried egg!' },

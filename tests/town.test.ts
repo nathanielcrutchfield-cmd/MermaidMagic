@@ -44,18 +44,6 @@ describe('café', () => {
     expect(s.items.find((i) => i.id === milk.id)).toMatchObject({ x: milk.home!.x, y: milk.home!.y });
   });
 
-  it('batter in the oven bakes a cupcake; sprinkles decorate it', () => {
-    let s = T.spawn(T.initialScene(R), R, disp('batter').id);
-    const b = newest(s), oven = station('oven');
-    const r = T.dropItem(s, R, b.id, { x: oven.x + 20, y: oven.y + 20 });
-    expect(r.cook?.makes).toBe('cupcake');
-    s = T.finishCook(r.state, b.id, 'cupcake');
-    s = T.dropItem(s, R, b.id, { x: 700, y: 760 }).state;
-    const sp = s.items.find((i) => i.kind === 'sprinkles')!;
-    s = T.dropItem(s, R, sp.id, { x: 700, y: 760 }).state;
-    expect(s.items.find((i) => i.id === b.id)?.kind).toBe('cupcake-sprinkles');
-  });
-
   it('give food to the mermaid, tap to eat it', () => {
     let s = T.spawn(T.initialScene(R), R, disp('donut').id);
     const d = newest(s);

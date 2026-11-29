@@ -18,6 +18,7 @@ export const SALON: PlaceDef = {
       'Float into the chair and look in the mirror!',
       'Drop a color bottle on your hair to try it!',
       'Snip snip! The scissors change your hairstyle!',
+      'Brush her hair with the brush! So shiny!',
       'Try a bow or a crown from the shelf!',
       'Love it? Tap Keep It to keep your new look!',
     ],
@@ -44,6 +45,7 @@ export const SALON: PlaceDef = {
     onMermaid: {
       ...Object.fromEntries(dyes.map((d) => [`dye-${d.id}`, { set: { cat: 'hairColor', id: d.id }, say: `${d.label} hair!` }])),
       scissors: { cycle: { cat: 'hairStyle', dir: 1 }, say: 'Snip snip! New hairstyle!' },
+      brush: { say: 'Brush, brush, brush! So smooth and shiny!' },
       comb: { cycle: { cat: 'hairStyle', dir: -1 }, say: 'Comb, comb, comb!' },
       'acc-bow': { toggle: { cat: 'acc', id: 'bow' }, say: 'A bow!' },
       'acc-flower': { toggle: { cat: 'acc', id: 'flower' }, say: 'A flower!' },
@@ -57,6 +59,7 @@ export const SALON: PlaceDef = {
         ...dyes.map((d, i) => ({ kind: `dye-${d.id}`, x: dyeX[i], y: i < 5 ? SHELF1 : SHELF2, tool: true })),
         { kind: 'scissors', x: 380, y: 560, tool: true },
         { kind: 'comb', x: 470, y: 560, tool: true },
+        { kind: 'brush', x: 1450, y: 365, tool: true },
         ...['bow', 'flower', 'starfish', 'crown', 'pearl-tiara'].map((a, i) => ({ kind: `acc-${a}`, x: 100 + i * 90, y: SHELF1, tool: true })),
       ],
     },

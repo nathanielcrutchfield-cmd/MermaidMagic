@@ -34,10 +34,20 @@ export function CafeBack() {
       <path d="M1150 150 h36 l-4 40 h-28 z M1186 160 c14 0 14 20 0 20" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
       <path d="M1240 190 l8 -30 h34 l8 30 z M1244 160 c0 -24 42 -24 42 0" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
       <circle cx="1370" cy="172" r="22" fill="none" stroke="#fff" strokeWidth="4" /><circle cx="1370" cy="172" r="7" fill="none" stroke="#fff" strokeWidth="4" />
-      {/* jar shelf */}
-      <rect x="40" y="170" width="330" height="16" rx="5" fill="#a8744a" {...ol} />
-      {[['#ff9ec4', 70], ['#ffd84d', 130], ['#9be87a', 190], ['#b48cff', 250], ['#7fd3ee', 310]].map(([c, x]) => (
-        <g key={x}><rect x={Number(x) - 22} y="114" width="44" height="56" rx="10" fill="#fff" fillOpacity=".7" {...olThin} /><rect x={Number(x) - 16} y="134" width="32" height="32" rx="7" fill={String(c)} /><rect x={Number(x) - 24} y="104" width="48" height="14" rx="5" fill={String(c)} {...olThin} /></g>
+      {/* pantry shelf (ingredients sit on it) and egg carton */}
+      <rect x="30" y="170" width="610" height="16" rx="5" fill="#a8744a" {...ol} />
+      <path d="M60 186 l14 24 M610 186 l-14 24" stroke={OUT} strokeWidth="6" strokeLinecap="round" />
+      <rect x="545" y="120" width="85" height="50" rx="8" fill="#e8d2b0" {...ol} />
+      {[565, 588, 611].map((x) => <ellipse key={x} cx={x} cy="118" rx="10" ry="13" fill="#fffaf0" {...olThin} />)}
+      <path d="M545 120 L630 120" stroke={OUT} strokeWidth="3" />
+      {/* fruit crates at the back */}
+      <rect x="1110" y="393" width="460" height="14" rx="5" fill="#a8744a" {...ol} />
+      {[['#ff5f7a', 1175], ['#ffe066', 1285], ['#5a6cff', 1395], ['#ffa53b', 1505]].map(([c, x]) => (
+        <g key={String(x)}>
+          {[[-24, 318], [0, 310], [24, 318], [-12, 300], [12, 300]].map(([dx, y], i) => <circle key={i} cx={Number(x) + dx} cy={y} r="15" fill={String(c)} {...olThin} />)}
+          <rect x={Number(x) - 48} y="322" width="96" height="71" rx="8" fill="#d9a066" {...ol} />
+          <path d={`M${Number(x) - 48} 346 H${Number(x) + 48} M${Number(x) - 48} 370 H${Number(x) + 48}`} stroke={OUT} strokeOpacity=".35" strokeWidth="3" />
+        </g>
       ))}
       <Lamp x={300} len={20} color="#ff9ec4" />
       <Lamp x={1000} len={50} color="#ffd84d" />
@@ -107,11 +117,14 @@ export function CafeFront() {
           <path d={`M296 ${448 - i * 34} L364 ${448 - i * 34} L358 ${408 - i * 34} L302 ${408 - i * 34} Z`} fill="#fff" {...ol} />
         </g>
       ))}
-      {/* batter bowl and whisk */}
-      <path d="M708 300 L760 400" stroke="#cfd8e3" strokeWidth="9" strokeLinecap="round" />
-      <path d="M690 400 C690 470 810 470 810 400 Z" fill="#7fd3ee" {...ol} />
-      <ellipse cx="750" cy="400" rx="60" ry="14" fill="#f7e2b5" {...ol} />
-      <path d="M704 420 C712 440 730 450 746 452" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="5" strokeLinecap="round" />
+      {/* stack of mixing bowls */}
+      {[0, 1, 2].map((i) => <path key={i} d={`M695 ${452 - i * 22} C695 ${486 - i * 22} 805 ${486 - i * 22} 805 ${452 - i * 22} Z`} fill="#7fd3ee" {...ol} />)}
+      {/* smoothie maker */}
+      <rect x="585" y="410" width="90" height="44" rx="12" fill="#ff8fc0" {...ol} />
+      <circle cx="630" cy="432" r="9" fill="#fff" {...olThin} />
+      <path d="M592 410 L586 290 C586 270 674 270 674 290 L668 410 Z" fill="#e8f8ff" fillOpacity=".55" {...ol} />
+      <rect x="590" y="262" width="80" height="22" rx="8" fill="#ff6fae" {...ol} />
+      <path d="M600 300 L604 396" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".8" />
     </SceneSvg>
   );
 }

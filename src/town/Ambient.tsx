@@ -20,7 +20,8 @@ export function Splash({ x, y }: { x: number; y: number }) {
   );
 }
 
-const FX = { notes: ['🎵', '🎶', '🎵', '✨'], bubbles: ['🫧', '🫧', '🫧', '✨'], sparkle: ['✨', '⭐', '💖', '✨'] };
+const FX = { notes: ['🎵', '🎶', '🎵', '✨'], bubbles: ['🫧', '🫧', '🫧', '✨'], sparkle: ['✨', '⭐', '💖', '✨'], hearts: ['💖', '💕', '💗', '✨'] };
+export type FxKind = keyof typeof FX;
 
 /** Little burst of notes / bubbles / sparkles when you tap a toy or try on a look. */
 export function FxBurst({ x, y, kind }: { x: number; y: number; kind: keyof typeof FX }) {
