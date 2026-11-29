@@ -1,48 +1,99 @@
-// Hair is drawn in two layers: behind the head and in front (bangs).
-// Style index: 0 Long, 1 Curly, 2 Pigtails, 3 Bob, 4 Bun, 5 Mega Waves.
+import { SHINE, ol } from '../style';
 
-const CURLS: [number, number][] = [[70, 60], [130, 60], [64, 86], [136, 86], [66, 112], [134, 112], [72, 136], [128, 136], [100, 38], [78, 42], [122, 42]];
-const FRONT_CURLS: [number, number][] = [[82, 40], [100, 34], [118, 40], [72, 52], [128, 52]];
-const BANGS = 'M70 62 C72 34 128 34 130 62 C120 50 110 56 100 44 C92 56 80 50 70 62 Z';
-const BOB_FRONT = 'M68 64 C66 32 134 32 132 64 C120 56 80 56 68 64 Z';
+// Hair is two layers: behind the head and in front (bangs).
+// Style index: 0 Long, 1 Curly, 2 Pigtails, 3 Bob, 4 Space Buns, 5 Mega Waves.
+
+const CAP = 'M34 104 C26 52 64 24 100 24 C136 24 174 52 166 104 Z';
+const LONG = 'M38 98 C26 44 68 22 100 22 C132 22 174 44 162 98 C170 142 172 192 160 230 C150 238 136 226 126 232 C112 240 88 240 74 232 C64 226 50 238 40 230 C28 192 30 142 38 98 Z';
+const WAVES = 'M36 96 C22 40 68 18 100 18 C132 18 178 40 164 96 C186 128 158 156 180 186 C168 210 188 232 166 252 C150 262 136 248 120 258 C108 266 92 266 80 258 C64 248 50 262 34 252 C12 232 32 210 20 186 C42 156 14 128 36 96 Z';
+const BOB = 'M36 104 C26 50 64 26 100 26 C136 26 174 50 164 104 C168 124 170 142 164 160 C150 168 132 162 124 156 L76 156 C68 162 50 168 36 160 C30 142 32 124 36 104 Z';
+const BANGS = 'M40 104 C34 56 64 32 100 32 C136 32 166 56 160 104 C154 88 146 78 136 72 C128 84 110 88 100 76 C92 88 70 90 62 76 C54 82 46 92 40 104 Z';
+const BOB_BANGS = 'M40 100 C36 54 66 32 100 32 C134 32 164 54 160 100 C152 86 142 80 128 80 L72 80 C58 80 48 86 40 100 Z';
+const SIDE_LOCK = 'M40 96 C34 130 40 164 50 188 C60 184 64 168 62 146 C60 124 56 106 50 92 Z';
+
+const CURLS: [number, number, number][] = [[46, 84, 22], [154, 84, 22], [40, 120, 22], [160, 120, 22], [44, 156, 21], [156, 156, 21], [54, 188, 19], [146, 188, 19], [74, 34, 24], [126, 34, 24], [100, 26, 24], [58, 52, 22], [142, 52, 22]];
+const FRONT_CURLS: [number, number, number][] = [[52, 84, 13], [148, 84, 13], [62, 64, 15], [138, 64, 15], [80, 50, 16], [120, 50, 16], [100, 46, 16]];
+
+function Shine({ big = false }) {
+  return (
+    <>
+      <path d={big ? 'M60 56 C72 42 88 38 100 38' : 'M64 58 C74 48 86 44 96 43'} {...SHINE} strokeWidth="5" />
+      <path d="M118 44 C124 45 130 48 134 52" {...SHINE} strokeWidth="4" />
+    </>
+  );
+}
 
 export function HairBack({ style, fill }: { style: number; fill: string }) {
   switch (style) {
     case 1:
-      return <>{CURLS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="15" fill={fill} />)}</>;
+      return <>{CURLS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={fill} {...ol} />)}</>;
     case 2:
       return (
         <>
-          <circle cx="100" cy="62" r="35" fill={fill} />
-          <ellipse cx="56" cy="108" rx="14" ry="34" fill={fill} />
-          <ellipse cx="144" cy="108" rx="14" ry="34" fill={fill} />
-          <circle cx="62" cy="76" r="5" fill="#ff6fae" />
-          <circle cx="138" cy="76" r="5" fill="#ff6fae" />
+          {[[-1, 34], [1, 166]].map(([s, x]) => (
+            <g key={x}>
+              <path d={`M${x} 118 C${x + s * 28} 132 ${x + s * 26} 186 ${x + s * 6} 206 C${x - s * 10} 196 ${x - s * 12} 150 ${x} 118 Z`} fill={fill} {...ol} />
+              <path d={`M${x + s * 8} 140 C${x + s * 16} 158 ${x + s * 14} 176 ${x + s * 6} 190`} {...SHINE} strokeWidth="3.5" />
+            </g>
+          ))}
+          <path d={CAP} fill={fill} {...ol} />
+          <circle cx="40" cy="116" r="7" fill="#ff6fae" {...ol} />
+          <circle cx="160" cy="116" r="7" fill="#ff6fae" {...ol} />
         </>
       );
     case 3:
-      return <path d="M64 70 C58 28 142 28 136 70 L140 108 C122 118 78 118 60 108 Z" fill={fill} />;
+      return <path d={BOB} fill={fill} {...ol} />;
     case 4:
       return (
         <>
-          <circle cx="100" cy="62" r="35" fill={fill} />
-          <circle cx="100" cy="24" r="17" fill={fill} />
+          {[52, 148].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="36" r="27" fill={fill} {...ol} />
+              <path d={`M${x - 14} 26 C${x - 8} 16 ${x + 4} 14 ${x + 12} 20`} {...SHINE} strokeWidth="4" />
+            </g>
+          ))}
+          <path d={CAP} fill={fill} {...ol} />
         </>
       );
     case 5:
-      return <path d="M62 64 C52 24 148 24 138 64 C160 96 140 128 158 160 C140 188 162 204 144 220 C120 212 80 212 56 220 C38 204 60 188 42 160 C60 128 40 96 62 64 Z" fill={fill} />;
+      return (
+        <>
+          <path d={WAVES} fill={fill} {...ol} />
+          <path d="M28 190 C36 206 32 222 40 236 M172 190 C164 206 168 222 160 236" {...SHINE} strokeWidth="4" />
+        </>
+      );
     default:
-      return <path d="M66 64 C60 26 140 26 134 64 C142 104 146 150 134 178 C120 170 80 170 66 178 C54 150 58 104 66 64 Z" fill={fill} />;
+      return (
+        <>
+          <path d={LONG} fill={fill} {...ol} />
+          <path d="M36 150 C38 180 42 204 48 222 M164 150 C162 180 158 204 152 222" {...SHINE} strokeWidth="4" />
+        </>
+      );
   }
 }
 
 export function HairFront({ style, fill, sheen }: { style: number; fill: string; sheen?: string }) {
-  if (style === 1) return <>{FRONT_CURLS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="12" fill={fill} />)}</>;
-  const d = style === 3 ? BOB_FRONT : BANGS;
+  if (style === 1) {
+    return (
+      <>
+        {FRONT_CURLS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={fill} {...ol} />)}
+        <path d="M74 44 C80 40 88 39 94 40" {...SHINE} strokeWidth="4" />
+      </>
+    );
+  }
+  const d = style === 3 ? BOB_BANGS : BANGS;
+  const locks = style === 0 || style === 5;
   return (
     <>
-      <path d={d} fill={fill} />
+      {locks && (
+        <>
+          <path d={SIDE_LOCK} fill={fill} {...ol} />
+          <path d={SIDE_LOCK} fill={fill} {...ol} transform="translate(200 0) scale(-1 1)" />
+        </>
+      )}
+      <path d={d} fill={fill} {...ol} />
       {sheen && <path d={d} fill={sheen} />}
+      <Shine big={style === 3} />
     </>
   );
 }

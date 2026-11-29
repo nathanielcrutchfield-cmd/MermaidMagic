@@ -15,7 +15,7 @@ export const CATEGORIES = {
   ] },
   hairStyle: { label: 'Hair', icon: '💇‍♀️', type: 'style', options: [
     c('long', 'long', 'Long'), c('curly', 'curly', 'Curly'), c('pigtails', 'pigtails', 'Pigtails'),
-    c('bob', 'bob', 'Bob'), c('bun', 'bun', 'Bun', 30), c('mega-waves', 'mega-waves', 'Mega Waves', 50),
+    c('bob', 'bob', 'Bob'), c('bun', 'bun', 'Space Buns', 30), c('mega-waves', 'mega-waves', 'Mega Waves', 50),
   ] },
   hairColor: { label: 'Hair Color', icon: '🌈', type: 'color', options: [
     c('pink', '#F8B4D9'), c('lilac', '#CDB4F8'), c('mint', '#B4F0D6'), c('sky', '#B4D8F8'),

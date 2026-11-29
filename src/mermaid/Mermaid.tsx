@@ -4,7 +4,7 @@ import { resolveLook } from '../lib/twin';
 import { fillFor } from './geometry';
 import { Defs } from './parts/Defs';
 import { HairBack, HairFront } from './parts/Hair';
-import { Tail } from './parts/Tail';
+import { Tail, Sash } from './parts/Tail';
 import { Torso, ShellTop, Head } from './parts/Body';
 import { Face } from './parts/Face';
 import { Accessory, Pet, Twinkles, Wisps, Zzz } from './parts/Extras';
@@ -33,8 +33,9 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
       <g className={still ? '' : 'float'}>
         {twin && <Wisps />}
         <HairBack style={r.hairStyle} fill={hair} />
-        <Torso skin={r.skin} />
         <Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} />
+        <Torso skin={r.skin} />
+        <Sash />
         <ShellTop fill={tail} />
         <Head skin={r.skin} />
         <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} />

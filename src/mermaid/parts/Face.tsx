@@ -1,56 +1,61 @@
 import { star } from '../geometry';
+import { OUT } from '../style';
 
 // Eye style index: 0 Round, 1 Sparkly, 2 Happy, 3 Big.
 type EyeProps = { cx: number; cy: number; right: boolean; style: number; color: string; skin: string; twin: boolean; sleeping: boolean };
 
-function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
-  if (twin) {
-    // Narrowed, half-lidded eyes
-    return (
-      <>
-        <circle cx={cx} cy={cy} r="5.5" fill="#fff" />
-        <circle cx={cx} cy={cy + 1} r="3.8" fill={color} />
-        <circle cx={cx} cy={cy + 1} r="1.8" fill="#1b1030" />
-        <rect x={cx - 7} y={cy - 9} width="14" height="8" fill={skin} />
-        <path d={`M${cx - 6.5} ${cy - 1} L${cx + 6.5} ${cy - 1}`} stroke="#2a1b3d" strokeWidth="2.2" strokeLinecap="round" />
-      </>
-    );
-  }
-  if (sleeping) return <path d={`M${cx - 5} ${cy - 1} Q${cx} ${cy + 4} ${cx + 5} ${cy - 1}`} stroke="#3a2a4a" strokeWidth="2.6" fill="none" strokeLinecap="round" />;
-  if (style === 2) return <path d={`M${cx - 5} ${cy + 2} Q${cx} ${cy - 5} ${cx + 5} ${cy + 2}`} stroke="#3a2a4a" strokeWidth="2.8" fill="none" strokeLinecap="round" />;
+const LASH = { fill: 'none', stroke: OUT, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-  const lash = (
-    <>
-      <path d={`M${cx - 5} ${cy - 11} Q${cx} ${cy - 14} ${cx + 5} ${cy - 11}`} stroke="#8a6a5a" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity=".7" />
-      <path d={`M${right ? cx + 5.5 : cx - 5.5} ${cy - 2} l${right ? 2.5 : -2.5} -1.5`} stroke="#3a2a4a" strokeWidth="1.6" strokeLinecap="round" />
-    </>
-  );
-  if (style === 3) {
+function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
+  const s = right ? 1 : -1; // outer corner direction
+  if (sleeping) {
     return (
       <>
-        <ellipse cx={cx} cy={cy} rx="6.5" ry="8" fill="#fff" />
-        <ellipse cx={cx} cy={cy + 1} rx="5.5" ry="7" fill={color} />
-        <ellipse cx={cx} cy={cy + 1.5} rx="2.6" ry="3.4" fill="#1b1030" />
-        <circle cx={cx + 2} cy={cy - 2.5} r="2.2" fill="#fff" />
-        <circle cx={cx - 2} cy={cy + 3.5} r="1.1" fill="#fff" />
-        {lash}
+        <path d={`M${cx - 12} ${cy} Q${cx} ${cy + 10} ${cx + 12} ${cy}`} {...LASH} strokeWidth="3.4" />
+        <path d={`M${cx + s * 11} ${cy + 1} l${s * 5} 3`} {...LASH} strokeWidth="2.6" />
       </>
     );
   }
+  if (style === 2 && !twin) {
+    return (
+      <>
+        <path d={`M${cx - 12} ${cy + 5} Q${cx} ${cy - 10} ${cx + 12} ${cy + 5}`} {...LASH} strokeWidth="4" />
+        <path d={`M${cx + s * 11} ${cy + 1} l${s * 5} -4`} {...LASH} strokeWidth="2.6" />
+      </>
+    );
+  }
+  const big = style === 3;
+  const rx = big ? 15 : 13.5, ry = big ? 18 : 16, ir = big ? 12.5 : 11;
   return (
     <>
-      <circle cx={cx} cy={cy} r="6" fill="#fff" />
-      <circle cx={cx} cy={cy + 0.5} r="4.3" fill={color} />
-      <circle cx={cx} cy={cy + 0.5} r="2" fill="#1b1030" />
-      {style === 1 ? (
+      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" stroke={OUT} strokeWidth="2" />
+      <circle cx={cx} cy={cy + 2} r={ir} fill={color} />
+      <ellipse cx={cx} cy={cy + 7} rx={ir * 0.75} ry={ir * 0.45} fill="#fff" opacity=".28" />
+      <circle cx={cx} cy={cy + 2} r={ir * 0.45} fill="#1d0e26" />
+      {style === 1 && !twin ? (
         <>
-          <path d={star(cx + 1.8, cy - 1.8, 2.6, 1)} fill="#fff" />
-          <circle cx={cx - 2} cy={cy + 2.4} r=".9" fill="#fff" />
+          <path d={star(cx + 4.5, cy - 3, 5.5, 2.2)} fill="#fff" />
+          <path d={star(cx - 5, cy + 7, 2.8, 1.1)} fill="#fff" />
         </>
       ) : (
-        <circle cx={cx + 1.6} cy={cy - 1.6} r="1.4" fill="#fff" />
+        <>
+          <circle cx={cx + 4.5} cy={cy - 3} r={big ? 5 : 4.2} fill="#fff" />
+          <circle cx={cx - 4.5} cy={cy + 7} r={big ? 2.4 : 2} fill="#fff" />
+          {big && <circle cx={cx + 7} cy={cy + 4} r="1.4" fill="#fff" />}
+        </>
       )}
-      {lash}
+      {twin ? (
+        <>
+          {/* heavy half-closed lid, slanting down toward the nose */}
+          <path d={`M${cx - 17} ${cy - 20} L${cx + 17} ${cy - 20} L${cx + 17} ${cy - (right ? 6 : -2)} L${cx - 17} ${cy - (right ? -2 : 6)} Z`} fill={skin} />
+          <path d={`M${cx - 15} ${cy - (right ? -2 : 6)} L${cx + 15} ${cy - (right ? 6 : -2)}`} {...LASH} strokeWidth="4" />
+        </>
+      ) : (
+        <>
+          <path d={`M${cx - rx - 1} ${cy - 2} C${cx - rx + 2} ${cy - ry - 2} ${cx + rx - 2} ${cy - ry - 2} ${cx + rx + 1} ${cy - 4}`} {...LASH} strokeWidth="3.8" />
+          <path d={`M${cx + s * (rx - 1)} ${cy - 8} l${s * 6} -5 M${cx + s * (rx + 1)} ${cy - 3} l${s * 6} -2`} {...LASH} strokeWidth="2.4" />
+        </>
+      )}
     </>
   );
 }
@@ -58,20 +63,24 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
 export function Face(p: { style: number; color: string; skin: string; twin: boolean; sleeping: boolean }) {
   return (
     <>
-      <Eye cx={88} cy={68} right={false} {...p} />
-      <Eye cx={112} cy={68} right {...p} />
       {p.twin ? (
-        <>
-          {/* angled brows + smirk */}
-          <path d="M81 57 L94 61 M119 57 L106 61" stroke="#2a1b3d" strokeWidth="3" strokeLinecap="round" />
-          <path d="M92 84 Q101 86 109 79" stroke="#5a2a4a" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-        </>
+        <path d="M60 82 L92 92 M140 82 L108 92" {...LASH} strokeWidth="4" />
+      ) : (
+        <path d="M64 84 Q76 78 88 83 M136 84 Q124 78 112 83" {...LASH} strokeWidth="2.6" strokeOpacity=".6" />
+      )}
+      <Eye cx={76} cy={106} right={false} {...p} />
+      <Eye cx={124} cy={106} right {...p} />
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff7f9f" opacity={p.twin ? 0.15 : 0.45} />
+      <ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff7f9f" opacity={p.twin ? 0.15 : 0.45} />
+      <path d="M98 120 q2 2.5 4 0" {...LASH} strokeWidth="2" strokeOpacity=".5" />
+      {p.twin ? (
+        <path d="M90 134 Q103 138 112 127" {...LASH} strokeWidth="3" />
+      ) : p.sleeping ? (
+        <path d="M93 132 Q100 137 107 132" {...LASH} strokeWidth="2.8" />
       ) : (
         <>
-          <circle cx="81" cy="78" r="5" fill="#ff8fb3" opacity=".45" />
-          <circle cx="119" cy="78" r="5" fill="#ff8fb3" opacity=".45" />
-          <path d="M98.5 74 q1.5 2 3 0" stroke="#c08070" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-          <path d={`M92 82 Q100 ${p.sleeping ? 86 : 90} 108 82`} stroke="#d0587a" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M88 129 Q100 146 112 129 Q100 133 88 129 Z" fill="#8a2a4c" stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
+          <ellipse cx="100" cy="138" rx="5.5" ry="2.6" fill="#ff8fab" />
         </>
       )}
     </>
