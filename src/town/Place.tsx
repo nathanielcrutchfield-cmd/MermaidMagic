@@ -1,0 +1,192 @@
+// One play place: everything can be dragged, combined, cooked, eaten, sat on…
+import { useEffect, useRef, useState } from 'react';
+import { useGame } from '../store';
+import { tierIndex } from '../lib/game';
+import * as T from '../lib/town';
+import type { PlaceDef } from '../content/places/types';
+import { chime, say } from '../lib/sound';
+import { Mermaid } from '../mermaid/Mermaid';
+import { ItemArt, ITEM_NAMES } from './items';
+import { SCENE_ART } from './scenes';
+import { SceneBubbles, Splash } from './Ambient';
+import { useStageScale } from './useStageScale';
+
+const W = 1600, H = 900, ITEM = 96;
+const HAND = { x: 120, y: 165 }; // where held things sit, inside the mermaid's 160×264 box
+
+/** Scenes stay as you left them while the app is open. */
+const memory = new Map<string, T.SceneState>();
+
+type Drag = { id: string; dx: number; dy: number; x: number; y: number; sx: number; sy: number; moved: boolean };
+
+const SOUND = { pop: 1, grab: 1, trash: 2, magic: 3 } as const;
+
+export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }) {
+  const art = SCENE_ART[place.id];
+  const rules = place.rules;
+  const k = useStageScale(W, H);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [scene, setSceneRaw] = useState<T.SceneState>(() => memory.get(place.id) ?? T.initialScene(rules));
+  const sceneRef = useRef(scene);
+  const setScene = (s: T.SceneState) => { sceneRef.current = s; memory.set(place.id, s); setSceneRaw(s); };
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const [cooking, setCooking] = useState<string[]>([]);
+  const [bubble, setBubble] = useState<string | null>(null);
+  const [talking, setTalking] = useState(false);
+  const [anim, setAnim] = useState<'' | 'slide' | 'hop'>('');
+  const [splash, setSplash] = useState(0);
+  const [hop, setHop] = useState<string | null>(null);
+  const look = useGame((s) => s.look);
+  const sparkle = useGame((s) => s.sparkle);
+  const lineRef = useRef(0);
+
+  useEffect(() => { say(place.welcome); }, [place.welcome]);
+
+  // The character chats on their own now and then (speech bubble only).
+  useEffect(() => {
+    const t = setInterval(() => talk(false), 15000);
+    return () => clearInterval(t);
+  });
+
+  function talk(voice: boolean) {
+    const line = place.npc.lines[lineRef.current++ % place.npc.lines.length];
+    setBubble(line); setTalking(true);
+    if (voice) say(line);
+    setTimeout(() => { setTalking(false); setBubble(null); }, 3200);
+  }
+
+  const toStage = (e: React.PointerEvent) => {
+    const r = stageRef.current!.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+  };
+
+  const pos = (id: string) => (id === 'mermaid' ? scene.mermaid : scene.items.find((i) => i.id === id)!);
+
+  function start(id: string, e: React.PointerEvent) {
+    e.stopPropagation();
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+    const p = toStage(e);
+    let at: T.Pt = pos(id);
+    if (id !== 'mermaid' && scene.mermaid.holding === id) at = { x: scene.mermaid.x - 80 + HAND.x, y: scene.mermaid.y - 132 + HAND.y };
+    setDrag({ id, dx: p.x - at.x, dy: p.y - at.y, x: at.x, y: at.y, sx: p.x, sy: p.y, moved: false });
+  }
+
+  function move(e: React.PointerEvent) {
+    if (!drag) return;
+    const p = toStage(e);
+    const moved = drag.moved || Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8;
+    setDrag({ ...drag, x: clamp(p.x - drag.dx, 40, W - 40), y: clamp(p.y - drag.dy, 40, H - 30), moved });
+  }
+
+  function end() {
+    if (!drag) return;
+    const d = drag;
+    setDrag(null);
+    if (!d.moved) return tap(d.id);
+    if (d.id === 'mermaid') return dropMermaid({ x: d.x, y: d.y });
+    const r = T.dropItem(sceneRef.current, rules, d.id, { x: d.x, y: d.y });
+    setScene(r.state);
+    if (r.sound) chime(SOUND[r.sound]);
+    if (r.say) say(r.say);
+    if (r.cook) {
+      const c = r.cook;
+      setCooking((l) => [...l, c.itemId]);
+      setTimeout(() => {
+        setCooking((l) => l.filter((x) => x !== c.itemId));
+        const before = sceneRef.current.items.find((i) => i.id === c.itemId);
+        const after = T.finishCook(sceneRef.current, c.itemId, c.makes);
+        setScene(after);
+        if (before?.station) { chime(4); if (c.say) say(c.say); }
+      }, c.time);
+    }
+  }
+
+  function dropMermaid(p: T.Pt) {
+    const r = T.dropMermaid(sceneRef.current, rules, p);
+    const z = r.zone;
+    if (z?.kind === 'slide' && z.snap) {
+      setScene({ ...r.state, mermaid: { ...r.state.mermaid, x: z.snap.x, y: z.snap.y } });
+      requestAnimationFrame(() => requestAnimationFrame(() => { setAnim('slide'); setScene(r.state); }));
+      setTimeout(() => setAnim(''), 1500);
+      chime(3); say('Wheeee!');
+      return;
+    }
+    setScene(r.state);
+    if (z?.kind === 'pit') { setSplash((n) => n + 1); chime(3); say('Splash!'); }
+    else if (z?.kind === 'trampoline') say('Boing! Boing!');
+    else if (z?.kind === 'seat') say('Ahh, comfy!');
+    else if (z?.kind === 'wall') say('Climbing up high!');
+  }
+
+  function tap(id: string) {
+    if (id === 'mermaid' || id === scene.mermaid.holding) {
+      const held = scene.items.find((i) => i.id === scene.mermaid.holding);
+      const r = T.eatHeld(scene, rules);
+      if (r.ate) { setScene(r.state); chime(2); say(held?.kind.startsWith('cup') || held?.kind.includes('latte') || held?.kind === 'coffee' ? 'Slurp! Yummy!' : 'Nom nom! Yummy!'); return; }
+      setAnim('hop'); setTimeout(() => setAnim(''), 600);
+      return say(held ? `I have ${ITEM_NAMES[held.kind] ?? 'something'}!` : 'Hi!');
+    }
+    const item = scene.items.find((i) => i.id === id);
+    if (item) { setHop(id); setTimeout(() => setHop(null), 500); say(ITEM_NAMES[item.kind] ?? ''); }
+  }
+
+  function dispense(d: T.Dispenser) {
+    const s = T.spawn(sceneRef.current, rules, d.id);
+    if (s === sceneRef.current) return say('That is enough for now!');
+    setScene(s); chime(1); if (d.say) say(d.say);
+  }
+
+  const mz = rules.zones.find((z) => z.id === scene.mermaid.zone);
+  const mermaidAt = drag?.id === 'mermaid' ? drag : scene.mermaid;
+  const pit = rules.zones.find((z) => z.kind === 'pit');
+
+  return (
+    <div className="townRoot" style={{ background: art.bg }} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
+      <div className="scroller">
+        <div style={{ width: W * k, height: H * k, position: 'relative' }}>
+          <div className="tstage" ref={stageRef} style={{ width: W, height: H, transform: `scale(${k})` }}>
+            <div className="layer"><art.Back /></div>
+            <button className="npcBtn" style={{ left: place.npc.x, top: place.npc.y, width: place.npc.w, height: place.npc.h }} onClick={() => talk(true)} aria-label={place.npc.name}>
+              <art.Npc talking={talking} />
+            </button>
+            {art.Front && <div className="layer"><art.Front /></div>}
+            {rules.dispensers.map((d) => <button key={d.id} className="hit" style={{ left: d.x, top: d.y, width: d.w, height: d.h }} onClick={() => dispense(d)} aria-label={d.say} />)}
+            {pit && <button className="hit" style={{ left: pit.x, top: pit.y + 220, width: pit.w, height: pit.h - 220, zIndex: 5001 }} onClick={() => { setSplash((n) => n + 1); chime(2); say('Splash!'); }} aria-label="Ball pit" />}
+            {cooking.some((id) => scene.items.find((i) => i.id === id)?.station === 'oven') && <div className="ovenGlow" />}
+            <SceneBubbles w={W} h={H} />
+
+            {scene.items.filter((i) => i.id !== scene.mermaid.holding || drag?.id === i.id).map((i) => {
+              const dragging = drag?.id === i.id;
+              const x = dragging ? drag.x : i.x, y = dragging ? drag.y : i.y;
+              return (
+                <div key={i.id} className={`ent item ${dragging ? 'dragging' : ''} ${cooking.includes(i.id) ? 'cooking' : ''} ${hop === i.id ? 'hop' : ''}`}
+                  style={{ left: x - ITEM / 2, top: y - ITEM / 2, width: ITEM, height: ITEM, zIndex: dragging ? 4900 : 1000 + Math.round(y) }}
+                  data-kind={i.kind} onPointerDown={(e) => start(i.id, e)}>
+                  <ItemArt kind={i.kind} />
+                </div>
+              );
+            })}
+
+            <div className={`ent mermaidEnt ${drag?.id === 'mermaid' ? 'dragging' : ''} ${anim} ${mz?.kind === 'trampoline' && !drag ? 'bouncing' : ''}`}
+              style={{ left: mermaidAt.x - T.MERMAID_SIZE.w / 2, top: mermaidAt.y - T.MERMAID_SIZE.h / 2, width: T.MERMAID_SIZE.w, height: T.MERMAID_SIZE.h, zIndex: drag?.id === 'mermaid' ? 4900 : 1000 + Math.round(mermaidAt.y) }}
+              onPointerDown={(e) => start('mermaid', e)}>
+              <Mermaid look={look} tier={tierIndex(sparkle)} still={!!drag} />
+              {scene.mermaid.holding && drag?.id !== scene.mermaid.holding && (() => {
+                const held = scene.items.find((i) => i.id === scene.mermaid.holding);
+                return held && <div className="held" style={{ left: HAND.x - 36, top: HAND.y - 36 }} onPointerDown={(e) => start(held.id, e)}><ItemArt kind={held.kind} /></div>;
+              })()}
+            </div>
+
+            {art.Over && <div className="layer" style={{ zIndex: 5000 }}><art.Over /></div>}
+            {splash > 0 && pit && <Splash key={splash} x={pit.x + pit.w / 2} y={pit.y + 250} />}
+            {bubble && <div className="speechBubble" style={{ left: place.npc.x + place.npc.w * 0.5, top: place.npc.y - 20 }}>{bubble}</div>}
+          </div>
+        </div>
+      </div>
+      <button className="backBtn" onClick={onExit} aria-label="Back to town">⬅</button>
+      <div className="placeName">{place.name}</div>
+    </div>
+  );
+}
+
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));

@@ -17,3 +17,12 @@ What NOT to bring over:
   shells are earned only through approved chores (Kids category + CLAUDE.md hard rules).
 
 Screenshots themselves: save them into this folder (design-refs/) from your phone/Mac so later sessions can see them.
+
+## Town and room references (Nate, Nov 29 2026)
+Screenshots of the same game's title screen, scrolling town map, a clothing shop and a bakery café.
+Not committed (public repo, someone else's art). What we took from them:
+- Title screen: big chunky logo, cast of characters, one giant round Play button.
+- Town: a wide side-scrolling map packed with colourful buildings, vehicles moving, lots of small detail.
+- Rooms: crowded with things to pick up; counters with machines; characters behind counters who idle and talk;
+  everything gently moving (lamps, steam, fish in windows).
+Our version: an underwater town with our own buildings and characters (Ollie the Octopus, Coach Shelly).

@@ -1,0 +1,21 @@
+// The town map: every place, where it sits, and whether it is open yet.
+import { CAFE } from './cafe';
+import { PLAYPLACE } from './playplace';
+import type { PlaceDef } from './types';
+
+export type RoofKind = 'shell' | 'dome' | 'wave' | 'peak' | 'tent';
+export type MapPlace = { id: string; name: string; icon: string; color: string; roof: RoofKind; roofColor: string; x: number; open: boolean };
+
+/** The map is 3200 × 900. Places sit along the sea-floor road. */
+export const MAP_PLACES: MapPlace[] = [
+  { id: 'home', name: 'Pearl Home', icon: '🐚', color: '#ffd6e7', roof: 'shell', roofColor: '#ff9ec4', x: 90, open: false },
+  { id: 'cafe', name: 'Bubble Café', icon: '☕', color: '#ffe3c2', roof: 'dome', roofColor: '#ff8fab', x: 470, open: true },
+  { id: 'salon', name: 'Hair Salon', icon: '💇‍♀️', color: '#e8dcff', roof: 'wave', roofColor: '#b48cff', x: 850, open: false },
+  { id: 'playplace', name: 'Play Place', icon: '🛝', color: '#d6f5ff', roof: 'tent', roofColor: '#ffcf4d', x: 1230, open: true },
+  { id: 'diner', name: 'Diner', icon: '🥞', color: '#fff1b8', roof: 'peak', roofColor: '#ff7a6b', x: 1610, open: false },
+  { id: 'school', name: 'School', icon: '📚', color: '#ffd9c7', roof: 'peak', roofColor: '#7fc8ff', x: 1990, open: false },
+  { id: 'bowling', name: 'Bowling', icon: '🎳', color: '#d9ffe8', roof: 'dome', roofColor: '#4fd1a5', x: 2370, open: false },
+  { id: 'bikepark', name: 'Bike Park', icon: '🛹', color: '#ffe0f0', roof: 'tent', roofColor: '#ff6fae', x: 2750, open: false },
+];
+
+export const PLACES: Record<string, PlaceDef> = { cafe: CAFE, playplace: PLAYPLACE };

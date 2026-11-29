@@ -123,3 +123,82 @@ body.night .twinCorner{display:none}
 .dots span.on{background:var(--pink)}
 .storyBtn{display:block;margin:16px auto 0;border:none;border-radius:999px;background:#fff;padding:10px 22px;font-size:20px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.1);min-height:60px}
 .btn{min-height:60px}
+/* ---------- Ocean Town ---------- */
+.townRoot{position:fixed;inset:0;z-index:15;overflow:hidden;touch-action:pan-x pan-y}
+.scroller{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.tstage{position:absolute;left:0;top:0;transform-origin:0 0}
+.layer{position:absolute;inset:0;pointer-events:none}
+.sceneSvg,.itemSvg,.npcSvg{display:block;width:100%;height:100%;overflow:visible}
+.ent{position:absolute;touch-action:none;cursor:grab}
+.ent.dragging{cursor:grabbing;filter:drop-shadow(0 14px 10px rgba(0,0,0,.25));transform:scale(1.08)}
+.item{transition:transform .15s}
+.item.hop{animation:hop .5s}
+.item.cooking{animation:cookShake .3s infinite}
+@keyframes hop{40%{transform:translateY(-30px)}}
+@keyframes cookShake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.held{position:absolute;width:72px;height:72px;touch-action:none}
+.mermaidEnt.slide{transition:left 1.3s cubic-bezier(.45,0,.75,1),top 1.3s cubic-bezier(.45,0,.75,1)}
+.mermaidEnt.slide>svg{animation:slideTilt 1.3s}
+@keyframes slideTilt{20%,80%{transform:rotate(-28deg)}}
+.mermaidEnt.hop>svg{animation:hop .6s}
+.mermaidEnt.bouncing{animation:bounce .8s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-120px)}}
+.hit{position:absolute;border:none;background:transparent;padding:0;cursor:pointer;z-index:900}
+.npcBtn{position:absolute;border:none;background:none;padding:0;cursor:pointer;animation:npcBob 3s ease-in-out infinite}
+@keyframes npcBob{50%{transform:translateY(-6px)}}
+.armL{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}
+.armR{animation:wave 1.9s ease-in-out infinite reverse}
+@keyframes wave{50%{transform:rotate(-10deg)}}
+.blink{animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.steam{animation:steam 1.6s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.swim{animation:swim .8s ease-in-out infinite}
+@keyframes swim{50%{transform:scaleX(.9) rotate(3deg)}}
+.drift{animation:drift 9s ease-in-out infinite}
+@keyframes drift{50%{transform:translateX(-60px)}}
+.sway{animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:skewX(6deg)}}
+.lamp{animation:lampSwing 5s ease-in-out infinite}
+@keyframes lampSwing{50%{transform:rotate(3deg)}}
+.ovenGlow{position:absolute;left:908px;top:468px;width:124px;height:134px;border-radius:12px;background:radial-gradient(#ffd27a,#ff8a3d 70%);opacity:.8;animation:glow 1s ease-in-out infinite;z-index:3;pointer-events:none}
+@keyframes glow{50%{opacity:.5}}
+.sceneBubbles{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;z-index:4990}
+.sceneBubbles .bub{bottom:-40px}
+.splash{position:absolute;z-index:5002;pointer-events:none}
+.splash span{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #4a2a45;animation:splash 1.1s ease-out forwards}
+@keyframes splash{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.speechBubble{position:absolute;z-index:6000;transform:translate(-50%,-100%);background:#fff;border:4px solid #4a2a45;border-radius:26px;padding:12px 20px;font-size:26px;font-weight:800;max-width:420px;text-align:center;pointer-events:none;animation:pop .25s}
+@keyframes pop{from{transform:translate(-50%,-100%) scale(.6)}}
+.backBtn{position:fixed;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 12px);z-index:16;width:72px;height:72px;border-radius:50%;border:4px solid #4a2a45;background:#ffe1f0;font-size:34px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.placeName{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 16px);z-index:16;background:#fff;border:4px solid #4a2a45;border-radius:999px;padding:4px 22px;font-size:22px;font-weight:800;pointer-events:none;white-space:nowrap}
+.building{transition:transform .2s}
+.building:active{transform:scale(.97)}
+.building.wobble{animation:wobble .5s}
+@keyframes wobble{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.closed{opacity:.92}
+.mapMermaid{transition:left 1s ease-in-out,top 1s ease-in-out;pointer-events:none;z-index:2000}
+.school1{animation:schoolR 34s linear infinite}
+.school2{animation:schoolL 40s linear infinite}
+.school3{animation:schoolR 46s linear infinite -20s}
+@keyframes schoolR{from{transform:translateX(-200px)}to{transform:translateX(3400px)}}
+@keyframes schoolL{from{transform:translateX(200px)}to{transform:translateX(-3400px)}}
+.bus{animation:schoolR 60s linear infinite -10s}
+.jelly{animation:jelly 5s ease-in-out infinite}
+@keyframes jelly{50%{transform:translateY(-40px)}}
+.ray{animation:ray 6s ease-in-out infinite}
+@keyframes ray{50%{opacity:.03}}
+.flag{animation:wave 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+/* title screen */
+.title{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;overflow:hidden}
+.titleKelp{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.logo{margin:0;display:flex;flex-direction:column;align-items:center;line-height:.9;font-size:min(16vw,120px);font-weight:800;color:#ff6fae;-webkit-text-stroke:6px #4a2a45;paint-order:stroke fill;text-shadow:0 8px 0 rgba(74,42,69,.25);transform:rotate(-3deg)}
+.logo span:last-child{color:#ffd84d}
+.titleCast{position:relative;height:min(40vh,380px);aspect-ratio:1.1}
+.titleMe{position:absolute;left:8%;bottom:0;height:100%;aspect-ratio:200/330}
+.titleTwin{position:absolute;right:0;bottom:6%;height:62%;aspect-ratio:200/330;opacity:.95;animation:peek 4s ease-in-out infinite}
+@keyframes peek{50%{transform:translateX(10px) rotate(4deg)}}
+.playBtn{width:140px;height:140px;border-radius:50%;border:6px solid #4a2a45;background:radial-gradient(circle at 35% 30%,#ff9ec4,#ff4f9a);box-shadow:0 8px 0 rgba(74,42,69,.35);animation:pulse 1.4s ease-in-out infinite;padding:22px}
+.playBtn svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.swim,.drift,.sway,.lamp,.school1,.school2,.school3,.bus,.jelly,.ray,.npcBtn,.armL,.armR,.mermaidEnt.bouncing,.playBtn,.titleTwin,.tw,.wisp,.steam,.flag{animation:none!important}}

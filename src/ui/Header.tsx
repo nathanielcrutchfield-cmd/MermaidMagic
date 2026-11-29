@@ -23,6 +23,7 @@ const TABS = [
   { id: 'chores', icon: '🐚', label: 'Chores' },
   { id: 'dress', icon: '🪞', label: 'Dress Up' },
   { id: 'rescue', icon: '🫧', label: 'Rescue' },
+  { id: 'town', icon: '🐠', label: 'Town' },
 ] as const;
 
 export function Nav({ onTab }: { onTab: (t: (typeof TABS)[number]['id']) => void }) {

@@ -15,6 +15,8 @@ import { Rescue } from './screens/Rescue';
 import { ParentGate } from './grownup/ParentGate';
 import { GrownUpCorner } from './grownup/GrownUpCorner';
 import { StoryCard } from './ui/StoryCard';
+import { TitleScreen } from './ui/TitleScreen';
+import { Town } from './town/Town';
 
 /** Wait until saved progress has loaded from the device. */
 function useHydrated() {
@@ -31,12 +33,12 @@ export function App() {
   // Story: when nothing else is open, show any new story moment (or the once-a-day welcome).
   // A short pause lets celebrations (confetti, level-up) play first.
   useEffect(() => {
-    if (!hydrated || ui.modal) return;
+    if (!hydrated || !ui.started || ui.modal) return;
     const pages = storyToShow(g, todayKey(), new Date().getHours());
     if (!pages.length) return;
     const t = setTimeout(() => useUI.getState().set({ modal: 'story', story: { pages, replay: false } }), 900);
     return () => clearTimeout(t);
-  }, [hydrated, ui.modal, g]);
+  }, [hydrated, ui.started, ui.modal, g]);
 
   // New day while the app stayed open → reset chores when it comes back.
   useEffect(() => {
@@ -49,11 +51,13 @@ export function App() {
   useEffect(() => { document.body.classList.toggle('night', night); }, [night]);
 
   if (!hydrated) return <div className="loading">🧜‍♀️</div>;
+  if (!ui.started) return <><Bubbles /><TitleScreen onPlay={() => ui.set({ started: true })} /></>;
 
   const goTab = (t: Tab) => {
     ui.set({ tab: t });
     if (t === 'dress') say('Dress up your mermaid!');
     if (t === 'rescue') say('Pop the bubbles to save your family!');
+    if (t === 'town') say('Ocean Town! Where do you want to swim?');
   };
 
   const closeGrownUp = () => {
@@ -70,7 +74,7 @@ export function App() {
     if (firstTime) say('First, design your very own mermaid!');
   };
 
-  const screen = { home: <Lagoon />, chores: <Chores />, dress: <DressUp />, rescue: <Rescue /> }[ui.tab];
+  const screen = { home: <Lagoon />, chores: <Chores />, dress: <DressUp />, rescue: <Rescue />, town: <Lagoon /> }[ui.tab];
 
   return (
     <>
@@ -80,6 +84,7 @@ export function App() {
         <main>{screen}</main>
         <Nav onTab={goTab} />
       </div>
+      {ui.tab === 'town' && <Town onExit={() => ui.set({ tab: 'home' })} />}
       <div id="modal" className={ui.modal ? 'show' : ''}>
         <div className="box">
           {ui.modal === 'story' && ui.story && <StoryCard key={ui.story.pages.map((p) => p.id).join()} pages={ui.story.pages} replay={ui.story.replay} onDone={finishStory} />}
