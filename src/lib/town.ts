@@ -254,3 +254,17 @@ export function blend(s: SceneState, rules: PlaceRules, stationId: string): { st
   const item: Item = { id: 'i' + n, kind: st.multi.makes, x: st.multi.out.x, y: st.multi.out.y, contents: pot };
   return { state: { ...s, nextId: n + 1, items: [...s.items, item], pots: { ...s.pots, [stationId]: [] } }, say: st.multi.say, made: item.id };
 }
+
+/** After reopening the app: anything left in a machine has finished cooking. */
+export function finishAll(s: SceneState, rules: PlaceRules): SceneState {
+  let changed = false;
+  const items = s.items.map((i) => {
+    if (!i.station) return i;
+    const st = rules.stations.find((x) => x.id === i.station);
+    const r = st && rules.recipes.find((rc) => rc.station === st.kind && rc.drop === i.kind && rc.makes !== i.kind);
+    if (!r) return i;
+    changed = true;
+    return { ...i, kind: r.makes };
+  });
+  return changed ? { ...s, items } : s;
+}

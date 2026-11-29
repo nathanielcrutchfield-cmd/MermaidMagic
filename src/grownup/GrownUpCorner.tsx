@@ -4,6 +4,7 @@ import { ROUTINES, ROUTINE_IDS, type Routine } from '../content/chores';
 import { CHORE_REWARD, TEST_GIFT } from '../content/economy';
 import * as G from '../lib/game';
 import { useUI } from '../ui/uiStore';
+import { useTown } from '../town/townStore';
 
 export function GrownUpCorner({ onClose }: { onClose: () => void }) {
   const g = useGame();
@@ -28,6 +29,7 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
   const eraseAll = () => {
     if (!armed) return setArmed(true);
     g.resetAll();
+    useTown.getState().resetTown();
     setUI({ modal: null, tab: 'dress', later: '' });
   };
 

@@ -20,8 +20,6 @@ import { useStageScale } from './useStageScale';
 const W = 1600, H = 900, ITEM = 96;
 const HAND = { x: 120, y: 165 }; // where held things sit, inside the mermaid's 160×264 box
 
-/** Scenes stay as you left them while the app is open. */
-const memory = new Map<string, T.SceneState>();
 
 type Drag = { id: string; dx: number; dy: number; x: number; y: number; sx: number; sy: number; moved: boolean; lean: number };
 
@@ -32,9 +30,13 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const rules = place.rules;
   const k = useStageScale(W, H);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [scene, setSceneRaw] = useState<T.SceneState>(() => memory.get(place.id) ?? T.initialScene(rules));
+  // Rooms are saved on the device, so they're as she left them after reopening the app.
+  const [scene, setSceneRaw] = useState<T.SceneState>(() => {
+    const saved = useTown.getState().scenes[place.id];
+    return saved ? T.finishAll({ ...saved, mermaid: { ...saved.mermaid, holding: saved.mermaid.holding } }, rules) : T.initialScene(rules);
+  });
   const sceneRef = useRef(scene);
-  const setScene = (s: T.SceneState) => { sceneRef.current = s; memory.set(place.id, s); setSceneRaw(s); };
+  const setScene = (s: T.SceneState) => { sceneRef.current = s; useTown.getState().saveScene(place.id, s); setSceneRaw(s); };
   const [drag, setDrag] = useState<Drag | null>(null);
   const [cooking, setCooking] = useState<string[]>([]);
   const [bubble, setBubble] = useState<string | null>(null);

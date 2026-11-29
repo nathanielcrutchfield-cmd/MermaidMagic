@@ -122,3 +122,16 @@ describe('play place', () => {
     expect(slide.path!.at(-1)).toEqual(slide.to);
   });
 });
+
+describe('saving rooms', () => {
+  it('food left cooking is ready when the app is reopened', () => {
+    let s = T.spawn(T.initialScene(R), R, disp('cup').id);
+    const cup = newest(s), m = station('coffee');
+    s = T.dropItem(s, R, cup.id, { x: m.x + 5, y: m.y + 5 }).state;
+    expect(T.finishAll(s, R).items.find((i) => i.id === cup.id)?.kind).toBe('coffee');
+  });
+  it('nothing in machines: unchanged', () => {
+    const s = T.initialScene(R);
+    expect(T.finishAll(s, R)).toBe(s);
+  });
+});

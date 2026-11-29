@@ -294,3 +294,16 @@ body.night .twinCorner{display:none}
   .drColors .drOpt{width:50px;height:50px}
   .drDone,.drRound{width:62px;height:62px;font-size:30px}
 }
+.manta{animation:manta 48s linear infinite}
+@keyframes manta{from{transform:translate(-200px,0)}50%{transform:translate(2100px,-40px)}to{transform:translate(4300px,0)}}
+.crabWalk{animation:crabWalk 14s ease-in-out infinite alternate}
+@keyframes crabWalk{from{transform:translateX(0)}to{transform:translateX(260px)}}
+.lampGlow{animation:glow 2.4s ease-in-out infinite}
+.chimneyBub{animation:chimney 2.7s ease-out infinite;transform-box:fill-box}
+@keyframes chimney{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(12px,-120px) scale(1.2)}}
+.steamSign{animation:steam 2s ease-in-out infinite}
+.bell{animation:wave 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.twinkleSign{animation:twinkle 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes schoolR{from{transform:translateX(-200px)}to{transform:translateX(4300px)}}
+@keyframes schoolL{from{transform:translateX(200px)}to{transform:translateX(-4300px)}}
+@media(prefers-reduced-motion:reduce){.manta,.crabWalk,.lampGlow,.chimneyBub,.steamSign,.bell,.twinkleSign{animation:none!important}}
