@@ -263,6 +263,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             )}
             {pit && <button className="hit" style={{ left: pit.x, top: pit.y + 220, width: pit.w, height: pit.h - 220, zIndex: 5001 }} onClick={() => { setSplash((n) => n + 1); chime(2); say('Splash!'); }} aria-label="Ball pit" />}
             {cooking.some((id) => scene.items.find((i) => i.id === id)?.station === 'oven') && <div className="ovenGlow" />}
+            <div className="roomShade" />
             <SceneBubbles w={W} h={H} />
 
             {scene.items.filter((i) => i.id !== scene.mermaid.holding || drag?.id === i.id).map((i) => {

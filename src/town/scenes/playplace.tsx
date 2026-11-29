@@ -1,6 +1,7 @@
 // The Splash Play Place drawings (1600 × 900).
 import { OUT, ol, olThin } from '../../mermaid/style';
 import { Fish, SceneSvg } from './common';
+import { Mobile, Shadow } from './decor';
 
 const BALL_COLORS = ['#ff6b6b', '#5aa9ff', '#ffd84d', '#9be87a', '#ff8fc0', '#b48cff'];
 const balls = (x0: number, x1: number, y: number, rows: number, seed: number) => {
@@ -35,6 +36,11 @@ export function PlayBack() {
           <circle cx={x} cy="130" r="62" fill="none" stroke={OUT} strokeWidth="3" />
         </g>
       ))}
+      {/* rainbow mural */}
+      {['#ff6b6b', '#ffa53b', '#ffd84d', '#9be87a', '#5aa9ff', '#b48cff'].map((c, i) => <path key={c} d={`M${1230 + i * 14} 330 A${180 - i * 14} ${180 - i * 14} 0 0 1 ${1590 - i * 14} 330`} fill="none" stroke={c} strokeWidth="14" />)}
+      <path d="M1200 330 c10 -30 50 -30 60 0 c20 -10 40 10 30 20 h-100 c-14 -10 -4 -24 10 -20 z" fill="#fff" {...olThin} />
+      <path d="M1540 330 c10 -30 50 -30 60 0 v20 h-80 c-14 -10 -4 -24 20 -20 z" fill="#fff" {...olThin} />
+      <Mobile x={930} />
       {/* banner of flags */}
       <path d="M560 40 Q800 110 1180 40" fill="none" stroke={OUT} strokeWidth="3" />
       {Array.from({ length: 9 }, (_, i) => { const x = 590 + i * 66; const y = 50 + Math.sin((i / 8) * Math.PI) * 32; return <path key={i} d={`M${x} ${y} l40 4 l-22 40 z`} fill={BALL_COLORS[i % 6]} {...olThin} />; })}
@@ -45,6 +51,8 @@ export function PlayBack() {
         <path key={i} d={`M${x - 18} ${y} C${x - 22} ${y - 20} ${x + 12} ${y - 24} ${x + 18} ${y - 6} C${x + 24} ${y + 14} ${x - 10} ${y + 22} ${x - 18} ${y} Z`} fill={BALL_COLORS[i % 6]} {...olThin} />
       ))}
       <text x="210" y="30" textAnchor="middle" fontSize="0">wall</text>
+      {/* padded wall cushions */}
+      {['#ff8fc0', '#ffd84d', '#7fd3ee', '#9be87a', '#b48cff', '#ff8fc0', '#ffd84d'].map((c, i) => <rect key={i} x={520 + i * 100} y="690" width="92" height="80" rx="22" fill={c} {...ol} />)}
       {/* slide tower + chute */}
       <path d="M420 290 V880 M490 290 V880" stroke="#ff8fc0" strokeWidth="14" strokeLinecap="round" />
       <path d="M420 290 V880 M490 290 V880" stroke={OUT} strokeWidth="3" fill="none" />
@@ -63,6 +71,21 @@ export function PlayBack() {
       <rect y="770" width="1600" height="130" fill="#ffe6a8" />
       {Array.from({ length: 16 }, (_, i) => <rect key={i} x={i * 100} y="770" width="100" height="130" fill={['#ffd0e0', '#d6f0ff', '#e0ffd6', '#fff0b3'][i % 4]} stroke={OUT} strokeOpacity=".25" strokeWidth="3" />)}
       <path d="M0 770 H1600" stroke={OUT} strokeWidth="3" />
+      {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={i * 100 + 50} cy="770" r="12" fill={['#ffd0e0', '#d6f0ff', '#e0ffd6', '#fff0b3'][(i + 1) % 4]} stroke={OUT} strokeOpacity=".25" strokeWidth="3" />)}
+      <rect y="770" width="1600" height="40" fill="#2a0f3a" opacity=".07" />
+      {/* foam blocks + teddy */}
+      {[[70, 720, '#ff6b6b'], [150, 720, '#5aa9ff'], [110, 660, '#ffd84d'], [230, 740, '#9be87a']].map(([x, y, c], i) => (
+        <g key={i}><rect x={x} y={y} width="70" height="60" rx="10" fill={String(c)} {...ol} /><text x={Number(x) + 35} y={Number(y) + 42} textAnchor="middle" fontSize="32" fontWeight="800" fill="#fff">{'ABCD'[i]}</text></g>
+      ))}
+      <g>
+        <circle cx="330" cy="742" r="34" fill="#c98b4a" {...ol} /><circle cx="330" cy="696" r="26" fill="#c98b4a" {...ol} />
+        <circle cx="310" cy="676" r="10" fill="#c98b4a" {...ol} /><circle cx="350" cy="676" r="10" fill="#c98b4a" {...ol} />
+        <circle cx="322" cy="694" r="3" fill={OUT} /><circle cx="338" cy="694" r="3" fill={OUT} /><ellipse cx="330" cy="704" rx="7" ry="5" fill="#e8c9a0" {...olThin} />
+        <path d="M318 724 l12 8 l12 -8" fill="#ff6fae" stroke={OUT} strokeWidth="1.5" />
+      </g>
+      <Shadow x={1105} y={882} w={240} h={12} />
+      <Shadow x={455} y={880} w={110} h={10} />
+      <Shadow x={1405} y={892} w={400} h={10} />
       {/* ball pit (back half) */}
       <rect x="1220" y="640" width="370" height="140" rx="20" fill="#5aa9ff" {...ol} />
       {balls(1240, 1580, 660, 2, 3)}

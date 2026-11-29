@@ -307,3 +307,9 @@ body.night .twinCorner{display:none}
 @keyframes schoolR{from{transform:translateX(-200px)}to{transform:translateX(4300px)}}
 @keyframes schoolL{from{transform:translateX(200px)}to{transform:translateX(-4300px)}}
 @media(prefers-reduced-motion:reduce){.manta,.crabWalk,.lampGlow,.chimneyBub,.steamSign,.bell,.twinkleSign{animation:none!important}}
+.bulb{animation:bulb 2.2s ease-in-out infinite}
+@keyframes bulb{50%{opacity:.55}}
+.clockHand{animation:clockSpin 60s linear infinite}
+@keyframes clockSpin{to{transform:rotate(360deg)}}
+.roomShade{position:absolute;inset:0;pointer-events:none;z-index:4980;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 60%,rgba(40,20,60,.16) 100%)}
+@media(prefers-reduced-motion:reduce){.bulb,.clockHand{animation:none!important}}

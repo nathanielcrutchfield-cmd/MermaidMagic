@@ -1,6 +1,7 @@
 // The Bubble Café drawings (1600 × 900).
 import { OUT, ol, olThin } from '../../mermaid/style';
 import { CHAIR, Fish, Kelp, Lamp, SceneSvg } from './common';
+import { Clock, Frame, HangingPlant, Shadow, StringLights, Valance, Wainscot, WoodFloor } from './decor';
 
 export function CafeBack() {
   return (
@@ -14,8 +15,9 @@ export function CafeBack() {
       </defs>
       <rect width="1600" height="660" fill="#bfeaf3" />
       <rect width="1600" height="660" fill="url(#cafeWall)" />
-      <rect y="570" width="1600" height="90" fill="#93d3e3" />
-      <path d="M0 570 H1600" stroke={OUT} strokeWidth="3" />
+      <Wainscot top={570} floor={660} color="#93d3e3" />
+      <Valance c1="#ff9ec4" c2="#ffc2da" />
+      <StringLights x1={20} x2={560} y={40} sag={16} />
       {/* porthole window with the sea outside */}
       <g clipPath="url(#cafePort)">
         <rect x="620" y="60" width="300" height="300" fill="url(#cafeSea)" />
@@ -51,12 +53,28 @@ export function CafeBack() {
       ))}
       <Lamp x={300} len={20} color="#ff9ec4" />
       <Lamp x={1000} len={50} color="#ffd84d" />
-      <Lamp x={1500} len={30} color="#b48cff" />
+      <HangingPlant x={1530} len={24} />
+      <Clock x={995} y={250} r={34} />
+      {/* mug shelf under the porthole */}
+      <rect x="700" y="356" width="170" height="12" rx="4" fill="#a8744a" {...ol} />
+      {['#ff8fc0', '#7fd3ee', '#ffd84d', '#b48cff'].map((c, i) => (
+        <g key={c}>
+          <path d={`M${712 + i * 40} 322 h26 l-2 34 h-22 z`} fill={c} {...olThin} />
+          <path d={`M${738 + i * 40} 330 c8 0 8 14 0 14`} fill="none" stroke={OUT} strokeWidth="3" />
+        </g>
+      ))}
+      <Frame x={905} y={330} w={70} h={42} bg="#fff4f8">
+        <path d="M925 366 l4 -16 h22 l4 16 z" fill="#ff9ec4" stroke={OUT} strokeWidth="1.4" /><circle cx="940" cy="346" r="4" fill="#ff4d6d" />
+      </Frame>
       {/* floor */}
-      <rect y="660" width="1600" height="240" fill="#f6d2b0" />
+      <WoodFloor y={660} id="cafe" />
       <path d="M0 660 H1600" stroke={OUT} strokeWidth="3" />
-      {[0, 1, 2, 3].map((i) => <path key={i} d={`M0 ${710 + i * 50} H1600`} stroke="#e0b48c" strokeWidth="3" />)}
-      {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${(i * 160 + (i % 2) * 80) % 1600} ${710 + (i % 4) * 50} v50`} stroke="#e0b48c" strokeWidth="3" />)}
+      <ellipse cx="1350" cy="852" rx="230" ry="44" fill="#ffc2da" {...ol} />
+      <ellipse cx="1350" cy="852" rx="190" ry="32" fill="none" stroke="#fff" strokeWidth="5" strokeDasharray="14 10" />
+      <Shadow x={425} y={668} w={800} h={14} o={0.2} />
+      <Shadow x={970} y={668} w={240} h={12} />
+      <Shadow x={1340} y={648} w={460} h={10} />
+      <Shadow x={65} y={892} w={110} h={8} />
       {/* oven */}
       <rect x="860" y="380" width="220" height="280" rx="26" fill="#ff9e8a" {...ol} />
       <rect x="880" y="396" width="180" height="40" rx="12" fill="#ffc2b5" {...olThin} />
@@ -78,6 +96,7 @@ export function CafeBack() {
       ))}
       <path d="M1140 450 L1170 440" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
       {/* table and chairs */}
+      <Shadow x={1190} y={902} w={130} h={10} /><Shadow x={1510} y={902} w={130} h={10} /><Shadow x={1350} y={880} w={110} h={9} />
       {CHAIR(1190, 840, '#ffc46b')}
       {CHAIR(1510, 840, '#ffc46b')}
       <path d="M1350 772 V870 M1310 878 H1390" stroke={OUT} strokeWidth="12" strokeLinecap="round" />
