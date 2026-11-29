@@ -7,6 +7,7 @@ import { HairBack, HairFront } from './parts/Hair';
 import { Tail, Sash } from './parts/Tail';
 import { Torso, Head } from './parts/Body';
 import { Top } from './parts/Top';
+import { TailBling } from './parts/Bling';
 import { Face } from './parts/Face';
 import { Accessory, Pet, Twinkles, Wisps, Zzz } from './parts/Extras';
 import { wearArt } from '../town/items';
@@ -34,7 +35,7 @@ const SIZE: Record<string, { head: string; body: string }> = {
 };
 
 /** Where each outfit piece sits on her (centre x, centre y, size) in the 200×330 drawing. */
-const WEAR_AT = { fins: [100, 306, 110], necklace: [100, 170, 64], glasses: [100, 106, 100], hat: [100, 32, 130] } as const;
+const WEAR_AT = { necklace: [100, 170, 64], glasses: [100, 108, 120], hat: [100, 32, 130] } as const;
 
 function Worn({ wear, slots }: { wear: NonNullable<Props['wear']>; slots: (keyof typeof WEAR_AT)[] }) {
   return (
@@ -68,11 +69,14 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
         {twin && <Wisps />}
         <g transform={sz.head}><HairBack style={r.hairStyle} fill={hair} /></g>
         <g transform={sz.body}>
-          <g className={still ? '' : 'tailSwish'}><Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} /></g>
+          <g className={still ? '' : 'tailSwish'}>
+            <Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} />
+            {worn.fins && <g transform="translate(100 277) scale(1.2)"><TailBling kind={worn.fins} /></g>}
+          </g>
           <Torso skin={r.skin} />
           <Top kind={r.top} color={r.topColor} tail={tail} />
           <Sash />
-          <Worn wear={worn} slots={['fins', 'necklace']} />
+          <Worn wear={worn} slots={['necklace']} />
         </g>
         <g transform={sz.head}>
           <Head skin={r.skin} />

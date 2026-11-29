@@ -7,7 +7,8 @@ import { applyEffect, changes, keepLook, tryOnCost } from '../src/lib/salon';
 import { DEFAULT_LOOK } from '../src/content/cosmetics';
 
 const cook = (rules: T.PlaceRules, disp: string, station: string) => {
-  let s = T.spawn(T.initialScene(rules), rules, rules.dispensers.find((d) => d.spawns === disp)!.id);
+  const d = rules.dispensers.find((x) => x.spawns === disp);
+  let s = d ? T.spawn(T.initialScene(rules), rules, d.id) : T.spawnKind(T.initialScene(rules), rules, disp, { x: 920, y: 800 });
   const it = s.items[s.items.length - 1];
   const st = rules.stations.find((x) => x.kind === station)!;
   const r = T.dropItem(s, rules, it.id, { x: st.x + 20, y: st.y + 20 });

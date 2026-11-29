@@ -36,6 +36,14 @@ export const CAFE: PlaceDef = {
       'Pearl is hungry! Bring her something yummy!',
     ],
   },
+  toys: [
+    { id: 'clock', x: 950, y: 205, w: 90, h: 90, say: 'Tick tock! It is snack time!', fx: 'notes' },
+    { id: 'porthole', x: 640, y: 80, w: 240, h: 230, say: 'Hello, little fishies!', fx: 'bubbles' },
+    { id: 'plant', x: 1470, y: 20, w: 110, h: 200, say: 'What a pretty plant!', fx: 'sparkle' },
+    { id: 'menu', x: 1100, y: 60, w: 330, h: 200, say: 'Coffee, cakes, cookies and smoothies!', fx: 'notes' },
+    { id: 'mugs', x: 700, y: 318, w: 170, h: 50, say: 'Clink clink! So many mugs!', fx: 'notes' },
+    { id: 'lights', x: 20, y: 30, w: 540, h: 50, say: 'Twinkle twinkle!', fx: 'sparkle' },
+  ],
   rules: {
     surfaces: [
       { x1: 40, x2: 630, y: SHELF_Y },

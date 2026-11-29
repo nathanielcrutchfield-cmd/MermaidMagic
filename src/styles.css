@@ -313,3 +313,9 @@ body.night .twinCorner{display:none}
 @keyframes clockSpin{to{transform:rotate(360deg)}}
 .roomShade{position:absolute;inset:0;pointer-events:none;z-index:4980;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 60%,rgba(40,20,60,.16) 100%)}
 @media(prefers-reduced-motion:reduce){.bulb,.clockHand{animation:none!important}}
+.cabinet{position:absolute;z-index:960;animation:cabOpen .25s ease-out}
+@keyframes cabOpen{from{opacity:.4;transform:scale(.96)}}
+.cabArt{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.cabClose{position:absolute;left:100%;top:30px;width:60%;height:calc(100% - 60px);border:none;background:transparent;cursor:pointer}
+.cabItem{position:absolute;width:64px;height:64px;border:none;background:transparent;padding:0;cursor:pointer;transition:transform .15s}
+.cabItem:active{transform:scale(1.2)}

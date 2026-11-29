@@ -268,3 +268,19 @@ export function finishAll(s: SceneState, rules: PlaceRules): SceneState {
   });
   return changed ? { ...s, items } : s;
 }
+
+/** A new item of this kind appears at `at` (fridge shelves, cupboards). Stops at `max` of that kind. */
+export function spawnKind(s: SceneState, rules: PlaceRules, kind: string, at: Pt, max = 6): SceneState {
+  if (s.items.filter((i) => i.kind === kind).length >= max) return s;
+  const n = s.nextId;
+  const p = settle(rules, at);
+  return { ...s, nextId: n + 1, items: [...s.items, { id: 'i' + n, kind, x: p.x + ((n * 37) % 40) - 20, y: p.y }] };
+}
+
+/** Eat or drink an item where it is (tap food on a table). */
+export function eatItem(s: SceneState, rules: PlaceRules, id: string): { state: SceneState; ate: boolean } {
+  const item = s.items.find((i) => i.id === id);
+  if (!item || !(item.kind in rules.eat) || item.station) return { state: s, ate: false };
+  const after = rules.eat[item.kind];
+  return { state: after === null ? remove(s, id) : update(s, id, { kind: after, contents: undefined }), ate: true };
+}

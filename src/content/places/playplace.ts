@@ -17,6 +17,13 @@ export const PLAYPLACE: PlaceDef = {
       'Whee! You are a super swimmer!',
     ],
   },
+  toys: [
+    { id: 'teddy', x: 290, y: 655, w: 80, h: 125, say: 'A big teddy bear hug!', fx: 'hearts' },
+    { id: 'blocks', x: 60, y: 650, w: 225, h: 150, say: 'A, B, C, D!', fx: 'notes' },
+    { id: 'mobile', x: 830, y: 60, w: 200, h: 170, say: 'Stars and moons!', fx: 'sparkle' },
+    { id: 'cushions', x: 520, y: 690, w: 400, h: 80, say: 'Boing! So squishy!', fx: 'bubbles' },
+    { id: 'flags', x: 560, y: 30, w: 140, h: 90, say: 'Hooray! A party!', fx: 'sparkle' },
+  ],
   rules: {
     surfaces: [{ x1: 0, x2: 1600, y: 840 }],
     swimMaxY: 580,

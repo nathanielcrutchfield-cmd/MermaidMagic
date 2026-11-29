@@ -59,7 +59,8 @@ export const CATEGORIES = {
     c('apricot', '#FFC9A3'), c('mint', '#B8F2C2'), c('rainbow', 'rainbow', 'rainbow', 50),
     c('gold', '#F2C94C', 'gold', 40), c('pearl', '#F4F0FA', 'pearl', 30),
   ] },
-  fins: { label: 'Fin Shoes', icon: '👟', type: 'style', preview: 'fins', options: [s('none', 'None'), s('fins-sneakers', 'Fin Sneakers', 20), s('fins-sparkle', 'Sparkle Slippers', 20), s('fins-boots', 'Fin Boots', 25)] },
+  // Tail bling (ids kept from the old "fin shoes" so saved looks still work).
+  fins: { label: 'Tail Bling', icon: '🎀', type: 'style', preview: 'fins', options: [s('none', 'None'), s('fins-sneakers', 'Bow Band', 15), s('fins-sparkle', 'Sparkle Cuff', 20), s('fins-boots', 'Pearl Anklet', 20), s('fins-flower', 'Flower Band', 15)] },
   hat: { label: 'Hats', icon: '👒', type: 'style', preview: 'head', options: [
     s('none', 'None'), s('hat-beanie', 'Beanie', 15), s('hat-sun', 'Sun Hat', 15), s('hat-cap', 'Cap', 15), s('hat-bunny', 'Bunny Ears', 20),
     s('hat-cat', 'Kitty Ears', 20), s('hat-flowers', 'Flower Crown', 25), s('hat-party', 'Party Hat', 15), s('hat-witch', 'Witch Hat', 25),

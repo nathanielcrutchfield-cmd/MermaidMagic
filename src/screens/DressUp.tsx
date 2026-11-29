@@ -12,7 +12,7 @@ import { OUT, ol } from '../mermaid/style';
 /** Which part of her each option picture zooms in on (in her 200×330 drawing). */
 const ZOOM: Record<Preview, string> = {
   full: '-20 -10 240 350', face: '48 72 104 76', head: '8 -12 184 184', body: '54 138 92 84',
-  tail: '10 170 180 165', neck: '62 138 76 62', fins: '30 258 140 84',
+  tail: '10 170 180 165', neck: '62 138 76 62', fins: '58 236 84 84',
 };
 const RAINBOW = 'linear-gradient(#FFB3C7,#FFE4A8,#B8F2C2,#A8D4F5,#D3B8F5)';
 const MAIN = CATEGORY_IDS.filter((k) => !(CATEGORIES[k] as { paired?: boolean }).paired);

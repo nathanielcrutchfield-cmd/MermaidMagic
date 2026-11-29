@@ -14,7 +14,8 @@ import { DEFAULT_LOOK } from '../content/cosmetics';
 import { applyEffect, changes, keepLook, tryOnCost } from '../lib/salon';
 import { CATEGORIES, findOption, type CategoryId, type Look } from '../content/cosmetics';
 import { isOwned } from '../lib/game';
-import type { Toy } from '../content/places/types';
+import type { Cabinet, Toy } from '../content/places/types';
+import { OUT } from '../mermaid/style';
 import { useStageScale } from './useStageScale';
 
 const W = 1600, H = 900, ITEM = 96;
@@ -53,6 +54,8 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const [busyStation, setBusyStation] = useState<string | null>(null);
   const [stirring, setStirring] = useState<string | null>(null);
   const thanksRef = useRef(0);
+  const [openCab, setOpenCab] = useState<string | null>(null);
+  const [eating, setEating] = useState<string | null>(null);
   const sparkle = useGame((s) => s.sparkle);
   const lineRef = useRef(0);
 
@@ -175,8 +178,9 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const item = scene.items.find((i) => i.id === id);
     if (!item) return;
     if (rules.containers?.includes(item.kind)) {
-      if (!item.contents?.length) return say('Put things in the bowl, then tap it to stir!');
-      setStirring(id); chime(2); say('Stir, stir, stir!');
+      const plate = item.kind === 'plate';
+      if (!item.contents?.length) return say(plate ? 'Put food on the plate, then tap it!' : 'Put things in the bowl, then tap it to stir!');
+      setStirring(id); chime(2); say(plate ? 'Stack it up!' : 'Stir, stir, stir!');
       setTimeout(() => {
         setStirring(null);
         const r = T.stir(sceneRef.current, rules, id);
@@ -184,6 +188,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
       }, 900);
       return;
     }
+    if (item.kind in rules.eat && !item.station) return swimAndEat(item);
     setHop(id); setTimeout(() => setHop(null), 500); say(ITEM_NAMES[item.kind] ?? '');
   }
 
@@ -191,6 +196,31 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const s = T.spawn(sceneRef.current, rules, d.id);
     if (s === sceneRef.current) return say('That is enough for now!');
     setScene(s); chime(1); if (d.say) say(d.say);
+  }
+
+  /** Tap food or a drink: she swims over and eats it right there. */
+  function swimAndEat(item: T.Item) {
+    if (eating) return;
+    setEating(item.id);
+    const side = item.x > 900 ? -1 : 1;
+    const to = { x: clamp(item.x + side * 95, 100, W - 100), y: Math.min(item.y - 40, rules.swimMaxY) };
+    setScene({ ...sceneRef.current, mermaid: { ...sceneRef.current.mermaid, x: to.x, y: to.y, zone: undefined } });
+    setTimeout(() => {
+      const r = T.eatItem(sceneRef.current, rules, item.id);
+      setEating(null);
+      if (!r.ate) return;
+      setScene(r.state); chime(2);
+      const drink = /coffee|latte|juice|milk|smoothie/.test(item.kind);
+      say(drink ? 'Slurp! Yummy!' : ['Nom nom! Yummy!', 'Mmm, delicious!', 'Crunch crunch! So good!'][item.id.length % 3]);
+      setFx({ n: Date.now(), x: item.x, y: item.y - 40, kind: 'hearts' });
+      setAnim('hop'); setTimeout(() => setAnim(''), 700);
+    }, 950);
+  }
+
+  function tapCabinetItem(c: Cabinet, kind: string, sayIt: string) {
+    const s = T.spawnKind(sceneRef.current, rules, kind, c.out);
+    if (s === sceneRef.current) return say('That is enough for now!');
+    setScene(s); chime(1); say(sayIt);
   }
 
   function tapBlender(st: T.Station) {
@@ -253,6 +283,32 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
                 <div className="swimBob"><Mermaid look={{ ...DEFAULT_LOOK, ...c.look } as Look} /></div>
                 <div className="breath" aria-hidden="true"><span /><span /><span /></div>
                 <div className="nameTag">{c.name}</div>
+              </div>
+            ))}
+            {(place.cabinets ?? []).map((c) => (
+              <div key={c.id}>
+                {openCab === c.id ? (
+                  <div className="cabinet" style={{ left: c.x, top: c.y, width: c.w, height: c.h }}>
+                    <svg viewBox={`0 0 ${c.w * 1.6} ${c.h}`} style={{ width: c.w * 1.6, height: c.h }} className="cabArt" aria-hidden="true">
+                      <rect x="6" y="6" width={c.w - 12} height={c.h - 12} rx="22" fill="#f4fbff" stroke={OUT} strokeWidth="4" />
+                      <rect x="6" y="6" width={c.w - 12} height="30" rx="14" fill="#fff6c2" opacity=".8" />
+                      {c.shelves.map((_, i) => <rect key={i} x="14" y={((i + 1) * (c.h - 20)) / c.shelves.length - 4} width={c.w - 28} height="8" rx="4" fill="#bfe8f5" stroke={OUT} strokeWidth="2" />)}
+                      <path d={`M${c.w - 4} 8 L${c.w * 1.55} 40 L${c.w * 1.55} ${c.h - 40} L${c.w - 4} ${c.h - 8} Z`} fill={c.color} stroke={OUT} strokeWidth="4" strokeLinejoin="round" />
+                      {[0.3, 0.55, 0.8].map((t) => <rect key={t} x={c.w + 14} y={c.h * t - 12} width={c.w * 0.4} height="12" rx="5" fill="#fff" opacity=".7" stroke={OUT} strokeWidth="2" />)}
+                    </svg>
+                    <button className="cabClose" onClick={() => { setOpenCab(null); chime(1); say('Close the ' + c.name + '!'); }} aria-label={`Close the ${c.name}`} />
+                    {c.shelves.map((row, i) => row.map((it, j) => (
+                      <button key={it.kind} className="cabItem" aria-label={it.say}
+                        style={{ left: 14 + ((c.w - 28) / row.length) * j + ((c.w - 28) / row.length - 64) / 2, top: ((i + 1) * (c.h - 20)) / c.shelves.length - 66 }}
+                        onClick={() => tapCabinetItem(c, it.kind, it.say)}>
+                        <ItemArt kind={it.kind} />
+                      </button>
+                    )))}
+                  </div>
+                ) : (
+                  <button className="hit" style={{ left: c.x, top: c.y, width: c.w, height: c.h }} aria-label={`Open the ${c.name}`}
+                    onClick={() => { setOpenCab(c.id); chime(2); say(`Open the ${c.name}! What's inside?`); }} />
+                )}
               </div>
             ))}
             {(place.toys ?? []).map((t) => <button key={t.id} className="hit" style={{ left: t.x, top: t.y, width: t.w, height: t.h }} onClick={() => playToy(t)} aria-label={t.say} />)}

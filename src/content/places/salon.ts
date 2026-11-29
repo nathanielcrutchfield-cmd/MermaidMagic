@@ -24,6 +24,11 @@ export const SALON: PlaceDef = {
     ],
   },
   toys: [
+    { id: 'chandelier', x: 1140, y: 40, w: 120, h: 110, say: 'Ooh, so sparkly!', fx: 'sparkle' },
+    { id: 'pictures', x: 70, y: 300, w: 420, h: 135, say: 'So many hairstyles to try!', fx: 'hearts' },
+    { id: 'plant', x: 1260, y: 610, w: 140, h: 200, say: 'A happy plant!', fx: 'sparkle' },
+    { id: 'towels', x: 230, y: 550, w: 80, h: 60, say: 'Fluffy towels!', fx: 'bubbles' },
+
     { id: 'basin', x: 60, y: 600, w: 250, h: 180, say: 'Splish splash! Squeaky clean hair!', fx: 'bubbles' },
     { id: 'hood', x: 1400, y: 470, w: 190, h: 330, say: 'Whirr! Fluffy and dry!', fx: 'sparkle' },
   ],

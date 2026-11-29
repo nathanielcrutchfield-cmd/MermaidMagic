@@ -2,6 +2,7 @@
 import { OUT, ol, olThin } from '../mermaid/style';
 import { CATEGORIES } from '../content/cosmetics';
 import { star } from '../mermaid/geometry';
+import { TailBling } from '../mermaid/parts/Bling';
 
 const Steam = () => (
   <g className="steam">
@@ -198,9 +199,10 @@ function Sack({ label, color }: { label: string; color: string }) {
 
 /** Pretend outfit pieces, drawn in the same 100×100 box (also used when she wears them). */
 const WEAR_ART: Record<string, () => JSX.Element> = {
-  'fins-sneakers': () => (<>{[28, 72].map((x) => <g key={x}><path d={`M${x - 22} 62 C${x - 24} 40 ${x + 20} 40 ${x + 22} 62 L${x + 22} 72 L${x - 22} 72 Z`} fill="#fff" {...ol} /><path d={`M${x - 22} 66 H${x + 22}`} stroke="#ff6fae" strokeWidth="6" /><path d={`M${x - 8} 48 l10 6 M${x - 4} 44 l10 6`} stroke={OUT} strokeWidth="2.5" /></g>)}</>),
-  'fins-sparkle': () => (<>{[28, 72].map((x) => <g key={x}><path d={`M${x - 22} 66 C${x - 22} 44 ${x + 22} 44 ${x + 22} 66 Z`} fill="#ff8fc0" {...ol} /><path d={star(x, 50, 8, 3.4)} fill="#ffd84d" {...olThin} /></g>)}</>),
-  'fins-boots': () => (<>{[28, 72].map((x) => <g key={x}><path d={`M${x - 14} 20 L${x + 12} 20 L${x + 12} 58 L${x + 22} 66 L${x + 22} 76 L${x - 18} 76 Z`} fill="#b48cff" {...ol} /><path d={`M${x - 14} 30 H${x + 12}`} stroke="#fff" strokeWidth="5" /></g>)}</>),
+  'fins-sneakers': () => <g transform="translate(50 46) scale(3)"><TailBling kind="fins-sneakers" /></g>,
+  'fins-sparkle': () => <g transform="translate(50 50) scale(3)"><TailBling kind="fins-sparkle" /></g>,
+  'fins-boots': () => <g transform="translate(50 40) scale(3)"><TailBling kind="fins-boots" /></g>,
+  'fins-flower': () => <g transform="translate(50 50) scale(3)"><TailBling kind="fins-flower" /></g>,
   'hat-sun': () => (<><ellipse cx="50" cy="66" rx="46" ry="14" fill="#ffe39a" {...ol} /><path d="M26 64 C26 30 74 30 74 64 Z" fill="#ffe39a" {...ol} /><path d="M26 58 C40 62 60 62 74 58" stroke="#ff6fae" strokeWidth="7" fill="none" /></>),
   'hat-beanie': () => (<><path d="M18 72 C16 26 84 26 82 72 Z" fill="#7fd3ee" {...ol} /><rect x="14" y="64" width="72" height="16" rx="7" fill="#5ab0d6" {...ol} /><circle cx="50" cy="24" r="10" fill="#fff" {...ol} /></>),
   'hat-cap': () => (<><path d="M20 66 C20 30 80 30 80 66 Z" fill="#ff6b6b" {...ol} /><path d="M70 62 C90 60 98 66 98 72 L66 72 Z" fill="#ff6b6b" {...ol} /><circle cx="50" cy="34" r="4" fill={OUT} /></>),
@@ -217,6 +219,32 @@ const WEAR_ART: Record<string, () => JSX.Element> = {
   'necklace-heart': () => (<><path d="M14 34 Q50 64 86 34" fill="none" stroke="#cfd8e3" strokeWidth="4" /><path d="M50 78 C30 64 34 50 44 52 C48 52 50 56 50 58 C50 56 52 52 56 52 C66 50 70 64 50 78 Z" fill="#ff4d6d" {...ol} /></>),
 };
 export const wearArt = (kind: string) => WEAR_ART[kind];
+
+
+function Sandwich({ layers, toasted }: { layers: string[]; toasted?: boolean }) {
+  const crust = toasted ? '#c98b4a' : '#e9c48a', inside = toasted ? '#f2c27a' : '#fff4dc';
+  const slice = (y: number) => (<><path d={`M16 ${y + 12} C14 ${y - 4} 30 ${y - 8} 50 ${y - 6} C70 ${y - 8} 86 ${y - 4} 84 ${y + 12} Z`} fill={crust} {...olThin} /><path d={`M22 ${y + 10} C22 ${y} 34 ${y - 2} 50 ${y - 1} C66 ${y - 2} 78 ${y} 78 ${y + 10} Z`} fill={inside} /></>);
+  return (
+    <Plate>
+      {slice(58)}
+      {layers.map((c, i) => <path key={i} d={`M14 ${56 - i * 7} Q30 ${50 - i * 7} 50 ${56 - i * 7} Q70 ${50 - i * 7} 86 ${56 - i * 7} L84 ${62 - i * 7} H16 Z`} fill={c} stroke={OUT} strokeWidth="1.6" strokeLinejoin="round" />)}
+      {slice(46 - layers.length * 7 + 7)}
+      {toasted && <path d="M30 40 l8 4 M50 38 l8 4 M66 40 l6 3" stroke="#8a5a2a" strokeWidth="2.4" strokeLinecap="round" />}
+    </Plate>
+  );
+}
+
+/** A plate holding food before it's built into a sandwich (shows what's on it). */
+function PlateWith({ contents = [] }: { contents?: string[] }) {
+  return (
+    <Plate>
+      {contents.slice(0, 5).map((k, i) => {
+        const Draw = ART[k];
+        return Draw ? <svg key={i} x={12 + (i % 3) * 22} y={26 - Math.floor(i / 3) * 14} width="40" height="40" viewBox="0 0 100 100" overflow="visible"><Draw /></svg> : null;
+      })}
+    </Plate>
+  );
+}
 
 const ART: Record<string, () => JSX.Element> = {
   cup: () => <Mug />,
@@ -317,6 +345,19 @@ const ART: Record<string, () => JSX.Element> = {
 for (const o of CATEGORIES.hairColor.options) ART[`dye-${o.id}`] = () => <Dye color={o.value} />;
 for (const [k, c] of Object.entries(BATTER)) ART[k] = () => <Bowl batter={c} />;
 Object.assign(ART, WEAR_ART, {
+  cheese: () => (<><path d="M14 74 L86 74 L86 52 L14 40 Z" fill="#ffd84d" {...ol} /><path d="M14 40 L86 52 L60 30 Z" fill="#ffe680" {...ol} />{[[30, 60, 6], [58, 64, 5], [74, 60, 4], [44, 68, 3]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#f2c94c" stroke={OUT} strokeWidth="1.4" />)}</>),
+  ham: () => (<><ellipse cx="50" cy="56" rx="38" ry="26" fill="#ff9eae" {...ol} /><ellipse cx="50" cy="56" rx="28" ry="17" fill="#ffc2cc" /><path d="M30 50 C40 44 56 44 66 50" stroke="#fff" strokeWidth="4" fill="none" opacity=".7" strokeLinecap="round" /></>),
+  lettuce: () => (<><path d="M50 86 C16 80 8 44 30 30 C34 18 48 14 54 22 C66 12 86 22 82 40 C96 54 82 84 50 86 Z" fill="#7ed957" {...ol} /><path d="M50 84 V36 M50 60 l-16 -12 M50 52 l14 -12 M50 70 l16 -10" stroke="#4fae3a" strokeWidth="3" strokeLinecap="round" /></>),
+  tomato: () => (<><circle cx="50" cy="58" r="30" fill="#ff5f5f" {...ol} /><path d="M38 30 L50 36 L62 30 L56 40 L64 44 L50 44 L36 44 L44 40 Z" fill="#5cc98a" {...olThin} /><path d="M34 50 C36 42 42 38 48 37" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".6" /></>),
+  plate: () => <Plate />,
+  'sandwich-cheese': () => <Sandwich layers={['#ffd84d']} />,
+  'sandwich-ham': () => <Sandwich layers={['#ff9eae', '#ffd84d']} />,
+  'sandwich-egg': () => <Sandwich layers={['#fffaf0', '#ffc22e']} />,
+  'sandwich-veggie': () => <Sandwich layers={['#7ed957', '#ff5f5f']} />,
+  'grilled-cheese': () => <Sandwich layers={['#ffc22e']} toasted />,
+  salad: () => (<Plate>{[[30, 50, '#7ed957'], [50, 44, '#5cc98a'], [70, 50, '#7ed957'], [40, 56, '#4fae3a'], [62, 58, '#7ed957']].map(([x, y, c], i) => <ellipse key={i} cx={x} cy={y} rx="16" ry="10" fill={String(c)} stroke={OUT} strokeWidth="1.6" />)}{[[38, 46], [62, 46], [50, 56]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" fill="#ff5f5f" stroke={OUT} strokeWidth="1.4" />)}<rect x="56" y="38" width="12" height="9" rx="2" fill="#ffd84d" stroke={OUT} strokeWidth="1.2" /></Plate>),
+  'snack-plate': () => (<Plate>{[[30, 56, '#ffd84d'], [50, 48, '#ff9eae'], [70, 56, '#7ed957'], [48, 62, '#ff5f5f']].map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="11" fill={String(c)} stroke={OUT} strokeWidth="1.6" />)}<path d="M40 40 q10 -10 20 0" stroke={OUT} strokeWidth="2" fill="none" /></Plate>),
+  'milk-glass': () => (<><path d="M28 18 L72 18 L66 88 L34 88 Z" fill="#e8f7ff" fillOpacity=".8" {...ol} /><path d="M30 30 L70 30 L66 86 L34 86 Z" fill="#fff" /><path d="M36 26 L38 78" stroke="#dff2fb" strokeWidth="5" strokeLinecap="round" /></>),
   flour: () => <Sack label="FLOUR" color="#fff4dc" />,
   sugar: () => (<><path d="M30 28 L70 28 L72 88 C72 92 28 92 28 88 Z" fill="#fff" fillOpacity=".85" {...ol} /><path d="M30 46 L70 46 L72 88 C72 92 28 92 28 88 Z" fill="#fff" /><rect x="26" y="16" width="48" height="14" rx="5" fill="#ff8fc0" {...olThin} />{[40, 52, 60, 46].map((x, i) => <rect key={i} x={x} y={56 + i * 6} width="5" height="5" fill="#e6eef5" />)}<text x="50" y="44" textAnchor="middle" fontSize="11" fontWeight="800" fill={OUT}>SUGAR</text></>),
   chocolate: () => (<><path d="M22 30 L78 30 L74 88 L26 88 Z" fill="#7a4a2a" {...ol} /><rect x="30" y="44" width="40" height="22" rx="5" fill="#fff4dc" {...olThin} /><text x="50" y="59" textAnchor="middle" fontSize="10" fontWeight="800" fill={OUT}>CHOCO</text>{[30, 44, 58, 70].map((x) => <path key={x} d={`M${x} 26 l5 -10 l5 10 z`} fill="#5a3220" />)}</>),
@@ -337,7 +378,7 @@ Object.assign(ART, WEAR_ART, {
 
 export function ItemArt({ kind, contents }: { kind: string; contents?: string[] }) {
   const Draw = ART[kind];
-  const body = kind === 'bowl' ? <Bowl contents={contents} /> : kind === 'smoothie' ? <Smoothie contents={contents} /> : Draw ? <Draw /> : <circle cx="50" cy="50" r="30" fill="#fff" {...ol} />;
+  const body = kind === 'bowl' ? <Bowl contents={contents} /> : kind === 'plate' ? <PlateWith contents={contents} /> : kind === 'smoothie' ? <Smoothie contents={contents} /> : Draw ? <Draw /> : <circle cx="50" cy="50" r="30" fill="#fff" {...ol} />;
   return <svg viewBox="0 0 100 100" className="itemSvg" aria-hidden="true">{body}</svg>;
 }
 
@@ -355,8 +396,13 @@ export const ITEM_NAMES: Record<string, string> = {
   cake: 'A cake', 'cake-choc': 'A chocolate cake', 'cake-straw': 'A strawberry cake', 'cake-sprinkles': 'A sprinkle cake', cookies: 'Cookies',
   'cookies-choc': 'Chocolate chip cookies', muffins: 'Blueberry muffins', 'muffin-surprise': 'Surprise muffins',
   strawberry: 'A strawberry', banana: 'A banana', blueberry: 'Blueberries', orange: 'An orange', brush: 'A hair brush',
-  'fins-sneakers': 'Fin sneakers', 'fins-sparkle': 'Sparkle fin slippers', 'fins-boots': 'Fin boots', 'hat-sun': 'A sun hat', 'hat-beanie': 'A beanie',
+  'fins-sneakers': 'A bow band', 'fins-sparkle': 'A sparkle cuff', 'fins-boots': 'A pearl anklet', 'fins-flower': 'A flower band', 'hat-sun': 'A sun hat', 'hat-beanie': 'A beanie',
   'hat-cap': 'A cap', 'hat-party': 'A party hat', 'glasses-heart': 'Heart sunglasses', 'glasses-star': 'Star sunglasses', 'glasses-round': 'Cool sunglasses',
+  cheese: 'Cheese', ham: 'Ham', lettuce: 'Lettuce', tomato: 'A tomato', plate: 'A plate', 'sandwich-cheese': 'A cheese sandwich', 'sandwich-ham': 'A ham sandwich',
+  'sandwich-egg': 'An egg sandwich', 'sandwich-veggie': 'A veggie sandwich', 'grilled-cheese': 'Grilled cheese', salad: 'A salad', 'snack-plate': 'A snack plate', 'milk-glass': 'A glass of milk',
   'necklace-pearls': 'A pearl necklace', 'necklace-shell': 'A shell necklace', 'necklace-heart': 'A heart necklace',
 };
 for (const o of CATEGORIES.hairColor.options) ITEM_NAMES[`dye-${o.id}`] = `${o.label} hair color`;
+
+/** True if this item kind has a drawing (used by tests). */
+export const hasArt = (kind: string) => kind in ART || kind === 'bowl' || kind === 'smoothie' || kind === 'plate';
