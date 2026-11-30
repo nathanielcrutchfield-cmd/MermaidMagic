@@ -25,7 +25,7 @@ export function DinerBack() {
       <g clipPath="url(#dinerWin)">
         <rect x="1110" y="90" width="440" height="230" fill="#4fbfe3" />
         <Kelp x={1170} y={330} h={140} /><Kelp x={1480} y={330} h={110} color="#3fb57a" delay={0.6} />
-        <g className="drift"><Fish x={1280} y={180} color="#ffd84d" /><Fish x={1400} y={250} color="#b48cff" flip delay={0.5} scale={0.8} /></g>
+        <g className="drift"><Fish x={1280} y={180} color="#ffd84d" turn /><Fish x={1400} y={250} color="#b48cff" turn delay={0.5} scale={0.8} /></g>
       </g>
       <rect x="1110" y="90" width="440" height="230" rx="30" fill="none" stroke="#ff8f7f" strokeWidth="18" />
       <rect x="1100" y="80" width="460" height="250" rx="38" fill="none" stroke={OUT} strokeWidth="3" />

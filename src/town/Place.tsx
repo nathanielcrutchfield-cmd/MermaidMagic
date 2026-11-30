@@ -4,7 +4,7 @@ import { useGame } from '../store';
 import { tierIndex } from '../lib/game';
 import * as T from '../lib/town';
 import type { PlaceDef } from '../content/places/types';
-import { chime, say } from '../lib/sound';
+import { chime, say, speak } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
 import { ItemArt, ITEM_NAMES } from './items';
 import { SCENE_ART } from './scenes';
@@ -70,8 +70,8 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   function talk(voice: boolean) {
     const line = place.npc.lines[lineRef.current++ % place.npc.lines.length];
     setBubble(line); setTalking(true);
-    if (voice) say(line);
-    setTimeout(() => { setTalking(false); setBubble(null); }, 3200);
+    if (voice) speak(line);
+    setTimeout(() => { setTalking(false); setBubble(null); }, Math.min(7000, 2600 + line.length * 70));
   }
 
   const toStage = (e: React.PointerEvent) => {

@@ -5,12 +5,15 @@ import { CHORE_REWARD, TEST_GIFT } from '../content/economy';
 import * as G from '../lib/game';
 import { useUI } from '../ui/uiStore';
 import { useTown } from '../town/townStore';
+import { useSettings } from '../ui/settingsStore';
 
 export function GrownUpCorner({ onClose }: { onClose: () => void }) {
   const g = useGame();
   const setUI = useUI((s) => s.set);
   const [armed, setArmed] = useState(false);
   const [draft, setDraft] = useState({ routine: 'morning' as Routine, icon: '', plainName: '', funName: '' });
+  const voice = useSettings((v) => v.voice);
+  const setSettings = useSettings((v) => v.set);
   const pending = g.chores.filter((c) => g.status[c.id] === 'pending');
 
   /** Apply a rule that might level up; remember the level-up to celebrate on close. */
@@ -81,6 +84,12 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
           <input className="grow" defaultValue={f.name} maxLength={14} onChange={(e) => g.apply((s) => G.renameFamily(s, f.id, e.target.value))} />
         </div>
       ))}
+
+      <h4>Settings</h4>
+      <div className="row">
+        <span className="grow">Read words out loud <span className="tiny">(off = kids read the word bubbles themselves)</span></span>
+        <button className={`mini ${voice ? 'ok' : ''}`} onClick={() => setSettings({ voice: !voice })}>{voice ? '🔊 On' : '🔇 Off'}</button>
+      </div>
 
       <h4>Testing tools</h4>
       <div className="row">

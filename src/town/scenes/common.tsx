@@ -1,19 +1,19 @@
 // Bits shared by the place drawings.
 import { OUT, ol, olThin } from '../../mermaid/style';
+import { SeaFish, type Species } from '../sealife';
 
 export const SceneSvg = ({ children, className }: { children: React.ReactNode; className?: string }) => (
   <svg viewBox="0 0 1600 900" className={`sceneSvg ${className ?? ''}`} aria-hidden="true" preserveAspectRatio="xMinYMin slice">{children}</svg>
 );
 
-/** A small fish that swims back and forth (CSS animation). */
-export function Fish({ x, y, color, flip = false, delay = 0, scale = 1 }: { x: number; y: number; color: string; flip?: boolean; delay?: number; scale?: number }) {
+/** A fish seen through a window. Faces right; `flip` faces left; `turn` makes it turn around with the back-and-forth "drift". */
+export function Fish({ x, y, color, flip = false, delay = 0, scale = 1, turn = false }: { x: number; y: number; color: string; flip?: boolean; delay?: number; scale?: number; turn?: boolean }) {
+  const species: Species = ({ '#ffd84d': 'butterfly', '#ff8fab': 'clown', '#b48cff': 'tang', '#7fd3ee': 'angel' } as Record<string, Species>)[color] ?? 'goldie';
+  const k = scale * 0.6;
   return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`}>
-      <g className="swim" style={{ animationDelay: `${delay}s` }}>
-        <path d="M-22 0 C-10 -16 14 -16 22 0 C14 16 -10 16 -22 0 Z" fill={color} {...olThin} />
-        <path d="M20 0 L34 -11 L34 11 Z" fill={color} {...olThin} />
-        <circle cx="-10" cy="-3" r="4" fill="#fff" />
-        <circle cx="-11" cy="-3" r="2.2" fill={OUT} />
+    <g transform={`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`}>
+      <g className={turn ? 'fishTurn' : ''}>
+        <g className="fishBob" style={{ animationDelay: `${delay}s` }}><SeaFish species={species} /></g>
       </g>
     </g>
   );

@@ -23,7 +23,7 @@ export function CafeBack() {
         <rect x="620" y="60" width="300" height="300" fill="url(#cafeSea)" />
         <Kelp x={680} y={330} h={150} delay={0.4} />
         <Kelp x={840} y={330} h={120} color="#3fb57a" />
-        <g className="drift"><Fish x={720} y={170} color="#ffd84d" /><Fish x={800} y={240} color="#ff8fab" flip delay={1} scale={0.8} /></g>
+        <g className="drift"><Fish x={720} y={170} color="#ffd84d" turn /><Fish x={800} y={240} color="#ff8fab" turn delay={1} scale={0.8} /></g>
       </g>
       <circle cx="760" cy="200" r="118" fill="none" stroke="#f4c96b" strokeWidth="22" />
       <circle cx="760" cy="200" r="130" fill="none" stroke={OUT} strokeWidth="3" />

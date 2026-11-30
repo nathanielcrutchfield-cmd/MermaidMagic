@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useGame } from '../store';
 import type { Page } from '../lib/story';
-import { say } from '../lib/sound';
+import { speak } from '../lib/sound';
+import { useSettings } from './settingsStore';
 import { Mermaid } from '../mermaid/Mermaid';
 import { tierIndex } from '../lib/game';
 
@@ -22,7 +23,8 @@ export function StoryCard({ pages, replay, onDone }: { pages: Page[]; replay: bo
   const [i, setI] = useState(0);
   const p = pages[i];
   const last = i === pages.length - 1;
-  const speak = () => say(`${p.title.replace(/[^\w\s!',.?]/g, '')} ${p.text.replace(/[^\w\s!',.?]/g, '')}`);
+  const voice = useSettings((v) => v.voice);
+  const hear = () => speak(`${p.title.replace(/[^\w\s!',.?]/g, '')} ${p.text.replace(/[^\w\s!',.?]/g, '')}`);
   return (
     <div className="story">
       <Art p={p} />
@@ -30,7 +32,7 @@ export function StoryCard({ pages, replay, onDone }: { pages: Page[]; replay: bo
       <p className="storyText">{p.text}</p>
       {pages.length > 1 && <div className="dots">{pages.map((_, j) => <span key={j} className={j === i ? 'on' : ''} />)}</div>}
       <div className="row" style={{ justifyContent: 'center' }}>
-        <button className="btn" onClick={speak}>🔊 Hear it</button>
+        {voice && <button className="btn" onClick={hear}>🔊 Hear it</button>}
         {last
           ? <button className="btn go" onClick={onDone}>{replay ? 'Close' : p.button ?? 'Yay! ✨'}</button>
           : <button className="btn go" onClick={() => setI(i + 1)}>Next ▶</button>}

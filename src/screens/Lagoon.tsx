@@ -1,7 +1,7 @@
 import { useGame, gameState } from '../store';
 import { isAsleep, tierIndex } from '../lib/game';
 import { twinName } from '../lib/twin';
-import { say, speakable } from '../lib/sound';
+import { say, speak, speakable } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
 
 export function Lagoon() {
@@ -22,7 +22,7 @@ export function Lagoon() {
       {asleep && <div className="moon">🌙</div>}
       <div className="stage"><Mermaid look={s.look} tier={tierIndex(s.sparkle)} sleeping={asleep} /></div>
       <div className="nameplate">{s.mermaidName}</div>
-      <button className="speech" onClick={() => say(speakable(msg))}><span>🔊</span>{msg}</button>
+      <button className="speech" onClick={() => speak(speakable(msg))}><span>💬</span>{msg}</button>
       <button className="twinCorner" onClick={() => say(`I'm ${twin}, your evil twin! I'm your exact opposite! Hee hee hee!`)}>
         <div className="t"><Mermaid look={s.look} twin still /></div>
         {twin} is watching…

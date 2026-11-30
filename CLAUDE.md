@@ -26,7 +26,7 @@ The owner is Nate (non-engineer, builds with Claude). His wife is a first-grade 
 - Google Fonts are fine for now only if self-hosted (bundle the font files).
 
 ## Kid UX rules
-- Designed for pre-readers: every main prompt has a voice line (Web Speech API now; recorded audio later), big icons, and tap targets of at least 60px.
+- Reading practice: every line in the game appears as a word bubble for the child to read (Nate, Nov 2026). Reading aloud is an optional grown-up setting (off by default) for pre-readers. Big icons and tap targets of at least 60px.
 - No punishment mechanics. Missing chores never removes anything the child earned, and nothing "dies" or gets sad.
 - No timers that pressure, no streak-loss shame.
 - Portrait and landscape on iPad; iPhone portrait must work.

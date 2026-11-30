@@ -22,7 +22,19 @@ export function chime(notes = 3) {
   } catch { /* no sound available */ }
 }
 
+import { showCaption } from '../ui/captionStore';
+import { useSettings } from '../ui/settingsStore';
+
+/** Show a line as a word bubble (and read it aloud only if a grown-up turned the voice on). */
 export function say(text: string) {
+  if (!text.trim()) return;
+  showCaption(text);
+  speak(text);
+}
+
+/** Read aloud only (when the voice setting is on). No bubble. */
+export function speak(text: string) {
+  if (!useSettings.getState().voice) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);

@@ -4,7 +4,7 @@ import { dailyReset, isAsleep, todayKey } from './lib/game';
 import { markShown, storyToShow } from './lib/story';
 import { chime, say } from './lib/sound';
 import { useUI, type Tab } from './ui/uiStore';
-import { confetti, toast } from './ui/effects';
+import { confetti } from './ui/effects';
 import { Header, Nav } from './ui/Header';
 import { Bubbles } from './ui/Bubbles';
 import { Toast } from './ui/Toast';
@@ -17,6 +17,7 @@ import { GrownUpCorner } from './grownup/GrownUpCorner';
 import { StoryCard } from './ui/StoryCard';
 import { TitleScreen } from './ui/TitleScreen';
 import { Town } from './town/Town';
+import { Caption } from './ui/Caption';
 
 /** Wait until saved progress has loaded from the device. */
 function useHydrated() {
@@ -51,7 +52,7 @@ export function App() {
   useEffect(() => { document.body.classList.toggle('night', night); }, [night]);
 
   if (!hydrated) return <div className="loading">🧜‍♀️</div>;
-  if (!ui.started) return <><Bubbles /><TitleScreen onPlay={() => ui.set({ started: true })} /></>;
+  if (!ui.started) return <><Bubbles /><TitleScreen onPlay={() => ui.set({ started: true })} /><Caption /></>;
 
   const goTab = (t: Tab) => {
     ui.set({ tab: t });
@@ -63,7 +64,7 @@ export function App() {
   const closeGrownUp = () => {
     const msg = useUI.getState().later;
     ui.set({ modal: null, later: '' });
-    if (msg) setTimeout(() => { toast(`✨ ${msg} ✨`); confetti(); chime(4); say(msg); }, 250);
+    if (msg) setTimeout(() => { confetti(); chime(4); say(`✨ ${msg} ✨`); }, 250);
   };
 
   const finishStory = () => {
@@ -93,6 +94,7 @@ export function App() {
         </div>
       </div>
       <Toast />
+      <Caption />
     </>
   );
 }
