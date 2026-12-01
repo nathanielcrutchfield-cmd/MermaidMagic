@@ -463,3 +463,15 @@ body.night h2{color:var(--ink)}
 body.night .speech,body.night .nameplate{background:rgba(255,255,255,.92)}
 .lagoonScene{top:0;bottom:84px;height:auto;width:100%}
 .mirrorMe{top:18%;height:100%}
+/* order tickets */
+.ticket{position:absolute;z-index:4970;transform:translate(-50%,-100%);width:270px;background:#fffdf4;border:3px solid var(--edge);border-radius:14px 14px 4px 4px;box-shadow:var(--puff);padding:8px 12px 14px;animation:ticketIn .4s ease-out;transform-origin:50% 100%}
+.ticket::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,#fffdf4 8px) -4px 0/16px 12px repeat-x}
+@keyframes ticketIn{from{opacity:0;transform:translate(-50%,-80%) rotate(-6deg) scale(.7)}}
+.tkTop{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:#a07090;border-bottom:2px dashed #ecd7e6;padding-bottom:4px;margin-bottom:6px}
+.tkTop b{color:#e0a000}
+.tkText{display:block;width:100%;border:none;background:none;font-family:inherit;font-size:28px;font-weight:800;line-height:1.15;color:#4a2a45;text-align:center;padding:2px 0}
+.tkHint{width:80px;height:80px;margin:2px auto 0}
+.tkHintBtn{position:absolute;right:-18px;top:-18px;width:52px;height:52px;border-radius:50%;border:3px solid var(--edge);background:#fff6c2;font-size:26px;box-shadow:var(--puff)}
+.ticket.done{animation:ticketDone 1.8s ease-in forwards}
+@keyframes ticketDone{0%{transform:translate(-50%,-100%)}70%{transform:translate(-50%,-100%) scale(1.06)}100%{transform:translate(-50%,-130%) scale(.6);opacity:0}}
+.tkStamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font-size:40px;font-weight:800;color:#2fbf71;border:5px solid #2fbf71;border-radius:14px;padding:0 14px;background:rgba(255,255,255,.85);animation:pop .3s}

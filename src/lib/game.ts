@@ -1,10 +1,10 @@
 // Pure game rules. No React, no storage: easy to test.
-import { CHORE_REWARD, RESCUE_COSTS, TIERS, TEST_GIFT } from '../content/economy';
+import { CHORE_REWARD, ORDER_REWARD, RESCUE_COSTS, TIERS, TEST_GIFT } from '../content/economy';
 import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type Look } from '../content/cosmetics';
 import { defaultChores, newChore, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {
@@ -19,6 +19,9 @@ export type GameState = {
   twinLook: Partial<Look>;
   /** The twin's name if the child renamed her ('' = mermaid name backwards). */
   twinNameCustom: string;
+  /** Order tickets finished today, and shells earned from them today (capped). */
+  ordersToday: number;
+  orderShellsToday: number;
   owned: string[];
   shells: number;
   sparkle: number;
@@ -46,6 +49,8 @@ export function freshState(day = todayKey()): GameState {
     look: { ...DEFAULT_LOOK },
     twinLook: {},
     twinNameCustom: '',
+    ordersToday: 0,
+    orderShellsToday: 0,
     owned: [],
     shells: 0,
     sparkle: 0,
@@ -77,7 +82,7 @@ export function tierProgress(sparkle: number) {
 
 /** New day → every chore is undone again. Earned things are never touched. */
 export function dailyReset(s: GameState, day = todayKey()): GameState {
-  return s.day === day ? s : { ...s, day, status: {} };
+  return s.day === day ? s : { ...s, day, status: {}, ordersToday: 0, orderShellsToday: 0 };
 }
 
 /** All chores in a list (grown-up view). */
@@ -216,3 +221,9 @@ export function giveTest(s: GameState, what: 'shells' | 'sparkle'): { state: Gam
 }
 
 export const categoryOptions = (cat: CategoryId) => CATEGORIES[cat].options;
+
+/** An order ticket was served right: count it, and pay a shell if today's cap isn't reached. */
+export function orderDone(s: GameState): { state: GameState; shells: number } {
+  const shells = s.orderShellsToday < ORDER_REWARD.maxPerDay ? ORDER_REWARD.shells : 0;
+  return { state: { ...s, ordersToday: s.ordersToday + 1, orderShellsToday: s.orderShellsToday + shells, shells: s.shells + shells }, shells };
+}

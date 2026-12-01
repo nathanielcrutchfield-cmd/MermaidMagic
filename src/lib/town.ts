@@ -79,6 +79,8 @@ export type DropResult = {
   effect?: MermaidEffect;
   wear?: { slot: WearSlot; kind: string };
   served?: string;
+  /** What kind of food was served (for order tickets). */
+  servedKind?: string;
 };
 
 /** What a bowl of these ingredients turns into. */
@@ -150,7 +152,7 @@ export function dropItem(s: SceneState, rules: PlaceRules, id: string, p: Pt): D
   if (friend && item.kind in rules.eat) {
     const after = rules.eat[item.kind];
     const st = after === null ? remove(s, id) : update(s, id, { kind: after, ...settle(rules, { x: friend.x + friend.w + 40, y: friend.y + friend.h / 2 }) });
-    return { state: st, served: friend.id, sound: 'magic' };
+    return { state: st, served: friend.id, servedKind: item.kind, sound: 'magic' };
   }
 
   // Drop it onto another item to combine (milk on coffee → latte).

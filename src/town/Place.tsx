@@ -10,7 +10,11 @@ import { ItemArt, ITEM_NAMES } from './items';
 import { SCENE_ART } from './scenes';
 import { FxBurst, SceneBubbles, Splash, type FxKind } from './Ambient';
 import { useTown } from './townStore';
+import { confetti } from '../ui/effects';
 import { Cookbook, hasCookbook } from './Cookbook';
+import { OrderTicket } from './OrderTicket';
+import { isRightOrder, nextOrder, orderWords } from '../lib/orders';
+import { orderDone } from '../lib/game';
 import { DEFAULT_LOOK } from '../content/cosmetics';
 import { applyEffect, changes, keepLook, tryOnCost } from '../lib/salon';
 import { CATEGORIES, findOption, type CategoryId, type Look } from '../content/cosmetics';
@@ -62,6 +66,13 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const [eatAnim, setEatAnim] = useState<{ kind: string; contents?: string[]; drink: boolean; n: number } | null>(null);
   const [chomp, setChomp] = useState(false);
   const [book, setBook] = useState(false);
+  // Order tickets (places with orders, e.g. the Diner).
+  const ticketKind = useTown((t) => t.tickets[place.id]);
+  const order = place.orders?.find((o) => o.kind === ticketKind);
+  const [ticketDone, setTicketDone] = useState(false);
+  const ordersToday = useGame((g) => g.ordersToday);
+  function newTicket(prev?: string) { if (place.orders?.length) useTown.getState().setTicket(place.id, nextOrder(place.orders, prev).kind); }
+  useEffect(() => { if (place.orders?.length && !order) newTicket(); }, [place.id]);
   const sparkle = useGame((s) => s.sparkle);
   const lineRef = useRef(0);
 
@@ -123,8 +134,21 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     if (r.served) {
       const c = rules.customers?.find((x) => x.id === r.served);
       setFx({ n: Date.now(), x: (c?.x ?? 0) + (c?.w ?? 0) / 2, y: (c?.y ?? 0) + 40, kind: 'hearts' });
-      const lines = ['Yum! Thank you!', 'Mmm, delicious!', 'You are the best chef!', 'So yummy! Thank you, friend!'];
-      say(`${c?.name}: ${lines[thanksRef.current++ % lines.length]}`);
+      if (order) {
+        if (isRightOrder(order, r.servedKind)) {
+          let got = 0;
+          useGame.getState().apply((s) => { const o = orderDone(s); got = o.shells; return o.state; });
+          chime(4); confetti();
+          say(`${c?.name}: That is just what I wanted! Thank you!${got ? ` +${got} 🐚` : ''}`);
+          setTicketDone(true);
+          setTimeout(() => { setTicketDone(false); newTicket(order.kind); }, 1800);
+        } else {
+          say(`${c?.name}: Yum, thank you! But I still want ${orderWords(order)}.`);
+        }
+      } else {
+        const lines = ['Yum! Thank you!', 'Mmm, delicious!', 'You are the best chef!', 'So yummy! Thank you, friend!'];
+        say(`${c?.name}: ${lines[thanksRef.current++ % lines.length]}`);
+      }
     }
     if (r.effect && !r.effect.set && !r.effect.toggle && !r.effect.cycle) {
       // A free, just-for-fun effect (the brush).
@@ -337,6 +361,10 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
                 )}
               </div>
             ))}
+            {order && rules.customers?.[0] && (
+              <OrderTicket order={order} done={ticketDone} count={ordersToday} name={rules.customers[0].name}
+                x={Math.min(rules.customers[0].x + rules.customers[0].w / 2, 1440)} y={rules.customers[0].y - 20} />
+            )}
             {(place.toys ?? []).map((t) => <button key={t.id} className="hit" style={{ left: t.x, top: t.y, width: t.w, height: t.h }} onClick={() => playToy(t)} aria-label={t.say} />)}
             {art.mirror && (
               <div className="mirror" style={{ left: art.mirror.x, top: art.mirror.y, width: art.mirror.w, height: art.mirror.h }}>

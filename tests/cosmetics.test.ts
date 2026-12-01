@@ -27,7 +27,7 @@ describe('Dress Up options', () => {
     const v2 = { ...G.freshState(), look: { skin: 'cocoa', hairStyle: 'bun' } } as unknown as Record<string, unknown>;
     const s = migrate(v2, 2);
     expect(s.look).toMatchObject({ skin: 'cocoa', hairStyle: 'bun', size: 'kid', mouth: 'smile' });
-    expect(s.schemaVersion).toBe(6);
+    expect(s.schemaVersion).toBe(7);
   });
 });
 

@@ -19,6 +19,21 @@ const COUNTER_Y = 418;
 
 export const DINER: PlaceDef = {
   id: 'diner',
+  // Coral's order tickets. Short, readable words; each one can be made in the diner.
+  orders: [
+    { kind: 'egg-fried', text: 'A fried egg, please!' },
+    { kind: 'toast', text: 'Toast, please!' },
+    { kind: 'toast-butter', text: 'Toast with butter, please!' },
+    { kind: 'pancakes', text: 'Pancakes, please!' },
+    { kind: 'pancakes-syrup', text: 'Pancakes with syrup, please!' },
+    { kind: 'juice', text: 'Orange juice, please!' },
+    { kind: 'milk-glass', text: 'A glass of milk, please!' },
+    { kind: 'sandwich-cheese', text: 'A cheese sandwich, please!' },
+    { kind: 'sandwich-ham', text: 'A ham sandwich, please!' },
+    { kind: 'grilled-cheese', text: 'Grilled cheese, please!' },
+    { kind: 'salad', text: 'A salad, please!' },
+    { kind: 'sandwich-veggie', text: 'A veggie sandwich, please!' },
+  ],
   name: 'Sunny Side Diner',
   welcome: 'Welcome to the Sunny Side Diner!',
   npc: {

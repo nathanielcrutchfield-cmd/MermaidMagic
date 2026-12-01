@@ -16,3 +16,6 @@ export const RESCUE_COSTS = [5, 12, 20, 30];
 
 /** Grown-up testing buttons. */
 export const TEST_GIFT = { shells: 20, sparkle: 5 };
+
+/** Free play in town: shells for each order ticket done right, and the most per day. */
+export const ORDER_REWARD = { shells: 1, maxPerDay: 5 };
