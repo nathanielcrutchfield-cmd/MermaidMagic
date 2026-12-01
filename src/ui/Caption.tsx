@@ -14,5 +14,5 @@ export function Caption() {
     return () => clearTimeout(h);
   }, [text, n]);
   if (!show || !text) return null;
-  return <div key={n} className={`caption ${low ? 'low' : ''}`} role="status" onClick={() => setShow(false)}>{text}</div>;
+  return <div key={n} className={`caption ${low ? 'low' : ''}`} role="status">{text}</div>;
 }

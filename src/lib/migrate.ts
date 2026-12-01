@@ -14,6 +14,9 @@ export function migrate(saved: Old, from: number): GameState {
   }
   // v2 → v3 (and every later version): new Dress Up categories get their default.
   s.look = completeLook(s.look as never);
+  // v3 → v4: the twin can be renamed and dressed.
+  if (!s.twinLook) s.twinLook = {};
+  if (typeof s.twinNameCustom !== 'string') s.twinNameCustom = '';
   s.schemaVersion = SCHEMA_VERSION;
   return s as unknown as GameState;
 }

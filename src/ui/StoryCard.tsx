@@ -4,12 +4,13 @@ import type { Page } from '../lib/story';
 import { speak } from '../lib/sound';
 import { useSettings } from './settingsStore';
 import { Mermaid } from '../mermaid/Mermaid';
+import { TwinMermaid } from '../mermaid/TwinMermaid';
 import { tierIndex } from '../lib/game';
 
 function Art({ p }: { p: Page }) {
   const g = useGame();
   const me = <Mermaid look={g.look} tier={tierIndex(g.sparkle)} />;
-  const twin = <Mermaid look={g.look} twin />;
+  const twin = <TwinMermaid />;
   if (p.art === 'family') {
     const f = g.family.find((x) => x.id === p.familyId);
     return <div className="storyArt"><div className="sa">{me}</div><div className="storyFam">{f?.icon}</div></div>;

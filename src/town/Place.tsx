@@ -10,6 +10,7 @@ import { ItemArt, ITEM_NAMES } from './items';
 import { SCENE_ART } from './scenes';
 import { FxBurst, SceneBubbles, Splash, type FxKind } from './Ambient';
 import { useTown } from './townStore';
+import { Cookbook, hasCookbook } from './Cookbook';
 import { DEFAULT_LOOK } from '../content/cosmetics';
 import { applyEffect, changes, keepLook, tryOnCost } from '../lib/salon';
 import { CATEGORIES, findOption, type CategoryId, type Look } from '../content/cosmetics';
@@ -56,6 +57,11 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const thanksRef = useRef(0);
   const [openCab, setOpenCab] = useState<string | null>(null);
   const [eating, setEating] = useState<string | null>(null);
+  /** Food on its way to her mouth (eating animation). */
+  const [hiddenId, setHiddenId] = useState<string | null>(null);
+  const [eatAnim, setEatAnim] = useState<{ kind: string; contents?: string[]; drink: boolean; n: number } | null>(null);
+  const [chomp, setChomp] = useState(false);
+  const [book, setBook] = useState(false);
   const sparkle = useGame((s) => s.sparkle);
   const lineRef = useRef(0);
 
@@ -170,8 +176,10 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   function tap(id: string) {
     if (id === 'mermaid' || id === scene.mermaid.holding) {
       const held = scene.items.find((i) => i.id === scene.mermaid.holding);
-      const r = T.eatHeld(scene, rules);
-      if (r.ate) { setScene(r.state); chime(2); say(held?.kind.startsWith('cup') || held?.kind.includes('latte') || held?.kind === 'coffee' ? 'Slurp! Yummy!' : 'Nom nom! Yummy!'); return; }
+      if (held && held.kind in rules.eat && !eatAnim) {
+        eatAnimation(held, () => setScene(T.eatHeld(sceneRef.current, rules).state));
+        return;
+      }
       setAnim('hop'); setTimeout(() => setAnim(''), 600);
       return say(held ? `I have ${ITEM_NAMES[held.kind] ?? 'something'}!` : 'Hi!');
     }
@@ -198,6 +206,24 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     setScene(s); chime(1); if (d.say) say(d.say);
   }
 
+  const isDrink = (k: string) => /coffee|latte|juice|milk|smoothie/.test(k);
+  /** Bring food to her mouth, chomp chomp, then `done` changes the scene. */
+  function eatAnimation(food: T.Item, done: () => void) {
+    const drink = isDrink(food.kind);
+    setEatAnim({ kind: food.kind, contents: food.contents, drink, n: Date.now() });
+    chime(1);
+    const bites = [500, 760, 1020, 1280];
+    bites.forEach((t, i) => setTimeout(() => setChomp(i % 2 === 0), t));
+    setTimeout(() => setChomp(false), 1500);
+    setTimeout(() => {
+      setEatAnim(null);
+      done();
+      chime(2);
+      say(drink ? 'Slurp! Yummy!' : ['Nom nom! Yummy!', 'Mmm, delicious!', 'Crunch crunch! So good!'][food.id.length % 3]);
+      setFx({ n: Date.now(), x: sceneRef.current.mermaid.x, y: sceneRef.current.mermaid.y - 110, kind: 'hearts' });
+    }, 1600);
+  }
+
   /** Tap food or a drink: she swims over and eats it right there. */
   function swimAndEat(item: T.Item) {
     if (eating) return;
@@ -206,14 +232,14 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
     const to = { x: clamp(item.x + side * 95, 100, W - 100), y: Math.min(item.y - 40, rules.swimMaxY) };
     setScene({ ...sceneRef.current, mermaid: { ...sceneRef.current.mermaid, x: to.x, y: to.y, zone: undefined } });
     setTimeout(() => {
-      const r = T.eatItem(sceneRef.current, rules, item.id);
-      setEating(null);
-      if (!r.ate) return;
-      setScene(r.state); chime(2);
-      const drink = /coffee|latte|juice|milk|smoothie/.test(item.kind);
-      say(drink ? 'Slurp! Yummy!' : ['Nom nom! Yummy!', 'Mmm, delicious!', 'Crunch crunch! So good!'][item.id.length % 3]);
-      setFx({ n: Date.now(), x: item.x, y: item.y - 40, kind: 'hearts' });
-      setAnim('hop'); setTimeout(() => setAnim(''), 700);
+      const cur = sceneRef.current.items.find((i) => i.id === item.id);
+      if (!cur) { setEating(null); return; }
+      setHiddenId(item.id);
+      eatAnimation(cur, () => {
+        const r = T.eatItem(sceneRef.current, rules, item.id);
+        setHiddenId(null); setEating(null);
+        if (r.ate) setScene(r.state);
+      });
     }, 950);
   }
 
@@ -322,7 +348,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             <div className="roomShade" />
             <SceneBubbles w={W} h={H} />
 
-            {scene.items.filter((i) => i.id !== scene.mermaid.holding || drag?.id === i.id).map((i) => {
+            {scene.items.filter((i) => (i.id !== scene.mermaid.holding || drag?.id === i.id) && i.id !== hiddenId).map((i) => {
               const dragging = drag?.id === i.id;
               const x = dragging ? drag.x : i.x, y = dragging ? drag.y : i.y;
               return (
@@ -339,10 +365,11 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               style={{ left: mermaidAt.x - T.MERMAID_SIZE.w / 2, top: mermaidAt.y - T.MERMAID_SIZE.h / 2, width: T.MERMAID_SIZE.w, height: T.MERMAID_SIZE.h, zIndex: drag?.id === 'mermaid' ? 4900 : 1000 + Math.round(mermaidAt.y) }}
               onPointerDown={(e) => start('mermaid', e)}>
               <div className="mmInner" style={{ transform: `rotate(${drag?.id === 'mermaid' ? drag.lean : 0}deg)` }}>
-                <div className={drag?.id === 'mermaid' ? '' : 'swimBob'}><Mermaid look={look} tier={tierIndex(sparkle)} still={drag?.id === 'mermaid'} wear={wear} /></div>
+                <div className={drag?.id === 'mermaid' ? '' : 'swimBob'}><Mermaid look={look} tier={tierIndex(sparkle)} still={drag?.id === 'mermaid'} wear={wear} chomp={chomp} /></div>
               </div>
               <div className="breath" aria-hidden="true"><span /><span /><span /></div>
-              {scene.mermaid.holding && drag?.id !== scene.mermaid.holding && (() => {
+              {eatAnim && <div key={eatAnim.n} className={`eatFood ${eatAnim.drink ? 'drink' : ''}`} style={{ left: HAND.x - 36, top: HAND.y - 36 }}><ItemArt kind={eatAnim.kind} contents={eatAnim.contents} /></div>}
+              {scene.mermaid.holding && !eatAnim && drag?.id !== scene.mermaid.holding && (() => {
                 const held = scene.items.find((i) => i.id === scene.mermaid.holding);
                 return held && <div className="held" style={{ left: HAND.x - 36, top: HAND.y - 36 }} onPointerDown={(e) => start(held.id, e)}><ItemArt kind={held.kind} contents={held.contents} /></div>;
               })()}
@@ -356,6 +383,8 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
         </div>
       </div>
       <button className="backBtn" onClick={onExit} aria-label="Back to town">⬅</button>
+      {hasCookbook(place) && <button className="bookBtn" onClick={() => { setBook(true); chime(2); say('The cookbook! Let us make something yummy!'); }} aria-label="Cookbook">📖</button>}
+      {book && <Cookbook place={place} onClose={() => setBook(false)} />}
       {tried.length > 0 && (
         <div className="keepBar">
           <button className="keepBtn" onClick={keep}>💖 Keep it{cost ? ` · ${cost} 🐚` : ''}</button>

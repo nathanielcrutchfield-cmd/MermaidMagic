@@ -31,6 +31,9 @@ export function twinName(name: string): string {
   return r ? r[0].toUpperCase() + r.slice(1) : 'Shadow';
 }
 
+/** The twin's name: the one the child picked, or her mermaid name backwards. */
+export const twinNameOf = (s: { mermaidName: string; twinNameCustom?: string }) => s.twinNameCustom?.trim() || twinName(s.mermaidName);
+
 /** Index of the option at the other end of the list. */
 export function flipIndex(len: number, i: number) {
   return len - 1 - i;
@@ -42,37 +45,47 @@ export type Resolved = {
   hairStyle: number; tailStyle: number; eyes: number; acc: number; pet: string;
   size: string; brows: string; cheeks: string; mouth: string; top: string;
   hat?: string; glasses?: string; necklace?: string; fins?: string;
+  /** The twin wears her dark crown unless the child picked hair clips for her. */
+  twinCrown: boolean;
 };
 
 const wornOrNone = (v: string) => (v === 'none' ? undefined : v);
 
-export function resolveLook(look: Look, twin = false): Resolved {
-  const val = (k: keyof Look) => findOption(k, look[k]).option.value;
-  const idx = (k: keyof Look) => findOption(k, look[k]).index;
+/**
+ * What to draw. For the twin, every part is the automatic opposite of the child's mermaid,
+ * except parts the child chose for her in Dress Up (twinPicks), which are used as picked.
+ */
+export function resolveLook(look: Look, twin = false, twinPicks: Partial<Look> = {}): Resolved {
+  const picked = (k: keyof Look) => twin && twinPicks[k] !== undefined;
+  const src = (k: keyof Look) => (picked(k) ? (twinPicks[k] as string) : look[k]);
+  const val = (k: keyof Look) => findOption(k, src(k)).option.value;
+  const idx = (k: keyof Look) => findOption(k, src(k)).index;
   const len = (k: keyof Look) => CATEGORIES[k].options.length;
-  const flip = (k: keyof Look) => (twin ? flipIndex(len(k), idx(k)) : idx(k));
-  const col = (k: keyof Look) => (twin ? opposite(val(k)) : val(k));
+  const flip = (k: keyof Look) => (twin && !picked(k) ? flipIndex(len(k), idx(k)) : idx(k));
+  const col = (k: keyof Look) => (twin && !picked(k) ? opposite(val(k)) : val(k));
+  const auto = (k: keyof Look) => twin && !picked(k);
   const topIdx = flip('top');
   return {
-    skin: val('skin'), // twins share skin and size
+    skin: val('skin'), // twins share skin and size unless picked
     size: val('size'),
     hair: col('hairColor'),
     tail: col('tailColor'),
     eye: col('eyeColor'),
     topColor: col('topColor'),
-    lip: twin ? '#5a2a4a' : val('lipColor'),
+    lip: auto('lipColor') ? '#5a2a4a' : val('lipColor'),
     hairStyle: flip('hairStyle'),
     tailStyle: flip('tailStyle'),
     eyes: idx('eyes'),
     acc: idx('acc'),
-    brows: twin ? 'angry' : val('brows'),
-    cheeks: twin ? 'none' : val('cheeks'),
-    mouth: twin ? 'smirk' : val('mouth'),
+    brows: auto('brows') ? 'angry' : val('brows'),
+    cheeks: auto('cheeks') ? 'none' : val('cheeks'),
+    mouth: auto('mouth') ? 'smirk' : val('mouth'),
     top: CATEGORIES.top.options[topIdx].value,
-    pet: twin ? (idx('pet') > 0 ? '🦈' : '') : val('pet'),
-    hat: twin ? undefined : wornOrNone(val('hat')),
-    glasses: twin ? undefined : wornOrNone(val('glasses')),
-    necklace: twin ? undefined : wornOrNone(val('necklace')),
-    fins: twin ? undefined : wornOrNone(val('fins')),
+    pet: twin && !picked('pet') ? (idx('pet') > 0 ? 'shark' : '') : val('pet'),
+    hat: auto('hat') ? undefined : wornOrNone(val('hat')),
+    glasses: auto('glasses') ? undefined : wornOrNone(val('glasses')),
+    necklace: auto('necklace') ? undefined : wornOrNone(val('necklace')),
+    fins: auto('fins') ? undefined : wornOrNone(val('fins')),
+    twinCrown: twin && !picked('acc'),
   };
 }

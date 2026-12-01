@@ -27,6 +27,6 @@ describe('evil twin', () => {
 
   it('gets a shark only if the child has a pet', () => {
     expect(resolveLook(DEFAULT_LOOK, true).pet).toBe('');
-    expect(resolveLook({ ...DEFAULT_LOOK, pet: 'crab' }, true).pet).toBe('🦈');
+    expect(resolveLook({ ...DEFAULT_LOOK, pet: 'crab' }, true).pet).toBe('shark');
   });
 });

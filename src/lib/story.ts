@@ -1,12 +1,12 @@
 // Decides which story card to show. Pure functions, so they can be tested.
 import { AFTER_CHAPTER_TAUNT, BEATS, CHAPTER_DONE, GREETINGS, RESCUE_LINES, TWIN_TAUNTS, type Art, type BeatText } from '../content/story';
 import { allRescued, rescueCost, type GameState } from './game';
-import { twinName } from './twin';
+import { twinNameOf } from './twin';
 
 export type Page = { id: string; art: Art; title: string; text: string; button?: string; familyId?: string };
 
 function fill(t: string, s: GameState, name = '') {
-  return t.replace(/\{me\}/g, s.mermaidName.trim() || 'Mermaid').replace(/\{twin\}/g, twinName(s.mermaidName)).replace(/\{name\}/g, name);
+  return t.replace(/\{me\}/g, s.mermaidName.trim() || 'Mermaid').replace(/\{twin\}/g, twinNameOf(s)).replace(/\{name\}/g, name);
 }
 const page = (s: GameState, id: string, art: Art, b: BeatText, name = '', familyId?: string): Page => ({
   id, art, familyId, title: fill(b.title, s, name), text: fill(b.text, s, name), button: b.button,

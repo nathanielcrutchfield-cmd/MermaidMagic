@@ -267,3 +267,148 @@ export function TurtleBus() {
     </g>
   );
 }
+
+/** Axolotl facing right: frilly gills, big smile, little legs, long finned tail. ~110 wide. */
+export function Axolotl({ color = '#ffb3d1', gill = '#ff6fae' }: { color?: string; gill?: string }) {
+  const id = uidOf();
+  const body = 'M30 -6 C10 -20 -30 -18 -50 -8 C-62 -2 -64 8 -52 10 C-30 14 10 18 30 10 Z';
+  const head = 'M60 -2 C60 -26 18 -30 14 -10 C10 10 30 22 46 18 C58 14 60 8 60 -2 Z';
+  const gills = [[-16, -1], [-8, 0], [0, 1]];
+  return (
+    <g>
+      <defs><clipPath id={`ax${id}`}><path d={body} /></clipPath><clipPath id={`ah${id}`}><path d={head} /></clipPath></defs>
+      <g className="tailFlap"><path d="M-48 -6 C-70 -24 -94 -16 -100 -4 C-92 6 -72 10 -48 8 Z" fill={color} fillOpacity=".85" {...o} /></g>
+      <path d="M-30 10 l-6 12 l-6 -2 M10 12 l-2 13 l-6 0" fill="none" stroke={OUT} strokeWidth="6" strokeLinecap="round" />
+      <path d="M-30 10 l-6 12 l-6 -2 M10 12 l-2 13 l-6 0" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      <path d="M-46 -10 C-30 -24 -2 -22 14 -14" fill="none" stroke={OUT} strokeWidth="2" />
+      <path d={body} fill={color} {...o} />
+      <g clipPath={`url(#ax${id})`}>
+        <path d="M40 4 C10 12 -30 10 -60 4 V20 H40 Z" fill="#fff" opacity=".35" />
+        {[[-36, -8], [-20, -12], [-4, -10], [-28, 0]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.4" fill={gill} opacity=".5" />)}
+      </g>
+      {/* frilly gills */}
+      {gills.map(([dy, dx], i) => (
+        <g key={i} className="finFlap" style={{ animationDelay: `${i * 0.15}s` }}>
+          <path d={`M${26 + dx} ${-14 + i * 3} C${14 + dx} ${-34 + i * 8} ${4 + dx} ${-36 + i * 10} ${-2 + dx} ${-30 + i * 10}`} fill="none" stroke={OUT} strokeWidth="7" strokeLinecap="round" />
+          <path d={`M${26 + dx} ${-14 + i * 3} C${14 + dx} ${-34 + i * 8} ${4 + dx} ${-36 + i * 10} ${-2 + dx} ${-30 + i * 10}`} fill="none" stroke={gill} strokeWidth="4" strokeLinecap="round" />
+          {[0.3, 0.6, 0.9].map((t) => <circle key={t} cx={26 + dx - 28 * t} cy={-14 + i * 3 - 18 * Math.sin(t * Math.PI) - (i * 5) * t + dy * 0.1} r="2.2" fill={gill} {...thin} strokeWidth={0.8} />)}
+        </g>
+      ))}
+      <path d={head} fill={color} {...o} />
+      <g clipPath={`url(#ah${id})`}><path d="M62 6 C46 16 28 16 12 6 V30 H62 Z" fill="#fff" opacity=".35" /></g>
+      <path d="M28 -20 C34 -24 42 -24 48 -22" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+      <circle cx="42" cy="-8" r="5" fill="#1d0e26" /><circle cx="43.6" cy="-9.8" r="1.8" fill="#fff" />
+      <path d="M38 8 Q48 14 58 6" fill="none" stroke={OUT} strokeWidth="2.2" strokeLinecap="round" />
+      <ellipse cx="34" cy="4" rx="4" ry="2.4" fill="#ff4d8d" opacity=".45" />
+    </g>
+  );
+}
+
+/** Dolphin facing right. ~120 wide. */
+export function Dolphin({ color = '#7fb6e8' }: { color?: string }) {
+  const id = uidOf();
+  const body = 'M58 4 C66 2 70 6 64 8 C54 12 40 14 26 16 C0 20 -30 16 -46 8 C-54 4 -58 0 -60 -2 C-40 -12 -10 -22 20 -20 C36 -18 48 -8 58 4 Z';
+  return (
+    <g>
+      <defs><clipPath id={`do${id}`}><path d={body} /></clipPath></defs>
+      <g className="tailFlap"><path d="M-56 -2 C-70 -16 -84 -18 -88 -14 C-80 -6 -76 -2 -78 2 C-80 8 -84 12 -80 16 C-72 14 -64 8 -56 2 Z" fill={color} {...o} /></g>
+      <path d="M0 -20 C2 -34 -6 -42 -14 -44 C-10 -34 -10 -26 -14 -18 Z" fill={color} {...o} />
+      <path d={body} fill={color} {...o} />
+      <g clipPath={`url(#do${id})`}>
+        <path d="M70 6 C40 14 0 18 -60 4 V30 H70 Z" fill="#f4fbff" />
+        <path d="M50 -4 C30 -18 0 -20 -30 -10" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".5" />
+      </g>
+      <path className="finFlap" d="M10 8 C4 18 -4 24 -6 20 C-4 14 0 10 4 6 Z" fill={color} {...thin} />
+      <circle cx="40" cy="-4" r="4.4" fill="#1d0e26" /><circle cx="41.4" cy="-5.6" r="1.6" fill="#fff" />
+      <path d="M50 8 Q58 10 64 7" fill="none" stroke={OUT} strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="44" cy="4" rx="3.6" ry="2" fill="#ff7f9f" opacity=".45" />
+    </g>
+  );
+}
+
+/** Shark (the twin's pet) facing right. ~120 wide. */
+export function Shark({ color = '#8a93a8' }: { color?: string }) {
+  const id = uidOf();
+  const body = 'M62 2 C50 -14 20 -20 -10 -16 C-34 -12 -50 -6 -58 0 C-50 6 -34 12 -10 16 C20 20 50 16 62 2 Z';
+  return (
+    <g>
+      <defs><clipPath id={`sk${id}`}><path d={body} /></clipPath></defs>
+      <g className="tailFlap"><path d="M-54 0 L-80 -26 C-76 -12 -74 -4 -76 0 C-74 6 -76 14 -78 22 Z" fill={color} {...o} /></g>
+      <path d="M4 -17 C6 -32 -4 -42 -12 -44 C-8 -32 -10 -24 -16 -15 Z" fill={color} {...o} />
+      <path d={body} fill={color} {...o} />
+      <g clipPath={`url(#sk${id})`}>
+        <path d="M66 4 C40 12 0 16 -60 4 V30 H66 Z" fill="#eef1f6" />
+        {[18, 12, 6].map((x) => <path key={x} d={`M${x} -8 C${x - 3} -2 ${x - 3} 4 ${x} 8`} fill="none" stroke={OUT} strokeOpacity=".5" strokeWidth="1.8" />)}
+      </g>
+      <path className="finFlap" d="M8 8 C0 18 -8 22 -10 18 C-6 12 -2 8 2 6 Z" fill={color} {...thin} />
+      <path d="M36 -6 L46 -8" stroke={OUT} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="42" cy="-3" r="3" fill="#1d0e26" /><circle cx="43" cy="-4" r="1" fill="#e0245e" />
+      <path d="M40 8 L58 6" stroke={OUT} strokeWidth="2" /><path d="M44 8 l2 3 l2 -3 l2 3 l2 -3 l2 3" fill="#fff" stroke={OUT} strokeWidth="1" />
+    </g>
+  );
+}
+
+/** Little octopus pet. ~90 wide. */
+export function Octopus({ color = '#c9a6ff' }: { color?: string }) {
+  const id = uidOf();
+  const head = 'M-30 4 C-34 -40 34 -40 30 4 C26 16 -26 16 -30 4 Z';
+  return (
+    <g>
+      <defs><clipPath id={`oc${id}`}><path d={head} /></clipPath></defs>
+      {[-24, -12, 0, 12, 24].map((x, i) => (
+        <g key={x} className="tentacle" style={{ animationDelay: `${i * 0.2}s` }}>
+          <path d={`M${x} 8 C${x - 6} 26 ${x + 10} 34 ${x + (i % 2 ? 8 : -8)} 40`} fill="none" stroke={OUT} strokeWidth="11" strokeLinecap="round" />
+          <path d={`M${x} 8 C${x - 6} 26 ${x + 10} 34 ${x + (i % 2 ? 8 : -8)} 40`} fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" />
+          {[18, 28].map((y) => <circle key={y} cx={x + (y === 28 ? 3 : -1)} cy={y} r="1.6" fill="#fff" opacity=".8" />)}
+        </g>
+      ))}
+      <path d={head} fill={color} {...o} />
+      <g clipPath={`url(#oc${id})`}>
+        <path d="M-34 4 C-10 14 10 14 34 4 V20 H-34 Z" fill="#fff" opacity=".3" />
+        {[[-16, -20, 3], [12, -24, 2.4], [18, -10, 2]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#a37ef0" />)}
+      </g>
+      <path d="M-18 -18 C-12 -26 -2 -28 6 -28" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6" />
+      {[-9, 9].map((x) => <g key={x}><circle cx={x} cy="-4" r="5.4" fill="#fff" {...thin} /><circle cx={x + 1} cy="-3.6" r="3.4" fill="#1d0e26" /><circle cx={x + 2.2} cy="-5" r="1.2" fill="#fff" /></g>)}
+      <path d="M-4 6 q4 4 8 0" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="-17" cy="4" rx="4" ry="2.4" fill="#ff6f9f" opacity=".5" /><ellipse cx="17" cy="4" rx="4" ry="2.4" fill="#ff6f9f" opacity=".5" />
+    </g>
+  );
+}
+
+/** Small swimming sea turtle facing right. ~110 wide. */
+export function SeaTurtle() {
+  const id = uidOf();
+  const shell = 'M-44 4 C-44 -28 -20 -38 2 -38 C26 -38 42 -24 40 4 Z';
+  return (
+    <g>
+      <defs><clipPath id={`st${id}`}><path d={shell} /></clipPath></defs>
+      <path className="flipBack" d="M-38 2 C-50 6 -58 16 -50 20 C-42 20 -36 12 -32 4 Z" fill="#8fdc8a" {...o} />
+      <path className="flipFront" d="M22 2 C32 12 38 26 28 28 C18 28 14 16 12 4 Z" fill="#8fdc8a" {...o} />
+      <path d="M36 -8 C42 -22 64 -22 68 -10 C72 2 60 8 50 6 C42 4 36 0 36 -8 Z" fill="#8fdc8a" {...o} />
+      <circle cx="58" cy="-11" r="4.6" fill="#1d0e26" /><circle cx="59.6" cy="-12.6" r="1.6" fill="#fff" />
+      <path d="M62 0 q4 1 6 -3" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
+      <path d={shell} fill="#4fbf7a" {...o} />
+      <g clipPath={`url(#st${id})`}>
+        <path d="M-24 -22 L-6 -30 L14 -30 L30 -20 L24 -2 L4 2 L-14 2 L-30 -6 Z" fill="#6fd08f" {...thin} />
+        <path d="M-6 -30 L-14 2 M14 -30 L4 2" stroke={OUT} strokeOpacity=".45" strokeWidth="1.8" />
+        <path d="M-34 -18 C-24 -32 -10 -36 4 -36" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+      </g>
+      <path d="M-46 4 H42 C42 10 -46 10 -46 4 Z" fill="#ffe39a" {...o} />
+    </g>
+  );
+}
+
+/** A pet by its id, drawn facing right at about 90 wide. */
+export function PetArt({ kind }: { kind: string }) {
+  switch (kind) {
+    case 'fish': return <SeaFish species="clown" />;
+    case 'crab': return <Crab />;
+    case 'turtle': return <SeaTurtle />;
+    case 'puffer': return <SeaFish species="puffer" />;
+    case 'octopus': return <Octopus />;
+    case 'axolotl': return <g transform="scale(0.85)"><Axolotl /></g>;
+    case 'dolphin': return <g transform="scale(0.8)"><Dolphin /></g>;
+    case 'shark': return <g transform="scale(0.8)"><Shark /></g>;
+    default: return null;
+  }
+}

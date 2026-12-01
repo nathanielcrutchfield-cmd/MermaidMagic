@@ -108,7 +108,7 @@ const MINI_CROWN = 'M22 70 L28 34 L40 52 L50 26 L60 52 L72 34 L78 70 Z';
 /** Colours used to show what's in a bowl or a smoothie. */
 export const INGREDIENT_COLORS: Record<string, string> = {
   flour: '#fffaf0', sugar: '#ffffff', butter: '#ffe680', milk: '#f4fbff', egg: '#ffc22e', chocolate: '#7a4a2a', sprinkles: '#ff8fc0',
-  strawberry: '#ff5f7a', banana: '#ffe066', blueberry: '#5a6cff', orange: '#ffa53b',
+  strawberry: '#ff5f7a', ice: '#e8f8ff', banana: '#ffe066', blueberry: '#5a6cff', orange: '#ffa53b',
 };
 const BATTER: Record<string, string> = {
   batter: '#f7e2b5', 'batter-cake': '#fbe6b8', 'batter-choc': '#8b5a3c', 'batter-straw': '#ffb3c4', 'batter-muffin': '#e8d2ff', 'batter-mystery': '#c9f2d0',
@@ -345,6 +345,7 @@ const ART: Record<string, () => JSX.Element> = {
 for (const o of CATEGORIES.hairColor.options) ART[`dye-${o.id}`] = () => <Dye color={o.value} />;
 for (const [k, c] of Object.entries(BATTER)) ART[k] = () => <Bowl batter={c} />;
 Object.assign(ART, WEAR_ART, {
+  ice: () => (<>{[[30, 56, -8], [56, 46, 10], [48, 70, -4], [70, 66, 6]].map(([x, y, r], i) => <g key={i} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 13} y={y - 13} width="26" height="26" rx="6" fill="#e8f8ff" stroke={OUT} strokeWidth="2.4" /><path d={`M${x - 7} ${y - 6} l6 -3`} stroke="#fff" strokeWidth="3" strokeLinecap="round" /><rect x={x - 9} y={y - 9} width="18" height="18" rx="4" fill="#bfe8f5" opacity=".5" /></g>)}</>),
   cheese: () => (<><path d="M14 74 L86 74 L86 52 L14 40 Z" fill="#ffd84d" {...ol} /><path d="M14 40 L86 52 L60 30 Z" fill="#ffe680" {...ol} />{[[30, 60, 6], [58, 64, 5], [74, 60, 4], [44, 68, 3]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#f2c94c" stroke={OUT} strokeWidth="1.4" />)}</>),
   ham: () => (<><ellipse cx="50" cy="56" rx="38" ry="26" fill="#ff9eae" {...ol} /><ellipse cx="50" cy="56" rx="28" ry="17" fill="#ffc2cc" /><path d="M30 50 C40 44 56 44 66 50" stroke="#fff" strokeWidth="4" fill="none" opacity=".7" strokeLinecap="round" /></>),
   lettuce: () => (<><path d="M50 86 C16 80 8 44 30 30 C34 18 48 14 54 22 C66 12 86 22 82 40 C96 54 82 84 50 86 Z" fill="#7ed957" {...ol} /><path d="M50 84 V36 M50 60 l-16 -12 M50 52 l14 -12 M50 70 l16 -10" stroke="#4fae3a" strokeWidth="3" strokeLinecap="round" /></>),
@@ -398,7 +399,7 @@ export const ITEM_NAMES: Record<string, string> = {
   strawberry: 'A strawberry', banana: 'A banana', blueberry: 'Blueberries', orange: 'An orange', brush: 'A hair brush',
   'fins-sneakers': 'A bow band', 'fins-sparkle': 'A sparkle cuff', 'fins-boots': 'A pearl anklet', 'fins-flower': 'A flower band', 'hat-sun': 'A sun hat', 'hat-beanie': 'A beanie',
   'hat-cap': 'A cap', 'hat-party': 'A party hat', 'glasses-heart': 'Heart sunglasses', 'glasses-star': 'Star sunglasses', 'glasses-round': 'Cool sunglasses',
-  cheese: 'Cheese', ham: 'Ham', lettuce: 'Lettuce', tomato: 'A tomato', plate: 'A plate', 'sandwich-cheese': 'A cheese sandwich', 'sandwich-ham': 'A ham sandwich',
+  ice: 'Ice', cheese: 'Cheese', ham: 'Ham', lettuce: 'Lettuce', tomato: 'A tomato', plate: 'A plate', 'sandwich-cheese': 'A cheese sandwich', 'sandwich-ham': 'A ham sandwich',
   'sandwich-egg': 'An egg sandwich', 'sandwich-veggie': 'A veggie sandwich', 'grilled-cheese': 'Grilled cheese', salad: 'A salad', 'snack-plate': 'A snack plate', 'milk-glass': 'A glass of milk',
   'necklace-pearls': 'A pearl necklace', 'necklace-shell': 'A shell necklace', 'necklace-heart': 'A heart necklace',
 };

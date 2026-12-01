@@ -9,4 +9,8 @@ export type Toy = { id: string; x: number; y: number; w: number; h: number; say:
 export type Cabinet = { id: string; name: string; x: number; y: number; w: number; h: number; color: string; out: { x: number; y: number }; shelves: { kind: string; say: string }[][] };
 
 /** Everything about one play place except its drawings (those are in src/town/scenes). */
-export type PlaceDef = { id: string; name: string; welcome: string; npc: Npc; rules: PlaceRules; toys?: Toy[]; cabinets?: Cabinet[] };
+export type PlaceDef = {
+  id: string; name: string; welcome: string; npc: Npc; rules: PlaceRules; toys?: Toy[]; cabinets?: Cabinet[];
+  /** Smoothie examples for the cookbook. */
+  smoothies?: string[][];
+};

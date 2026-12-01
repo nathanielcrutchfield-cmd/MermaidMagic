@@ -71,8 +71,8 @@ export const CATEGORIES = {
     s('none', 'None'), s('starfish', 'Starfish'), s('flower', 'Flower'), s('bow', 'Bow'), s('crown', 'Crown', 30), s('pearl-tiara', 'Pearl Tiara', 40),
   ] },
   pet: { label: 'Pet', icon: '🐠', type: 'pet', options: [
-    c('none', '', 'None'), c('fish', '🐠', 'Fish'), c('crab', '🦀', 'Crab', 20), c('turtle', '🐢', 'Turtle', 20),
-    c('puffer', '🐡', 'Puffer Fish', 30), c('octopus', '🐙', 'Octopus', 30), c('dolphin', '🐬', 'Dolphin', 40),
+    c('none', '', 'None'), c('fish', 'fish', 'Clownfish'), c('crab', 'crab', 'Crab', 20), c('turtle', 'turtle', 'Turtle', 20),
+    c('puffer', 'puffer', 'Puffer Fish', 30), c('octopus', 'octopus', 'Octopus', 30), c('axolotl', 'axolotl', 'Axolotl', 30), c('dolphin', 'dolphin', 'Dolphin', 40),
   ] },
 } satisfies Record<string, Category>;
 

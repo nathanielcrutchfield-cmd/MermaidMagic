@@ -4,7 +4,7 @@ import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type L
 import { defaultChores, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {
@@ -15,6 +15,10 @@ export type GameState = {
   lastWelcomeDay: string;
   mermaidName: string;
   look: Look;
+  /** Parts of the twin the child chose herself (the rest is her automatic opposite). */
+  twinLook: Partial<Look>;
+  /** The twin's name if the child renamed her ('' = mermaid name backwards). */
+  twinNameCustom: string;
   owned: string[];
   shells: number;
   sparkle: number;
@@ -40,6 +44,8 @@ export function freshState(day = todayKey()): GameState {
     lastWelcomeDay: '',
     mermaidName: 'Marina',
     look: { ...DEFAULT_LOOK },
+    twinLook: {},
+    twinNameCustom: '',
     owned: [],
     shells: 0,
     sparkle: 0,

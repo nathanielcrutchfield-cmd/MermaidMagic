@@ -1,6 +1,6 @@
 import { useGame } from '../store';
 import { allRescued, popBubble, rescueCost } from '../lib/game';
-import { twinName } from '../lib/twin';
+import { twinNameOf } from '../lib/twin';
 import { chime, say } from '../lib/sound';
 import { confetti } from '../ui/effects';
 import { seenPages } from '../lib/story';
@@ -19,7 +19,7 @@ export function Rescue() {
   return (
     <>
       <h2>🫧 Save Your Family</h2>
-      <p className="sub">{twinName(g.mermaidName)} trapped your family in magic bubbles! Sparkle pops them. You have <b>{g.sparkle} ✨</b></p>
+      <p className="sub">{twinNameOf(g)} trapped your family in magic bubbles! Sparkle pops them. You have <b>{g.sparkle} ✨</b></p>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', maxWidth: 760 }}>
         {g.family.map((f) => {
           if (g.rescued.includes(f.id)) {

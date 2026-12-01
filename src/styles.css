@@ -353,3 +353,41 @@ body.night .twinCorner{display:none}
 .speechBubble{font-size:30px!important;max-width:460px!important}
 .caption.low{top:auto;bottom:calc(env(safe-area-inset-bottom) + 22px)}
 .caption.low::after{bottom:auto;top:-18px;transform:translateX(-50%) rotate(225deg)}
+.petPic{width:100%;flex:1;min-height:0;overflow:visible}
+.drWho{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:2}
+.drWho button{border:4px solid #4a2a45;border-radius:999px;background:#fff;font-size:20px;font-weight:800;padding:6px 14px;min-height:56px}
+.drWho button.on{background:#ffe1f0;box-shadow:inset 0 0 0 3px #ff6fae}
+.drWho button.on.twin{background:#3b2a5a;color:#fff;box-shadow:inset 0 0 0 3px #b48cff}
+.drStage.twinMode .drRoom{filter:saturate(.6) brightness(.72) hue-rotate(200deg)}
+.drReset{position:absolute;right:12px;top:12px;border:4px solid #4a2a45;border-radius:999px;background:#fff;font-size:18px;font-weight:800;padding:6px 14px;min-height:56px;z-index:2}
+@media (max-width:600px){.drWho button{font-size:15px;padding:4px 10px;min-height:48px}.drReset{font-size:14px;top:auto;bottom:80px}}
+/* eating: food goes to her mouth, shrinks bite by bite */
+.eatFood{position:absolute;width:72px;height:72px;pointer-events:none;z-index:3;animation:eatFood 1.6s ease-in-out forwards}
+@keyframes eatFood{0%{transform:translate(0,0)}30%{transform:translate(-40px,-70px) scale(.9)}45%{transform:translate(-40px,-70px) scale(.78)}62%{transform:translate(-40px,-70px) scale(.58)}80%{transform:translate(-40px,-70px) scale(.36)}100%{transform:translate(-40px,-70px) scale(0);opacity:0}}
+.eatFood.drink{animation-name:eatDrink}
+@keyframes eatDrink{0%{transform:translate(0,0)}30%{transform:translate(-34px,-72px) rotate(-30deg)}75%{transform:translate(-34px,-72px) rotate(-55deg)}100%{transform:translate(-34px,-72px) rotate(-55deg) scale(.4);opacity:0}}
+/* cookbook */
+.bookBtn{position:fixed;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 12px);z-index:16;width:72px;height:72px;border-radius:20px;border:4px solid #4a2a45;background:#fff6d6;font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.cookbookBack{position:fixed;inset:0;z-index:30;background:rgba(20,30,60,.5);display:flex;align-items:center;justify-content:center;padding:14px}
+.cookbook{width:min(1000px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fff8e8;border:5px solid #4a2a45;border-radius:30px;box-shadow:inset 0 0 0 10px #ffe3c2,0 10px 0 rgba(0,0,0,.2);padding:18px 18px 10px;animation:capIn .25s ease-out}
+.cbHead{display:flex;align-items:center;gap:10px}
+.cbHead h2{flex:1;margin:0;font-size:clamp(24px,3.6vw,36px);text-align:left;color:#c2410c}
+.cbClose{width:60px;height:60px;border-radius:50%;border:4px solid #4a2a45;background:#ffe1f0;font-size:26px;font-weight:800}
+.cbHint{margin:2px 0 8px;font-size:18px;font-weight:700;opacity:.7}
+.cbList{overflow-y:auto;display:grid;gap:10px;padding:4px;-webkit-overflow-scrolling:touch}
+.recipe{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#fff;border:3px solid #e9d3b0;border-radius:22px;padding:8px 12px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.recipe:active{transform:scale(.98)}
+.rStep{display:flex;align-items:center;gap:4px}
+.rSign{font-size:34px;color:#4a2a45;padding:0 2px}
+.rFood{display:flex;flex-direction:column;align-items:center;width:92px}
+.rFood svg{width:70px;height:70px;overflow:visible}
+.rFood span{font-size:17px;font-weight:800;line-height:1.05;color:#3b2140}
+.rVia span{color:#8a6a5a;font-size:14px}
+.rVia svg{width:56px;height:56px}
+.rOut{background:#ffe1f0;border-radius:18px;padding:4px 0}
+@media (max-width:600px){.rFood{width:70px}.rFood svg{width:54px;height:54px}.rSign{font-size:24px}.rFood span{font-size:14px}}
+/* word bubble sits low (above the tab bar) so it never covers buttons at the top */
+.caption{top:auto;bottom:calc(env(safe-area-inset-bottom) + 118px)}
+.caption::after{bottom:auto;top:-18px;transform:translateX(-50%) rotate(225deg)}
+.caption.low{bottom:calc(env(safe-area-inset-bottom) + 22px)}
+.caption{pointer-events:none}

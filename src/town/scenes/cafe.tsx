@@ -130,6 +130,11 @@ export function CafeFront() {
       <rect x="80" y="440" width="180" height="14" rx="6" fill="#cfd8e3" {...ol} />
       {[115, 150, 185, 220].map((x, i) => <circle key={x} cx={x} cy="322" r="11" fill={['#ff6fae', '#ffd84d', '#9be87a', '#fff'][i]} {...olThin} />)}
       <path d="M100 300 L130 296" stroke="#fff" strokeOpacity=".7" strokeWidth="6" strokeLinecap="round" />
+      {/* ice bucket on the coffee machine */}
+      <path d="M200 240 H258 L252 285 H206 Z" fill="#cfe9f5" {...ol} />
+      {[214, 230, 246].map((x, i) => <rect key={x} x={x - 8} y={226 + (i % 2) * 4} width="16" height="16" rx="4" fill="#e8f8ff" stroke={OUT} strokeWidth="2" />)}
+      <path d="M196 240 H262" stroke={OUT} strokeWidth="5" strokeLinecap="round" />
+      <path d="M206 256 H252" stroke="#fff" strokeWidth="3" opacity=".7" />
       {/* stack of cups */}
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>

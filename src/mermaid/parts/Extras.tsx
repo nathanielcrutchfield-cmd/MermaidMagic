@@ -1,4 +1,5 @@
 import { star } from '../geometry';
+import { PetArt } from '../../town/sealife';
 import { ol, olThin, SHINE } from '../style';
 
 const CROWN = 'M78 34 L84 10 L93 24 L100 4 L107 24 L116 10 L122 34 Z';
@@ -57,11 +58,12 @@ export function Accessory({ index, twin }: { index: number; twin: boolean }) {
   }
 }
 
+/** Her pet swims beside her tail, drawn (not emoji). */
 export function Pet({ emoji }: { emoji: string }) {
   if (!emoji) return null;
   return (
     <g className="petb">
-      <text x="146" y="300" fontSize="40">{emoji}</text>
+      <g transform="translate(168 262) scale(0.42)"><PetArt kind={emoji} /></g>
     </g>
   );
 }

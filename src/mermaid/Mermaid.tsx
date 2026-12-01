@@ -23,6 +23,10 @@ type Props = {
   still?: boolean;
   /** Pretend outfit pieces from the Boutique (hat, glasses, necklace, fins). */
   wear?: Partial<Record<'hat' | 'glasses' | 'necklace' | 'fins', string>>;
+  /** Parts the child chose for her twin (twin only). */
+  twinLook?: Partial<Look>;
+  /** Mouth open (eating). */
+  chomp?: boolean;
   /** Zoom in on part of her (Dress Up option pictures). */
   viewBox?: string;
 };
@@ -52,15 +56,16 @@ function Worn({ wear, slots }: { wear: NonNullable<Props['wear']>; slots: (keyof
 }
 
 /** The mermaid, drawn in layers from back to front. */
-export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear, viewBox }: Props) {
+export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear, viewBox, twinLook, chomp = false }: Props) {
   const uid = useId().replace(/:/g, '');
-  const r = resolveLook(look, twin);
+  const r = resolveLook(look, twin, twinLook);
+  if (chomp) r.mouth = 'o';
   const hair = fillFor(r.hair, uid), tail = fillFor(r.tail, uid);
   const hairSheen = tier >= 2 && r.hairStyle !== 1 ? `url(#sh${uid})` : undefined;
 
   const sz = SIZE[r.size] ?? SIZE.kid;
   // What she has on: Dress Up choices, with any pretend town outfit on top.
-  const worn = twin ? {} : { hat: wear?.hat ?? r.hat, glasses: wear?.glasses ?? r.glasses, necklace: wear?.necklace ?? r.necklace, fins: wear?.fins ?? r.fins };
+  const worn = { hat: (!twin && wear?.hat) || r.hat, glasses: (!twin && wear?.glasses) || r.glasses, necklace: (!twin && wear?.necklace) || r.necklace, fins: (!twin && wear?.fins) || r.fins };
 
   return (
     <svg className="mm" viewBox={viewBox ?? '0 0 200 330'} aria-hidden="true">
@@ -82,7 +87,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
           <Head skin={r.skin} />
           <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
           <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
-          <Accessory index={r.acc} twin={twin} />
+          <Accessory index={r.acc} twin={r.twinCrown} />
           <Worn wear={worn} slots={['glasses', 'hat']} />
         </g>
         <Pet emoji={r.pet} />

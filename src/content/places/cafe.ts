@@ -12,6 +12,7 @@ export const BAKING_MIXES: Mix[] = [
   { needs: ['flour', 'butter', 'milk', 'chocolate'], makes: 'batter-choc', say: 'Chocolate cake batter!' },
   { needs: ['flour', 'egg', 'milk', 'strawberry'], makes: 'batter-straw', say: 'Strawberry cake batter!' },
   { needs: ['flour', 'butter', 'milk', 'strawberry'], makes: 'batter-straw', say: 'Strawberry cake batter!' },
+  { needs: ['flour', 'egg', 'butter'], makes: 'batter-cake', say: 'Cake batter!' },
   { needs: ['flour', 'egg', 'milk'], makes: 'batter-cake', say: 'Cake batter!' },
   { needs: ['flour', 'butter', 'milk'], makes: 'batter-cake', say: 'Cake batter!' },
   { needs: ['flour', 'butter', 'sugar', 'chocolate'], makes: 'dough-choc', say: 'Chocolate chip cookie dough!' },
@@ -22,6 +23,7 @@ export const BAKING_MIXES: Mix[] = [
 
 export const CAFE: PlaceDef = {
   id: 'cafe',
+  smoothies: [['strawberry', 'milk', 'ice'], ['banana', 'blueberry', 'milk'], ['orange', 'banana', 'ice'], ['strawberry', 'banana', 'ice']],
   name: 'Bubble Café',
   welcome: 'Welcome to the Bubble Café!',
   npc: {
@@ -33,6 +35,8 @@ export const CAFE: PlaceDef = {
       'Add chocolate to make it a chocolate cake!',
       'Flour, butter and sugar make cookies!',
       'Drop fruit in the smoothie maker, then tap it!',
+      'Strawberries, milk and ice make a yummy smoothie!',
+      'Look in the cookbook for recipes!',
       'Pearl is hungry! Bring her something yummy!',
     ],
   },
@@ -61,6 +65,7 @@ export const CAFE: PlaceDef = {
         multi: { max: 4, makes: 'smoothie', out: { x: 520, y: COUNTER_Y }, say: 'Whirrrr! A smoothie!' } },
     ],
     dispensers: [
+      { id: 'ice', spawns: 'ice', x: 190, y: 222, w: 80, h: 64, out: { x: 230, y: 800 }, max: 6, say: 'Ice cubes!' },
       { id: 'cups', spawns: 'cup', x: 285, y: 300, w: 95, h: 180, out: { x: 330, y: 800 }, max: 6, say: 'A cup!' },
       { id: 'bowls', spawns: 'bowl', x: 690, y: 360, w: 115, h: 120, out: { x: 745, y: 800 }, max: 4, say: 'A mixing bowl!' },
       { id: 'eggs', spawns: 'egg', x: 540, y: 64, w: 90, h: 100, out: { x: 585, y: 800 }, max: 6, say: 'An egg!' },
@@ -73,7 +78,7 @@ export const CAFE: PlaceDef = {
     zones: [{ id: 'chairL', kind: 'seat', x: 1120, y: 620, w: 140, h: 270, snap: { x: 1190, y: 595 } }],
     customers: [{ id: 'pearl', name: 'Pearl', x: 1440, y: 455, w: 150, h: 300, look: { skin: 'cocoa', hairStyle: 'bun', hairColor: 'lilac', eyes: 'sparkly', eyeColor: 'green', tailStyle: 'flowy', tailColor: 'rose', acc: 'flower', pet: 'none' } }],
     trash: { x: 10, y: 760, w: 110, h: 135 },
-    ingredients: ['flour', 'sugar', 'butter', 'milk', 'egg', 'chocolate', 'sprinkles', 'strawberry', 'banana', 'blueberry', 'orange'],
+    ingredients: ['flour', 'sugar', 'butter', 'milk', 'egg', 'chocolate', 'sprinkles', 'strawberry', 'banana', 'blueberry', 'orange', 'ice'],
     containers: ['bowl'],
     mixes: BAKING_MIXES,
     mixFallback: { makes: 'batter-mystery', say: 'A mystery mix! What will it bake into?' },
@@ -117,3 +122,11 @@ export const CAFE: PlaceDef = {
   },
 };
 
+
+/** Smoothie ideas shown in the cookbook (any fruit mix works in the smoothie maker). */
+export const SMOOTHIE_IDEAS: string[][] = [
+  ['strawberry', 'milk', 'ice'],
+  ['banana', 'blueberry', 'milk'],
+  ['orange', 'banana', 'ice'],
+  ['strawberry', 'banana', 'ice'],
+];

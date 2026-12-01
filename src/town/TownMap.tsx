@@ -11,7 +11,7 @@ import { BUILDINGS, LOT_W } from './map/buildings';
 import { Bench, Lamp, SoonTape, Starfish, GROUND } from './map/kit';
 import { Kelp } from './scenes/common';
 import { SceneBubbles } from './Ambient';
-import { Crab, Jellyfish, Manta, SeaFish, Seahorse, TurtleBus, type Species } from './sealife';
+import { Axolotl, Crab, Dolphin, Jellyfish, Manta, SeaFish, Seahorse, TurtleBus, type Species } from './sealife';
 import { useStageScale } from './useStageScale';
 
 const W = MAP_W, H = 900;
@@ -142,6 +142,8 @@ function MapLife() {
       <Swimmer sp="angel" y={430} dir={-1} dur={56} delay={30} size={0.7} />
       <Swimmer sp="goldie" y={340} dir={1} dur={44} delay={8} size={0.6} />
       <Swimmer sp="puffer" y={520} dir={-1} dur={70} delay={40} size={0.75} />
+      <g className="swimR" style={{ animationDuration: '62s', animationDelay: '-20s' }}><g transform="translate(0 470) scale(0.7)"><g className="fishBob"><Axolotl /></g></g></g>
+      <g className="swimL" style={{ animationDuration: '50s', animationDelay: '-5s' }}><g transform="translate(0 210) scale(-0.75 0.75)"><g className="fishBob"><Dolphin /></g></g></g>
       <g className="bus"><g transform="translate(0 150) scale(0.75)"><TurtleBus /></g></g>
       <g className="manta"><g transform="translate(0 280) scale(0.8)"><Manta /></g></g>
       {[700, 2500, 3600].map((x, i) => (

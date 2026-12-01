@@ -7,7 +7,10 @@ import { chime, say } from '../lib/sound';
 import { confetti } from '../ui/effects';
 import { useUI } from '../ui/uiStore';
 import { Mermaid } from '../mermaid/Mermaid';
+import { TwinMermaid } from '../mermaid/TwinMermaid';
+import { twinName } from '../lib/twin';
 import { OUT, ol } from '../mermaid/style';
+import { PetArt } from '../town/sealife';
 
 /** Which part of her each option picture zooms in on (in her 200×330 drawing). */
 const ZOOM: Record<Preview, string> = {
@@ -36,12 +39,14 @@ function Room() {
   );
 }
 
-function OptionTile({ cat, o, look, sel, owned }: { cat: CategoryId; o: Option; look: Look; sel: boolean; owned: boolean }) {
+function OptionTile({ cat, o, look, sel, owned, twinLook }: { cat: CategoryId; o: Option; look: Look; sel: boolean; owned: boolean; twinLook?: Partial<Look> }) {
   const C = CATEGORIES[cat];
   let face: JSX.Element;
   if (C.type === 'color') face = <div className="sw" style={{ background: o.value === 'rainbow' ? RAINBOW : o.value }} />;
-  else if (C.type === 'pet') face = o.value ? <span className="pe">{o.value}</span> : <span className="none">∅</span>;
-  else face = <div className="optPic"><Mermaid look={{ ...look, [cat]: o.id }} viewBox={ZOOM[(C as { preview?: Preview }).preview ?? 'full']} still /></div>;
+  else if (C.type === 'pet') face = o.value ? <svg className="petPic" viewBox="-60 -50 120 100"><PetArt kind={o.value} /></svg> : <span className="none">∅</span>;
+  else face = <div className="optPic">{twinLook
+    ? <Mermaid look={look} twin twinLook={{ ...twinLook, [cat]: o.id }} viewBox={ZOOM[(C as { preview?: Preview }).preview ?? 'full']} still />
+    : <Mermaid look={{ ...look, [cat]: o.id }} viewBox={ZOOM[(C as { preview?: Preview }).preview ?? 'full']} still />}</div>;
   return (
     <>
       {face}
@@ -54,18 +59,31 @@ function OptionTile({ cat, o, look, sel, owned }: { cat: CategoryId; o: Option; 
 
 export function DressUp() {
   const [cat, setCat] = useState<CategoryId>('eyes');
-  const [past, setPast] = useState<Look[]>([]);
-  const [future, setFuture] = useState<Look[]>([]);
+  type Snap = { look: Look; twinLook: Partial<Look> };
+  const [past, setPast] = useState<Snap[]>([]);
+  const [future, setFuture] = useState<Snap[]>([]);
+  const [who, setWho] = useState<'me' | 'twin'>('me');
+  const twin = who === 'twin';
   const setUI = useUI((s) => s.set);
   const g = useGame();
   const C = CATEGORIES[cat];
   const pairId = (C as { pair?: CategoryId }).pair;
 
+  const snap = (): Snap => ({ look: g.look, twinLook: g.twinLook });
   const pick = (k: CategoryId, o: Option) => {
-    const before = g.look;
+    if (twin) {
+      // Designing the twin is free.
+      if (g.twinLook[k] === o.id) return;
+      setPast((p) => [...p.slice(-30), snap()]); setFuture([]);
+      g.apply((s) => ({ ...s, twinLook: { ...s.twinLook, [k]: o.id } }));
+      chime(1);
+      if (CATEGORIES[k].type !== 'color') say(o.label);
+      return;
+    }
+    const before = snap();
     const r = pickOption(g, k, o.id);
     if (r.kind === 'tooPoor') return say(`${o.label} costs ${o.cost} shells. You need ${r.missing} more. Do chores to earn shells!`);
-    if (r.state.look[k] === before[k]) return;
+    if (r.state.look[k] === before.look[k]) return;
     g.apply(() => r.state);
     setPast((p) => [...p.slice(-30), before]); setFuture([]);
     if (r.kind === 'bought') { chime(4); confetti(); say(`You unlocked ${o.label}!`); return; }
@@ -76,21 +94,21 @@ export function DressUp() {
   const undo = () => {
     const prev = past[past.length - 1];
     if (!prev) return;
-    setFuture((f) => [g.look, ...f]); setPast((p) => p.slice(0, -1));
-    g.apply((s) => ({ ...s, look: prev })); chime(1);
+    setFuture((f) => [snap(), ...f]); setPast((p) => p.slice(0, -1));
+    g.apply((s) => ({ ...s, ...prev })); chime(1);
   };
   const redo = () => {
     const next = future[0];
     if (!next) return;
-    setPast((p) => [...p, g.look]); setFuture((f) => f.slice(1));
-    g.apply((s) => ({ ...s, look: next })); chime(1);
+    setPast((p) => [...p, snap()]); setFuture((f) => f.slice(1));
+    g.apply((s) => ({ ...s, ...next })); chime(1);
   };
 
   const grid = (k: CategoryId, className: string) => (
     <div className={className}>
       {(CATEGORIES[k].options as Option[]).map((o) => (
-        <button key={o.id} className={`drOpt ${g.look[k] === o.id ? 'sel' : ''}`} onClick={() => pick(k, o)} aria-label={o.label}>
-          <OptionTile cat={k} o={o} look={g.look} sel={g.look[k] === o.id} owned={isOwned(g, k, o.id)} />
+        <button key={o.id} className={`drOpt ${(twin ? g.twinLook[k] : g.look[k]) === o.id ? 'sel' : ''}`} onClick={() => pick(k, o)} aria-label={o.label}>
+          <OptionTile cat={k} o={o} look={g.look} twinLook={twin ? g.twinLook : undefined} sel={(twin ? g.twinLook[k] : g.look[k]) === o.id} owned={twin || isOwned(g, k, o.id)} />
         </button>
       ))}
     </div>
@@ -98,11 +116,23 @@ export function DressUp() {
 
   return (
     <div className="dressRoom">
-      <div className="drStage">
+      <div className={`drStage ${twin ? 'twinMode' : ''}`}>
         <Room />
-        <div className="drMermaid"><div className="swimBob"><Mermaid look={g.look} tier={tierIndex(g.sparkle)} /></div></div>
-        <input className="nameIn drName" value={g.mermaidName} maxLength={14} aria-label="Mermaid name"
-          onChange={(e) => g.apply((s) => ({ ...s, mermaidName: e.target.value.slice(0, 14) }))} />
+        <div className="drMermaid"><div className="swimBob">{twin ? <TwinMermaid /> : <Mermaid look={g.look} tier={tierIndex(g.sparkle)} />}</div></div>
+        <div className="drWho">
+          <button className={!twin ? 'on' : ''} onClick={() => { setWho('me'); say('Dress up your mermaid!'); }}>🧜‍♀️ Me</button>
+          <button className={twin ? 'on twin' : ''} onClick={() => { setWho('twin'); say('Design your evil twin!'); }}>😈 Twin</button>
+        </div>
+        {twin ? (
+          <>
+            <input className="nameIn drName" value={g.twinNameCustom} placeholder={twinName(g.mermaidName)} maxLength={14} aria-label="Twin name"
+              onChange={(e) => g.apply((s) => ({ ...s, twinNameCustom: e.target.value.slice(0, 14) }))} />
+            <button className="drReset" onClick={() => { setPast((p) => [...p, snap()]); g.apply((s) => ({ ...s, twinLook: {} })); say('She is your exact opposite again!'); }}>↺ Opposite</button>
+          </>
+        ) : (
+          <input className="nameIn drName" value={g.mermaidName} maxLength={14} aria-label="Mermaid name"
+            onChange={(e) => g.apply((s) => ({ ...s, mermaidName: e.target.value.slice(0, 14) }))} />
+        )}
         <div className="drButtons">
           <button className="drDone" aria-label="Done" onClick={() => { chime(3); say('Looking fabulous!'); setUI({ tab: 'home' }); }}>✓</button>
           <button className="drRound" aria-label="Undo" disabled={!past.length} onClick={undo}>↶</button>
