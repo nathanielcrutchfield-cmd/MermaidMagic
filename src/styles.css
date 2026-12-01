@@ -419,3 +419,18 @@ body.night .twinCorner{display:none}
 .idea span{font-size:30px}
 .idea:disabled{opacity:.5}
 .idea em{font-style:normal;font-size:12px;color:#16a34a}
+/* family portraits */
+.famArt{width:100%;height:100%;overflow:visible;display:block}
+.famArt svg{width:100%;height:100%;overflow:visible}
+.fam .fi{width:74%;aspect-ratio:1;filter:none!important;position:relative}
+.fam:not(.freed) .fi{filter:saturate(.55) brightness(1.05)!important;opacity:.85}
+.fam:not(.freed) .fi::after{content:'';position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.85) 0,rgba(255,255,255,.15) 22%,rgba(200,180,255,.25) 70%,rgba(160,130,240,.35) 100%)}
+.fam.freed .fi{width:110px;height:110px}
+.famMini{display:inline-block;width:44px;height:44px;border-radius:50%;background:#eaf5fd;overflow:hidden}
+.fam .fi{overflow:hidden;border-radius:50%}
+.fam:not(.freed) .fi::after{inset:0}
+.famMini .famArt svg,.fam .fi .famArt svg{overflow:hidden}
+.storyArt .sa .famArt{height:100%}
+.fam.freed .fi{width:110px;height:110px;aspect-ratio:1;border-radius:50%;background:#eaf5fd;flex:none}
+.storyArt .sa{display:flex;align-items:flex-end}
+.storyArt .sa>.famArt{height:100%}

@@ -65,6 +65,7 @@ export function HairBack({ style, fill }: { style: number; fill: string }) {
         </>
       );
     case 7:
+    case 8:
       return <path d={CAP} fill={fill} {...ol} />;
     case 5:
       return (
@@ -89,6 +90,16 @@ export function HairFront({ style, fill, sheen }: { style: number; fill: string;
       <>
         {FRONT_CURLS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={fill} {...ol} />)}
         <path d="M74 44 C80 40 88 39 94 40" {...SHINE} strokeWidth="4" />
+      </>
+    );
+  }
+  if (style === 8) {
+    // Short hair (family only): a tidy crop with a swoopy fringe.
+    const crop = 'M38 100 C30 50 64 28 100 28 C138 28 170 50 162 100 C156 80 148 70 140 66 C124 70 96 62 86 50 C76 62 56 70 46 74 C42 82 40 90 38 100 Z';
+    return (
+      <>
+        <path d={crop} fill={fill} {...ol} />
+        <path d="M70 46 C80 38 94 34 106 34" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round" />
       </>
     );
   }

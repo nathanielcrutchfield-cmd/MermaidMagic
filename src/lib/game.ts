@@ -4,7 +4,7 @@ import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type L
 import { defaultChores, newChore, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {
@@ -197,6 +197,10 @@ export function moveChore(s: GameState, id: string, dir: -1 | 1): GameState {
 
 export function deleteChore(s: GameState, id: string): GameState {
   return { ...reject(s, id), chores: s.chores.filter((c) => c.id !== id) };
+}
+
+export function setFamilyLook(s: GameState, id: string, look: string): GameState {
+  return { ...s, family: s.family.map((f) => (f.id === id ? { ...f, look } : f)) };
 }
 
 export function renameFamily(s: GameState, id: string, name: string): GameState {

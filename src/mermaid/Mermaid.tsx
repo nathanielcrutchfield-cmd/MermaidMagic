@@ -25,6 +25,9 @@ type Props = {
   wear?: Partial<Record<'hat' | 'glasses' | 'necklace' | 'fins', string>>;
   /** Parts the child chose for her twin (twin only). */
   twinLook?: Partial<Look>;
+  /** Family looks: short hair and a beard (not offered in Dress Up). */
+  shortHair?: boolean;
+  beard?: boolean;
   /** Mouth open (eating). */
   chomp?: boolean;
   /** Zoom in on part of her (Dress Up option pictures). */
@@ -56,10 +59,11 @@ function Worn({ wear, slots }: { wear: NonNullable<Props['wear']>; slots: (keyof
 }
 
 /** The mermaid, drawn in layers from back to front. */
-export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear, viewBox, twinLook, chomp = false }: Props) {
+export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still = false, wear, viewBox, twinLook, chomp = false, shortHair = false, beard = false }: Props) {
   const uid = useId().replace(/:/g, '');
   const r = resolveLook(look, twin, twinLook);
   if (chomp) r.mouth = 'o';
+  if (shortHair) r.hairStyle = 8;
   const hair = fillFor(r.hair, uid), tail = fillFor(r.tail, uid);
   const hairSheen = tier >= 2 && r.hairStyle !== 1 ? `url(#sh${uid})` : undefined;
 
@@ -85,6 +89,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
         </g>
         <g transform={sz.head}>
           <Head skin={r.skin} />
+          {beard && <path d="M44 112 C46 150 70 164 100 164 C130 164 154 150 156 112 C146 132 128 140 116 138 C108 134 92 134 84 138 C72 140 54 132 44 112 Z" fill={hair} stroke="#4a2a45" strokeWidth="3" strokeLinejoin="round" />}
           <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
           <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
           <Accessory index={r.acc} twin={r.twinCrown} />

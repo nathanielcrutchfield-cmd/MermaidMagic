@@ -1,4 +1,5 @@
 import { useGame } from '../store';
+import { FamilyPortrait } from '../ui/FamilyPortrait';
 import { allRescued, popBubble, rescueCost } from '../lib/game';
 import { twinNameOf } from '../lib/twin';
 import { chime, say } from '../lib/sound';
@@ -23,12 +24,12 @@ export function Rescue() {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', maxWidth: 760 }}>
         {g.family.map((f) => {
           if (g.rescued.includes(f.id)) {
-            return <div key={f.id} className="fam freed"><div className="fi">{f.icon}</div><b>{f.name}</b><span>Saved! 💖</span></div>;
+            return <div key={f.id} className="fam freed"><div className="fi"><FamilyPortrait member={f} close /></div><b>{f.name}</b><span>Saved! 💖</span></div>;
           }
           const cost = rescueCost(g, f.id), ready = g.sparkle >= cost;
           return (
             <button key={f.id} className={`fam ${ready ? 'ready' : ''}`} onClick={() => pop(f.id, f.name)}>
-              <div className="fi">{f.icon}</div><b>{f.name}</b>
+              <div className="fi"><FamilyPortrait member={f} close still /></div><b>{f.name}</b>
               <span>{ready ? 'Tap to pop! ✨' : `Needs ${cost} ✨`}</span>
             </button>
           );

@@ -5,6 +5,7 @@ import { speak } from '../lib/sound';
 import { useSettings } from './settingsStore';
 import { Mermaid } from '../mermaid/Mermaid';
 import { TwinMermaid } from '../mermaid/TwinMermaid';
+import { FamilyPortrait } from './FamilyPortrait';
 import { tierIndex } from '../lib/game';
 
 function Art({ p }: { p: Page }) {
@@ -13,7 +14,7 @@ function Art({ p }: { p: Page }) {
   const twin = <TwinMermaid />;
   if (p.art === 'family') {
     const f = g.family.find((x) => x.id === p.familyId);
-    return <div className="storyArt"><div className="sa">{me}</div><div className="storyFam">{f?.icon}</div></div>;
+    return <div className="storyArt"><div className="sa">{me}</div><div className="sa">{f && <FamilyPortrait member={f} />}</div></div>;
   }
   if (p.art === 'both') return <div className="storyArt"><div className="sa">{me}</div><div className="sa">{twin}</div></div>;
   return <div className="storyArt"><div className="sa">{p.art === 'twin' ? twin : me}</div></div>;

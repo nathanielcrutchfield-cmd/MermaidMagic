@@ -2,6 +2,7 @@
 import { SCHEMA_VERSION, type GameState } from './game';
 import { completeLook } from '../content/cosmetics';
 import { newChore } from '../content/chores';
+import { lookFromIcon } from '../content/family';
 
 type Old = Record<string, unknown>;
 
@@ -20,6 +21,8 @@ export function migrate(saved: Old, from: number): GameState {
   if (typeof s.twinNameCustom !== 'string') s.twinNameCustom = '';
   // v4 → v5: chores get days, rewards, approval and pause settings.
   if (Array.isArray(s.chores)) s.chores = (s.chores as Record<string, unknown>[]).map((c) => newChore(String(c.id), c as never));
+  // v5 → v6: family members are drawn characters instead of emoji.
+  if (Array.isArray(s.family)) s.family = (s.family as Record<string, unknown>[]).map((f) => (f.look ? f : { ...f, look: lookFromIcon(f.icon as string) }));
   s.schemaVersion = SCHEMA_VERSION;
   return s as unknown as GameState;
 }

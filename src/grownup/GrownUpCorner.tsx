@@ -6,6 +6,8 @@ import * as G from '../lib/game';
 import { useUI } from '../ui/uiStore';
 import { useTown } from '../town/townStore';
 import { ChoreManager } from './ChoreEditor';
+import { FamilyPortrait } from '../ui/FamilyPortrait';
+import { FAMILY_LOOKS, FAMILY_LOOK_IDS } from '../content/family';
 import { useSettings } from '../ui/settingsStore';
 
 export function GrownUpCorner({ onClose }: { onClose: () => void }) {
@@ -53,8 +55,11 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
       <h4>Family in the bubbles</h4>
       {g.family.map((f) => (
         <div className="row" key={f.id}>
-          <span style={{ fontSize: 24 }}>{f.icon}</span>
+          <span className="famMini"><FamilyPortrait member={f} close still /></span>
           <input className="grow" defaultValue={f.name} maxLength={14} onChange={(e) => g.apply((s) => G.renameFamily(s, f.id, e.target.value))} />
+          <select value={f.look} aria-label={`Look for ${f.name}`} onChange={(e) => g.apply((s) => G.setFamilyLook(s, f.id, e.target.value))}>
+            {FAMILY_LOOK_IDS.map((id) => <option key={id} value={id}>{FAMILY_LOOKS[id].label}</option>)}
+          </select>
         </div>
       ))}
 
