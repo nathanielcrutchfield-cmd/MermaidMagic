@@ -1,7 +1,7 @@
 import { useGame } from '../store';
 import { ROUTINES, ROUTINE_IDS } from '../content/chores';
-import { CHORE_REWARD } from '../content/economy';
-import { markDone } from '../lib/game';
+import { choresToday, markDone } from '../lib/game';
+import { confetti } from '../ui/effects';
 import { chime, say } from '../lib/sound';
 import { useUI } from '../ui/uiStore';
 
@@ -11,7 +11,8 @@ export function Chores() {
   const chores = useGame((s) => s.chores);
   const status = useGame((s) => s.status);
   const apply = useGame((s) => s.apply);
-  const list = chores.filter((c) => c.routine === routine);
+  const g = useGame();
+  const list = choresToday(g, routine);
   const R = ROUTINES[routine];
 
   const tap = (id: string) => {
@@ -19,8 +20,8 @@ export function Chores() {
     const st = status[id];
     if (!st) {
       apply((s) => markDone(s, id));
-      chime(2);
-      say(`${c.plainName}. Great job! Ask a grown-up to check it.`);
+      if (c.needsApproval) { chime(2); say(`${c.plainName}. Great job! Ask a grown-up to check it.`); }
+      else { chime(4); confetti(); say(`${c.plainName}. Great job! +${c.shells} shells!`); }
     } else if (st === 'pending') say('Waiting for a grown-up to check!');
     else say('You already did that one! Yay!');
   };
@@ -44,11 +45,11 @@ export function Chores() {
               <div className="ci">{c.icon}</div>
               <div className="cn">{c.funName}</div>
               <div className="cp">{c.plainName}</div>
-              <div className="cs">{st === 'done' ? `✅ Done! +${CHORE_REWARD.shells} 🐚` : st === 'pending' ? '⏳ Grown-up check' : 'Tap when done'}</div>
+              <div className="cs">{st === 'done' ? `✅ Done! +${c.shells} 🐚` : st === 'pending' ? '⏳ Grown-up check' : 'Tap when done'}</div>
             </button>
           );
         })}
-        {!list.length && <p className="sub">No chores here yet — a grown-up can add some.</p>}
+        {!list.length && <p className="sub">No chores here today! 🎉</p>}
       </div>
     </>
   );

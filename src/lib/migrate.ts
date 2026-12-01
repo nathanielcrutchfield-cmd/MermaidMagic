@@ -1,6 +1,7 @@
 // Upgrades saved games from older versions. One step per version; never lose progress.
 import { SCHEMA_VERSION, type GameState } from './game';
 import { completeLook } from '../content/cosmetics';
+import { newChore } from '../content/chores';
 
 type Old = Record<string, unknown>;
 
@@ -17,6 +18,8 @@ export function migrate(saved: Old, from: number): GameState {
   // v3 → v4: the twin can be renamed and dressed.
   if (!s.twinLook) s.twinLook = {};
   if (typeof s.twinNameCustom !== 'string') s.twinNameCustom = '';
+  // v4 → v5: chores get days, rewards, approval and pause settings.
+  if (Array.isArray(s.chores)) s.chores = (s.chores as Record<string, unknown>[]).map((c) => newChore(String(c.id), c as never));
   s.schemaVersion = SCHEMA_VERSION;
   return s as unknown as GameState;
 }

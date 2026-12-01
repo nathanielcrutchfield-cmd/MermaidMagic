@@ -1,10 +1,10 @@
 // Pure game rules. No React, no storage: easy to test.
 import { CHORE_REWARD, RESCUE_COSTS, TIERS, TEST_GIFT } from '../content/economy';
 import { CATEGORIES, DEFAULT_LOOK, findOption, ownedKey, type CategoryId, type Look } from '../content/cosmetics';
-import { defaultChores, type Chore, type Routine } from '../content/chores';
+import { defaultChores, newChore, type Chore, type Routine } from '../content/chores';
 import { DEFAULT_FAMILY, type FamilyMember } from '../content/family';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 export type ChoreStatus = 'pending' | 'done';
 
 export type GameState = {
@@ -80,28 +80,40 @@ export function dailyReset(s: GameState, day = todayKey()): GameState {
   return s.day === day ? s : { ...s, day, status: {} };
 }
 
+/** All chores in a list (grown-up view). */
 export const choresFor = (s: GameState, r: Routine) => s.chores.filter((c) => c.routine === r);
+
+/** Day of week (0 = Sunday) for a "2026-11-29" day key. */
+export const weekday = (day: string) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d).getDay(); };
+
+/** The chores the child sees today: not paused, and today is one of its days. */
+export const choresToday = (s: GameState, r?: Routine) =>
+  s.chores.filter((c) => !c.paused && c.days.includes(weekday(s.day)) && (!r || c.routine === r));
 
 /** Bedtime is finished when every bedtime chore is approved. */
 export function isAsleep(s: GameState): boolean {
-  const bed = choresFor(s, 'bed');
+  const bed = choresToday(s, 'bed');
   return bed.length > 0 && bed.every((c) => s.status[c.id] === 'done');
 }
 
+/** Child taps a chore. Trusted chores (no approval needed) pay straight away. */
 export function markDone(s: GameState, id: string): GameState {
-  if (s.status[id] || !s.chores.some((c) => c.id === id)) return s;
-  return { ...s, status: { ...s.status, [id]: 'pending' } };
+  const c = s.chores.find((x) => x.id === id);
+  if (s.status[id] || !c) return s;
+  const pending = { ...s, status: { ...s.status, [id]: 'pending' as const } };
+  return c.needsApproval ? pending : approve(pending, id).state;
 }
 
 /** Returns the new state and, if the child reached a new sparkle level, its name. */
 export function approve(s: GameState, id: string): { state: GameState; newTier?: string } {
   if (s.status[id] !== 'pending') return { state: s };
+  const c = s.chores.find((x) => x.id === id);
   const before = tierIndex(s.sparkle);
   const state = {
     ...s,
     status: { ...s.status, [id]: 'done' as const },
-    shells: s.shells + CHORE_REWARD.shells,
-    sparkle: s.sparkle + CHORE_REWARD.sparkle,
+    shells: s.shells + (c?.shells ?? CHORE_REWARD.shells),
+    sparkle: s.sparkle + (c?.sparkle ?? CHORE_REWARD.sparkle),
   };
   const after = tierIndex(state.sparkle);
   return { state, newTier: after > before ? TIERS[after].name : undefined };
@@ -158,17 +170,29 @@ export function popBubble(s: GameState, memberId: string): { ok: true; state: Ga
 
 export const allRescued = (s: GameState) => s.family.every((f) => s.rescued.includes(f.id));
 
-export function addChore(s: GameState, c: { routine: Routine; icon: string; plainName: string; funName: string }): GameState {
-  const plainName = c.plainName.trim();
-  if (!plainName) return s;
-  const chore: Chore = {
-    id: 'c' + s.nextChoreId,
-    routine: c.routine,
-    icon: c.icon.trim() || '⭐',
-    plainName,
-    funName: c.funName.trim() || plainName,
-  };
-  return { ...s, chores: [...s.chores, chore], nextChoreId: s.nextChoreId + 1 };
+export function addChore(s: GameState, c: Partial<Chore> & { plainName: string }): GameState {
+  if (!c.plainName.trim()) return s;
+  return { ...s, chores: [...s.chores, newChore('c' + s.nextChoreId, c)], nextChoreId: s.nextChoreId + 1 };
+}
+
+/** Grown-up edits a chore (blank name is ignored). */
+export function updateChore(s: GameState, id: string, patch: Partial<Chore>): GameState {
+  if (patch.plainName !== undefined && !patch.plainName.trim()) return s;
+  return { ...s, chores: s.chores.map((c) => (c.id === id ? newChore(id, { ...c, ...patch, plainName: patch.plainName ?? c.plainName }) : c)) };
+}
+
+/** Move a chore up or down within its list. */
+export function moveChore(s: GameState, id: string, dir: -1 | 1): GameState {
+  const c = s.chores.find((x) => x.id === id);
+  if (!c) return s;
+  const same = s.chores.filter((x) => x.routine === c.routine);
+  const j = same.indexOf(c) + dir;
+  if (j < 0 || j >= same.length) return s;
+  const other = same[j];
+  const chores = [...s.chores];
+  const a = chores.indexOf(c), b = chores.indexOf(other);
+  [chores[a], chores[b]] = [chores[b], chores[a]];
+  return { ...s, chores };
 }
 
 export function deleteChore(s: GameState, id: string): GameState {

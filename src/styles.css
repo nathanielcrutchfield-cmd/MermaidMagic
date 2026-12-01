@@ -391,3 +391,31 @@ body.night .twinCorner{display:none}
 .caption::after{bottom:auto;top:-18px;transform:translateX(-50%) rotate(225deg)}
 .caption.low{bottom:calc(env(safe-area-inset-bottom) + 22px)}
 .caption{pointer-events:none}
+/* grown-up chore editor */
+.choreRow{border-bottom:2px solid #f1f5f9}
+.choreRow.paused{opacity:.5}
+.choreRow .mini{min-width:44px;min-height:44px}
+.choreEdit{display:flex;flex-direction:column;gap:8px;text-align:left}
+.choreEdit label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15px}
+.cePreview{display:flex;flex-direction:column;align-items:center;background:#eaf5fd;border-radius:20px;padding:10px}
+.cePreview span{font-size:52px;line-height:1.1}
+.cePreview b{font-size:20px}
+.cePreview small{font-size:15px;opacity:.7}
+.ceLabel{font-weight:800;font-size:15px;margin-top:8px}
+.ceIcons{max-height:190px;overflow-y:auto;background:#f8fbff;border-radius:14px;padding:6px}
+.ceIconGroup{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:4px}
+.ceIconGroup span{width:100%;font-size:12px;font-weight:800;opacity:.6}
+.ceIconGroup button{width:46px;height:46px;border:3px solid transparent;border-radius:12px;background:#fff;font-size:26px;padding:0}
+.ceIconGroup button.on{border-color:#ff6fae}
+.ceChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ceChips button{border:3px solid #dbe7f3;border-radius:999px;background:#fff;font-weight:800;font-size:15px;padding:6px 12px;min-height:44px}
+.ceChips button.on{border-color:#ff6fae;background:#ffe1f0}
+.ceChips button.day{width:44px;padding:0}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-size:20px;font-weight:800;background:#f8fbff;border-radius:999px;padding:4px 8px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:3px solid #dbe7f3;background:#fff;font-size:22px;font-weight:800;padding:0}
+.stepper b{min-width:28px;text-align:center}
+.ideaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.idea{display:flex;flex-direction:column;align-items:center;border:3px solid #dbe7f3;border-radius:16px;background:#fff;font-weight:800;font-size:14px;padding:6px;min-height:80px;position:relative}
+.idea span{font-size:30px}
+.idea:disabled{opacity:.5}
+.idea em{font-style:normal;font-size:12px;color:#16a34a}

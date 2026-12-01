@@ -1,5 +1,5 @@
 import { useGame, gameState } from '../store';
-import { isAsleep, tierIndex } from '../lib/game';
+import { choresToday, isAsleep, tierIndex } from '../lib/game';
 import { twinNameOf } from '../lib/twin';
 import { say, speak, speakable } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
@@ -9,8 +9,9 @@ export function Lagoon() {
   useGame(); // re-render on any change
   const s = gameState();
   const asleep = isAsleep(s);
-  const pending = s.chores.filter((c) => s.status[c.id] === 'pending').length;
-  const left = s.chores.filter((c) => !s.status[c.id]).length;
+  const today = choresToday(s);
+  const pending = today.filter((c) => s.status[c.id] === 'pending').length;
+  const left = today.filter((c) => !s.status[c.id]).length;
   const msg = asleep
     ? 'Sweet dreams! See you tomorrow 🌙'
     : pending ? `Ask a grown-up to check ${pending} chore${pending > 1 ? 's' : ''}!`

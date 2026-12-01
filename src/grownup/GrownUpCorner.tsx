@@ -5,13 +5,13 @@ import { CHORE_REWARD, TEST_GIFT } from '../content/economy';
 import * as G from '../lib/game';
 import { useUI } from '../ui/uiStore';
 import { useTown } from '../town/townStore';
+import { ChoreManager } from './ChoreEditor';
 import { useSettings } from '../ui/settingsStore';
 
 export function GrownUpCorner({ onClose }: { onClose: () => void }) {
   const g = useGame();
   const setUI = useUI((s) => s.set);
   const [armed, setArmed] = useState(false);
-  const [draft, setDraft] = useState({ routine: 'morning' as Routine, icon: '', plainName: '', funName: '' });
   const voice = useSettings((v) => v.voice);
   const setSettings = useSettings((v) => v.set);
   const pending = g.chores.filter((c) => g.status[c.id] === 'pending');
@@ -23,11 +23,6 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
     if (tier) setUI({ later: `${g.mermaidName} reached ${tier}!` });
   };
 
-  const add = () => {
-    if (!draft.plainName.trim()) return;
-    g.apply((s) => G.addChore(s, draft));
-    setDraft({ ...draft, icon: '', plainName: '', funName: '' });
-  };
 
   const eraseAll = () => {
     if (!armed) return setArmed(true);
@@ -52,30 +47,8 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
       {!pending.length && <p className="tiny">Nothing waiting.</p>}
       {pending.length > 1 && <button className="mini ok" onClick={() => levelUp(G.approveAll)}>✓ Approve all</button>}
 
-      <h4>Chore lists</h4>
-      {ROUTINE_IDS.map((r) => (
-        <div key={r}>
-          <b>{ROUTINES[r].icon} {ROUTINES[r].label}</b>
-          {G.choresFor(g, r).map((c) => (
-            <div className="row" key={c.id}>
-              <span>{c.icon}</span>
-              <span className="grow">{c.funName} <span className="tiny">({c.plainName})</span></span>
-              <button className="mini" aria-label={`Delete ${c.plainName}`} onClick={() => g.apply((s) => G.deleteChore(s, c.id))}>✕</button>
-            </div>
-          ))}
-        </div>
-      ))}
-      <div className="row">
-        <select value={draft.routine} onChange={(e) => setDraft({ ...draft, routine: e.target.value as Routine })}>
-          {ROUTINE_IDS.map((r) => <option key={r} value={r}>{ROUTINES[r].label}</option>)}
-        </select>
-        <input placeholder="🐟" maxLength={4} style={{ width: 70 }} value={draft.icon} onChange={(e) => setDraft({ ...draft, icon: e.target.value })} />
-        <input className="grow" placeholder="Feed the fish" value={draft.plainName} onChange={(e) => setDraft({ ...draft, plainName: e.target.value })} />
-      </div>
-      <div className="row">
-        <input className="grow" placeholder="Mermaid name (optional)" value={draft.funName} onChange={(e) => setDraft({ ...draft, funName: e.target.value })} />
-        <button className="mini ok" onClick={add}>+ Add chore</button>
-      </div>
+      <h4>Chores <span className="tiny">(only grown-ups can change these)</span></h4>
+      <ChoreManager />
 
       <h4>Family in the bubbles</h4>
       {g.family.map((f) => (
@@ -86,6 +59,10 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
       ))}
 
       <h4>Settings</h4>
+      <div className="row">
+        <span className="grow">Grown-up PIN <span className="tiny">(asked every time someone opens Grown-up Corner)</span></span>
+        <button className="mini" onClick={() => { setSettings({ pinHash: '', pinSalt: '' }); setUI({ modal: 'gate' }); }}>Change PIN</button>
+      </div>
       <div className="row">
         <span className="grow">Read words out loud <span className="tiny">(off = kids read the word bubbles themselves)</span></span>
         <button className={`mini ${voice ? 'ok' : ''}`} onClick={() => setSettings({ voice: !voice })}>{voice ? '🔊 On' : '🔇 Off'}</button>
@@ -98,7 +75,7 @@ export function GrownUpCorner({ onClose }: { onClose: () => void }) {
         <button className="mini" onClick={() => g.apply((s) => ({ ...s, status: {} }))}>Reset today</button>
         <button className="mini no" onClick={eraseAll}>{armed ? 'Tap again to erase' : 'Erase everything'}</button>
       </div>
-      <p className="tiny">Each approved chore = +{CHORE_REWARD.shells} shells and +{CHORE_REWARD.sparkle} sparkle. Progress is saved on this device only.</p>
+      <p className="tiny">Progress is saved on this device only.</p>
       <p style={{ textAlign: 'center' }}><button className="btn go" onClick={onClose}>Back to the lagoon</button></p>
     </div>
   );

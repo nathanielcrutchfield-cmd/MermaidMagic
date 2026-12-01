@@ -34,7 +34,7 @@ describe('designing the twin', () => {
   it('save upgrade v3 → v4 adds the twin fields', () => {
     const v3 = { ...G.freshState() } as Record<string, unknown>;
     delete v3.twinLook; delete v3.twinNameCustom;
-    expect(migrate(v3, 3)).toMatchObject({ twinLook: {}, twinNameCustom: '', schemaVersion: 4 });
+    expect(migrate(v3, 3)).toMatchObject({ twinLook: {}, twinNameCustom: '', schemaVersion: 5 });
   });
 });
 
