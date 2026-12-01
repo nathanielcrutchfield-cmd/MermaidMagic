@@ -14,8 +14,8 @@ import { PetArt } from '../town/sealife';
 
 /** Which part of her each option picture zooms in on (in her 200×330 drawing). */
 const ZOOM: Record<Preview, string> = {
-  full: '-20 -10 240 350', face: '48 72 104 76', head: '8 -12 184 184', body: '54 138 92 84',
-  tail: '10 170 180 165', neck: '62 138 76 62', fins: '58 236 84 84',
+  full: '-20 -10 240 350', face: '34 84 132 98', head: '-4 -6 208 208', body: '58 168 84 64',
+  tail: '30 200 140 110', neck: '64 166 72 52', fins: '68 236 64 64',
 };
 const RAINBOW = 'linear-gradient(#FFB3C7,#FFE4A8,#B8F2C2,#A8D4F5,#D3B8F5)';
 const MAIN = CATEGORY_IDS.filter((k) => !(CATEGORIES[k] as { paired?: boolean }).paired);

@@ -363,9 +363,9 @@ body.night .twinCorner{display:none}
 @media (max-width:600px){.drWho button{font-size:15px;padding:4px 10px;min-height:48px}.drReset{font-size:14px;top:auto;bottom:80px}}
 /* eating: food goes to her mouth, shrinks bite by bite */
 .eatFood{position:absolute;width:72px;height:72px;pointer-events:none;z-index:3;animation:eatFood 1.6s ease-in-out forwards}
-@keyframes eatFood{0%{transform:translate(0,0)}30%{transform:translate(-40px,-70px) scale(.9)}45%{transform:translate(-40px,-70px) scale(.78)}62%{transform:translate(-40px,-70px) scale(.58)}80%{transform:translate(-40px,-70px) scale(.36)}100%{transform:translate(-40px,-70px) scale(0);opacity:0}}
+@keyframes eatFood{0%{transform:translate(0,0)}30%{transform:translate(-14px,-44px) scale(.9)}45%{transform:translate(-14px,-44px) scale(.78)}62%{transform:translate(-14px,-44px) scale(.58)}80%{transform:translate(-14px,-44px) scale(.36)}100%{transform:translate(-14px,-44px) scale(0);opacity:0}}
 .eatFood.drink{animation-name:eatDrink}
-@keyframes eatDrink{0%{transform:translate(0,0)}30%{transform:translate(-34px,-72px) rotate(-30deg)}75%{transform:translate(-34px,-72px) rotate(-55deg)}100%{transform:translate(-34px,-72px) rotate(-55deg) scale(.4);opacity:0}}
+@keyframes eatDrink{0%{transform:translate(0,0)}30%{transform:translate(-10px,-46px) rotate(-30deg)}75%{transform:translate(-10px,-46px) rotate(-55deg)}100%{transform:translate(-10px,-46px) rotate(-55deg) scale(.4);opacity:0}}
 /* cookbook */
 .bookBtn{position:fixed;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 12px);z-index:16;width:72px;height:72px;border-radius:20px;border:4px solid #4a2a45;background:#fff6d6;font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
 .cookbookBack{position:fixed;inset:0;z-index:30;background:rgba(20,30,60,.5);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -434,3 +434,32 @@ body.night .twinCorner{display:none}
 .fam.freed .fi{width:110px;height:110px;aspect-ratio:1;border-radius:50%;background:#eaf5fd;flex:none}
 .storyArt .sa{display:flex;align-items:flex-end}
 .storyArt .sa>.famArt{height:100%}
+/* ---------- Chibi pastel UI (design-refs/style-*.png) ---------- */
+:root{--ink:#4a2a45;--edge:#c49cc0;--puff:0 6px 0 rgba(170,120,190,.22),0 10px 24px rgba(120,90,170,.12)}
+body{background:linear-gradient(180deg,#d4f1ff 0%,#c6e4ff 45%,#e3d6ff 100%)}
+body.night{background:linear-gradient(180deg,#2b2f72 0%,#3d3f8a 55%,#5a4f9e 100%)}
+.pill,.meter{border:3px solid #fff;background:rgba(255,255,255,.85);box-shadow:var(--puff)}
+.fill{background:linear-gradient(90deg,#ffb8dc,#d4bcff,#a6e6ff)}
+.lock{border:3px solid #fff;box-shadow:var(--puff)}
+nav{background:rgba(255,250,255,.94);border-top:3px solid #fff;box-shadow:0 -6px 24px rgba(150,110,190,.18)}
+nav button.on{background:linear-gradient(#ffe6f3,#ffd3ea);box-shadow:inset 0 0 0 3px #ffb3d6}
+h2{display:table;margin:6px auto 6px;padding:8px 34px 10px;background:linear-gradient(#fff3fa,#ffe1f0);border:3px solid var(--edge);border-radius:999px 999px 40px 40px;box-shadow:var(--puff);position:relative;color:var(--ink)}
+h2::before{content:'';position:absolute;left:50%;top:-22px;width:46px;height:30px;transform:translateX(-50%);border-radius:46px 46px 8px 8px;background:repeating-conic-gradient(from 270deg at 50% 100%,#ffc2dc 0 12deg,#ffd9ea 12deg 24deg);border:3px solid var(--edge)}
+body.night h2{color:var(--ink)}
+.sub{background:rgba(255,255,255,.7);display:table;margin:4px auto 12px;padding:2px 16px;border-radius:999px}
+.chore,.drOpt,.recipe,.speech,.nameplate,.banner,.fam.freed{box-shadow:var(--puff)}
+.chore{border:3px solid #fff}
+.drStage,.drPanel{border:3px solid var(--edge);box-shadow:var(--puff)}
+.drPanel{background:linear-gradient(#fff4fa,#ffe6f2)}
+.drCat.on{box-shadow:inset 0 0 0 3px #ff9ccb}
+.drOpt.sel{border-color:#ff9ccb}
+.box{border:3px solid var(--edge);box-shadow:var(--puff)}
+.caption,.speechBubble,.backBtn,.placeName,.bookBtn,.drWho button,.drReset,.drDone,.drRound,.keepBtn,.undoBtn,.cbClose{border-color:var(--edge)!important;box-shadow:var(--puff)!important}
+.caption{border-width:4px}
+.placeName{background:linear-gradient(#fff3fa,#ffe1f0)}
+.home{min-height:calc(100dvh - 210px)}
+.lagoonScene{position:fixed;left:0;right:0;bottom:0;width:100%;height:70vh;z-index:-1;pointer-events:none}
+.home .stage{position:relative;z-index:1}
+body.night .speech,body.night .nameplate{background:rgba(255,255,255,.92)}
+.lagoonScene{top:0;bottom:84px;height:auto;width:100%}
+.mirrorMe{top:18%;height:100%}

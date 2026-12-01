@@ -67,14 +67,14 @@ export function SalonBack() {
       {['#ff8fc0', '#7fd3ee', '#fff'].map((c, i) => <rect key={c} x="236" y={592 - i * 18} width="70" height="18" rx="8" fill={c} {...olThin} />)}
       {/* salon chair */}
       <path d="M612 660 C600 540 820 540 808 660 Z" fill="#ff8fc0" {...ol} />
-      <rect x="590" y="650" width="240" height="44" rx="20" fill="#ff6fae" {...ol} />
+      <rect x="590" y="650" width="240" height="44" rx="20" fill="#ff9ccb" {...ol} />
       <rect x="696" y="694" width="28" height="100" fill="#cfd8e3" {...ol} />
       <ellipse cx="710" cy="806" rx="90" ry="20" fill="#cfd8e3" {...ol} />
       {/* accessory shelf (left) */}
       <rect x="55" y="253" width="455" height="18" rx="6" fill="#ffc46b" {...ol} />
       <path d="M90 271 l20 30 M475 271 l-20 30" stroke={OUT} strokeWidth="6" strokeLinecap="round" />
       {/* tool table */}
-      <rect x="320" y="606" width="210" height="20" rx="8" fill="#b48cff" {...ol} />
+      <rect x="320" y="606" width="210" height="20" rx="8" fill="#c9b2ff" {...ol} />
       <path d="M340 626 V790 M510 626 V790" stroke={OUT} strokeWidth="9" strokeLinecap="round" />
       {/* wash basin */}
       <path d="M80 640 C80 720 290 720 290 640 Z" fill="#fff" {...ol} />

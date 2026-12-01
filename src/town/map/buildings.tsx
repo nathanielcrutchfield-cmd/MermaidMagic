@@ -29,10 +29,10 @@ export function HomeB({ x }: { x: number }) {
           <path d={`M${Number(cx) - 10} ${Number(cy) - 12} l8 -6`} stroke="#fff" strokeWidth="5" strokeLinecap="round" />
         </g>
       ))}
-      <rect x={x + 18} y={G - 70} width="10" height="70" fill="#a8744a" {...olThin} />
+      <rect x={x + 18} y={G - 70} width="10" height="70" fill="#c9a07a" {...olThin} />
       <path d={`M${x + 4} ${G - 92} H${x + 42} V${G - 66} H${x + 4} Z`} fill="#7fd3ee" {...ol} />
-      <path d={`M${x + 42} ${G - 92} v-14 l12 5 l-12 5`} fill="#ff6b6b" {...olThin} />
-      <Plant x={x + 236} color="#b48cff" />
+      <path d={`M${x + 42} ${G - 92} v-14 l12 5 l-12 5`} fill="#ff9aa6" {...olThin} />
+      <Plant x={x + 236} color="#c9b2ff" />
     </g>
   );
 }
@@ -54,24 +54,24 @@ export function CafeB({ x }: { x: number }) {
       <path d={`M${cx + 36} 236 C${cx + 66} 236 ${cx + 66} 268 ${cx + 34} 268`} fill="none" stroke={OUT} strokeWidth="13" />
       <path d={`M${cx + 36} 236 C${cx + 66} 236 ${cx + 66} 268 ${cx + 34} 268`} fill="none" stroke="#fff" strokeWidth="7" />
       <path d={`M${cx - 44} 228 H${cx + 44} L${cx + 36} 280 C${cx + 34} 290 ${cx - 34} 290 ${cx - 36} 280 Z`} fill="#fff" {...ol} />
-      <ellipse cx={cx} cy={229} rx="44" ry="9" fill="#7a4a2a" {...ol} />
-      <path d={`M${cx - 30} 254 C${cx - 30} 246 ${cx - 18} 246 ${cx - 18} 254`} stroke="#ff6fae" strokeWidth="5" fill="none" />
+      <ellipse cx={cx} cy={229} rx="44" ry="9" fill="#9a6a4a" {...ol} />
+      <path d={`M${cx - 30} 254 C${cx - 30} 246 ${cx - 18} 246 ${cx - 18} 254`} stroke="#ff9ccb" strokeWidth="5" fill="none" />
       {/* upstairs */}
       {[x + 84, x + 196].map((wx) => <Win key={wx} x={wx} y={378} w={60} h={50} curtain="#ff8fc0" flowers />)}
       <Sign cx={cx} y={462} text="Bubble Café" color="#ff8fab" ink="#fff" size={26} />
-      <Awning x={x + 34} y={520} w={272} c1="#ff6fae" c2="#fff" n={8} />
+      <Awning x={x + 34} y={520} w={272} c1="#ff9ccb" c2="#fff" n={8} />
       {/* cake window */}
       <Win x={x + 44} y={590} w={150} h={110} glass="#e8fbff" bars={false}>
-        <path d={`M${x + 54} 640 H${x + 184} M${x + 54} 690 H${x + 184}`} stroke="#a8744a" strokeWidth="6" />
+        <path d={`M${x + 54} 640 H${x + 184} M${x + 54} 690 H${x + 184}`} stroke="#c9a07a" strokeWidth="6" />
         {[[x + 74, 630, '#ff8fc0'], [x + 114, 630, '#fff4f8'], [x + 156, 630, '#8b5a3c'], [x + 84, 680, '#ffd84d'], [x + 134, 680, '#ff8fab']].map(([cx2, cy2, c], i) => (
-          <g key={i}><rect x={Number(cx2) - 16} y={Number(cy2) - 16} width="32" height="16" rx="4" fill={String(c)} {...olThin} /><circle cx={cx2} cy={Number(cy2) - 20} r="4" fill="#ff4d6d" /></g>
+          <g key={i}><rect x={Number(cx2) - 16} y={Number(cy2) - 16} width="32" height="16" rx="4" fill={String(c)} {...olThin} /><circle cx={cx2} cy={Number(cy2) - 20} r="4" fill="#ff8aa0" /></g>
         ))}
       </Win>
       <Door x={x + 222} w={72} h={150} color="#ffb86b" glass />
       <rect x={x + 232} y={G - 120} width="52" height="22" rx="6" fill="#fff" {...olThin} />
-      <text x={x + 258} y={G - 104} textAnchor="middle" fontSize="13" fontWeight="800" fill="#ff4d6d">OPEN</text>
+      <text x={x + 258} y={G - 104} textAnchor="middle" fontSize="13" fontWeight="800" fill="#ff8aa0">OPEN</text>
       {/* sandwich board */}
-      <path d={`M${x - 4} ${G} L${x + 14} ${G - 64} L${x + 32} ${G}`} fill="#a8744a" {...ol} />
+      <path d={`M${x - 4} ${G} L${x + 14} ${G - 64} L${x + 32} ${G}`} fill="#c9a07a" {...ol} />
       <rect x={x + 2} y={G - 58} width="24" height="40" fill="#2f5d5a" {...olThin} />
     </g>
   );
@@ -84,15 +84,15 @@ export function SalonB({ x }: { x: number }) {
     <g>
       <defs>
         <pattern id="pole" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <rect width="20" height="20" fill="#fff" /><rect width="10" height="20" fill="#ff6fae" />
+          <rect width="20" height="20" fill="#fff" /><rect width="10" height="20" fill="#ff9ccb" />
           <animateTransform attributeName="patternTransform" type="translate" values="0 0; 0 20" dur="1.4s" repeatCount="indefinite" additive="sum" />
         </pattern>
       </defs>
       <path d={`M${x + 14} 480 C${x + 10} 330 ${x + 90} 250 ${cx} 250 C${x + 240} 250 ${x + 320} 330 ${x + 316} 480 Z`} fill="#d6b8ff" {...ol} />
-      {Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + 1) * (Math.PI / 10); return <path key={i} d={`M${cx} 470 L${cx + 150 * Math.cos(a)} ${470 + 210 * Math.sin(a)}`} stroke="#b48cff" strokeWidth="9" strokeLinecap="round" />; })}
+      {Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + 1) * (Math.PI / 10); return <path key={i} d={`M${cx} 470 L${cx + 150 * Math.cos(a)} ${470 + 210 * Math.sin(a)}`} stroke="#c9b2ff" strokeWidth="9" strokeLinecap="round" />; })}
       <circle cx={cx} cy={262} r="16" fill="#fff" {...ol} /><circle cx={cx - 5} cy={256} r="5" fill="#fff" opacity=".9" />
       <Box x={x + 26} y={470} w={280} h={G - 470} color="#efe3ff" d={22} />
-      <Sign cx={cx} y={484} text="Seashell Salon" color="#b48cff" ink="#fff" size={24} />
+      <Sign cx={cx} y={484} text="Seashell Salon" color="#c9b2ff" ink="#fff" size={24} />
       {/* stripe pole */}
       <rect x={x + 36} y={560} width="28" height="150" rx="10" fill="url(#pole)" {...ol} />
       <circle cx={x + 50} cy={556} r="14" fill="#ffd84d" {...ol} /><rect x={x + 32} y={706} width="36" height="14" rx="5" fill="#ffd84d" {...ol} />
@@ -105,8 +105,8 @@ export function SalonB({ x }: { x: number }) {
       {/* hanging scissors sign */}
       <path d={`M${x + 306} 520 H${x + 352} M${x + 340} 520 V532`} stroke={OUT} strokeWidth="5" strokeLinecap="round" />
       <circle cx={x + 340} cy={556} r="24" fill="#fff" {...ol} />
-      <path d={`M${x + 332} 546 L${x + 350} 568 M${x + 350} 546 L${x + 332} 568`} stroke="#b48cff" strokeWidth="4" strokeLinecap="round" />
-      <circle cx={x + 330} cy={566} r="5" fill="none" stroke="#ff6fae" strokeWidth="3" /><circle cx={x + 352} cy={566} r="5" fill="none" stroke="#ff6fae" strokeWidth="3" />
+      <path d={`M${x + 332} 546 L${x + 350} 568 M${x + 350} 546 L${x + 332} 568`} stroke="#c9b2ff" strokeWidth="4" strokeLinecap="round" />
+      <circle cx={x + 330} cy={566} r="5" fill="none" stroke="#ff9ccb" strokeWidth="3" /><circle cx={x + 352} cy={566} r="5" fill="none" stroke="#ff9ccb" strokeWidth="3" />
       <Plant x={x + 10} color="#ffd84d" />
     </g>
   );
@@ -115,13 +115,13 @@ export function SalonB({ x }: { x: number }) {
 /** Play Place: striped dome, tube slide spiralling round, flags, ball windows. */
 export function PlayB({ x }: { x: number }) {
   const cx = x + 165;
-  const stripes = ['#ff6b6b', '#ffd84d', '#5aa9ff', '#9be87a', '#ff8fc0', '#b48cff'];
+  const stripes = ['#ff9aa6', '#ffd84d', '#8cc4ff', '#9be87a', '#ff8fc0', '#c9b2ff'];
   return (
     <g>
       <defs><clipPath id="domeClip"><path d={`M${x + 10} ${G} V560 C${x + 10} 400 ${x + 320} 400 ${x + 320} 560 V${G} Z`} /></clipPath></defs>
       {/* flags */}
       <path d={`M${cx} 330 V408`} stroke={OUT} strokeWidth="5" />
-      <path d={`M${cx} 332 l40 12 l-40 12 z`} fill="#ff6fae" {...olThin} className="flag" />
+      <path d={`M${cx} 332 l40 12 l-40 12 z`} fill="#ff9ccb" {...olThin} className="flag" />
       <path d={`M${x - 10} 470 Q${x + 80} 520 ${cx} 400 Q${x + 260} 520 ${x + 350} 470`} fill="none" stroke={OUT} strokeWidth="2.5" />
       {Array.from({ length: 10 }, (_, i) => { const t = i / 9; const px = x - 10 + t * 360; const py = 470 + Math.sin(t * Math.PI) * -40 + (t < 0.5 ? t * 40 : (1 - t) * 40); return <path key={i} d={`M${px} ${py} l14 2 l-8 18 z`} fill={stripes[i % 6]} {...olThin} />; })}
       <g clipPath="url(#domeClip)">
@@ -133,14 +133,14 @@ export function PlayB({ x }: { x: number }) {
       {[x + 80, x + 250].map((wx) => (
         <g key={wx}>
           <circle cx={wx} cy={560} r="34" fill="#fff" {...ol} /><circle cx={wx} cy={560} r="26" fill="#bff0ff" {...ol} />
-          {[[-8, 8, '#ff6b6b'], [8, 10, '#5aa9ff'], [0, -2, '#ffd84d'], [-12, -6, '#9be87a']].map(([dx, dy, c], i) => <circle key={i} cx={wx + Number(dx)} cy={560 + Number(dy)} r="7" fill={String(c)} {...olThin} />)}
+          {[[-8, 8, '#ff9aa6'], [8, 10, '#8cc4ff'], [0, -2, '#ffd84d'], [-12, -6, '#9be87a']].map(([dx, dy, c], i) => <circle key={i} cx={wx + Number(dx)} cy={560 + Number(dy)} r="7" fill={String(c)} {...olThin} />)}
         </g>
       ))}
       <Door x={cx - 45} w={90} h={130} color="#ffd84d" round />
       <Sign cx={cx} y={480} text="Play Place" color="#fff" size={26} />
       {/* tube slide */}
       <path d={`M${x + 300} 470 C${x + 380} 480 ${x + 380} 560 ${x + 320} 590 C${x + 270} 615 ${x + 300} 680 ${x + 370} 700 L${x + 380} ${G - 4}`} fill="none" stroke={OUT} strokeWidth="38" strokeLinecap="round" />
-      <path d={`M${x + 300} 470 C${x + 380} 480 ${x + 380} 560 ${x + 320} 590 C${x + 270} 615 ${x + 300} 680 ${x + 370} 700 L${x + 380} ${G - 4}`} fill="none" stroke="#ff8f6b" strokeWidth="30" strokeLinecap="round" />
+      <path d={`M${x + 300} 470 C${x + 380} 480 ${x + 380} 560 ${x + 320} 590 C${x + 270} 615 ${x + 300} 680 ${x + 370} 700 L${x + 380} ${G - 4}`} fill="none" stroke="#ffad94" strokeWidth="30" strokeLinecap="round" />
       <path d={`M${x + 306} 464 C${x + 380} 472 ${x + 376} 548 ${x + 330} 576`} fill="none" stroke="#fff" strokeWidth="6" opacity=".6" strokeLinecap="round" />
       {/* climbing net */}
       <path d={`M${x - 14} ${G} L${x + 20} 590`} stroke={OUT} strokeWidth="6" />
@@ -155,7 +155,7 @@ export function DinerB({ x }: { x: number }) {
     <g>
       {/* neon tower */}
       <path d={`M${x + 300} 540 V330`} stroke={OUT} strokeWidth="10" /><path d={`M${x + 300} 540 V330`} stroke="#cfd8e3" strokeWidth="5" />
-      <rect x={x + 270} y={330} width="60" height="190" rx="14" fill="#3b2a5a" {...ol} />
+      <rect x={x + 270} y={330} width="60" height="190" rx="14" fill="#6d5a96" {...ol} />
       {'DINER'.split('').map((ch, i) => <text key={i} className="neon" x={x + 300} y={366 + i * 34} textAnchor="middle" fontSize="30" fontWeight="800" fill="#ff8fc0" stroke="#fff" strokeWidth="1.2">{ch}</text>)}
       <path d={star(x + 300, 316, 18, 8)} fill="#ffd84d" {...ol} />
       {/* pancake stack sign */}
@@ -165,7 +165,7 @@ export function DinerB({ x }: { x: number }) {
       <rect x={x + 118} y={444} width="24" height="14" rx="3" fill="#ffe680" {...olThin} />
       {/* chrome body */}
       <rect x={x + 6} y={524} width={334} height={G - 524} rx="44" fill="#e8eef5" {...ol} />
-      <path d={`M${x + 6} 600 H${x + 340}`} stroke="#ff6b6b" strokeWidth="26" /><path d={`M${x + 6} 587 H${x + 340} M${x + 6} 613 H${x + 340}`} stroke={OUT} strokeWidth="2.5" />
+      <path d={`M${x + 6} 600 H${x + 340}`} stroke="#ff9aa6" strokeWidth="26" /><path d={`M${x + 6} 587 H${x + 340} M${x + 6} 613 H${x + 340}`} stroke={OUT} strokeWidth="2.5" />
       <path d={`M${x + 6} 650 H${x + 340}`} stroke="#7fd3ee" strokeWidth="8" />
       {[x + 24, x + 92, x + 232, x + 290].map((wx, i) => (
         <g key={wx}>
@@ -174,7 +174,7 @@ export function DinerB({ x }: { x: number }) {
           <path d={`M${wx + 6} 548 l10 -6`} stroke="#fff" strokeWidth="4" strokeLinecap="round" />
         </g>
       ))}
-      <Door x={x + 148} w={64} h={140} color="#ff6b6b" glass />
+      <Door x={x + 148} w={64} h={140} color="#ff9aa6" glass />
       <circle cx={x + 180} cy={G - 104} r="14" fill="#bfefff" stroke={OUT} strokeWidth="2" />
       <path d={`M${x + 30} 532 C${x + 60} 528 ${x + 120} 528 ${x + 140} 530`} stroke="#fff" strokeWidth="6" strokeLinecap="round" />
       {/* sea-scooter */}
@@ -204,8 +204,8 @@ export function SchoolB({ x }: { x: number }) {
       <rect x={x + 20} y={498} width="300" height={G - 498} fill="url(#brick)" {...ol} />
       {[0, 1].map((r) => [x + 40, x + 100, x + 222, x + 282].map((wx) => <Win key={`${r}${wx}`} x={wx} y={526 + r * 92} w={42} h={56} glass="#bfefff" />))}
       <Sign cx={cx} y={508} text="SCHOOL" color="#fff" size={22} />
-      {['#ff6b6b', '#5aa9ff', '#ffd84d'].map((c, i) => <g key={c}><rect x={cx - 48 + i * 34} y={556} width="28" height="28" rx="4" fill={c} {...olThin} /><text x={cx - 34 + i * 34} y={577} textAnchor="middle" fontSize="18" fontWeight="800" fill="#fff">{'ABC'[i]}</text></g>)}
-      <Door x={cx - 38} w={76} h={140} color="#a8744a" round />
+      {['#ff9aa6', '#8cc4ff', '#ffd84d'].map((c, i) => <g key={c}><rect x={cx - 48 + i * 34} y={556} width="28" height="28" rx="4" fill={c} {...olThin} /><text x={cx - 34 + i * 34} y={577} textAnchor="middle" fontSize="18" fontWeight="800" fill="#fff">{'ABC'[i]}</text></g>)}
+      <Door x={cx - 38} w={76} h={140} color="#c9a07a" round />
       {/* pencil pillars */}
       {[cx - 62, cx + 50].map((px) => (
         <g key={px}>
@@ -215,7 +215,7 @@ export function SchoolB({ x }: { x: number }) {
         </g>
       ))}
       {/* crayon fence */}
-      {['#ff6b6b', '#ffd84d', '#5aa9ff', '#9be87a', '#b48cff', '#ff8fc0'].map((c, i) => (
+      {['#ff9aa6', '#ffd84d', '#8cc4ff', '#9be87a', '#c9b2ff', '#ff8fc0'].map((c, i) => (
         <g key={c}><rect x={x - 6 + i * 12} y={G - 54} width="10" height="54" fill={c} {...olThin} /><path d={`M${x - 6 + i * 12} ${G - 54} l5 -12 l5 12 z`} fill={c} {...olThin} /></g>
       ))}
     </g>
@@ -229,21 +229,21 @@ export function BowlingB({ x }: { x: number }) {
     <g>
       {/* giant pin */}
       <path d={`M${cx} 270 C${cx - 26} 270 ${cx - 30} 312 ${cx - 18} 340 C${cx - 50} 380 ${cx - 52} 470 ${cx - 30} 520 L${cx + 30} 520 C${cx + 52} 470 ${cx + 50} 380 ${cx + 18} 340 C${cx + 30} 312 ${cx + 26} 270 ${cx} 270 Z`} fill="#fff" {...ol} />
-      <path d={`M${cx - 20} 338 H${cx + 20} M${cx - 22} 352 H${cx + 22}`} stroke="#ff4d6d" strokeWidth="7" />
+      <path d={`M${cx - 20} 338 H${cx + 20} M${cx - 22} 352 H${cx + 22}`} stroke="#ff8aa0" strokeWidth="7" />
       <path d={`M${cx - 14} 290 C${cx - 18} 300 ${cx - 18} 314 ${cx - 14} 322`} stroke="#e6eef5" strokeWidth="6" fill="none" strokeLinecap="round" />
       <circle cx={cx + 76} cy={486} r="40" fill="#8e5bd9" {...ol} />
-      {[[-10, -14], [8, -18], [0, 0]].map(([dx, dy], i) => <circle key={i} cx={cx + 76 + dx} cy={486 + dy} r="6" fill="#3b2a5a" />)}
+      {[[-10, -14], [8, -18], [0, 0]].map(([dx, dy], i) => <circle key={i} cx={cx + 76 + dx} cy={486 + dy} r="6" fill="#6d5a96" />)}
       <path d={`M${cx + 52} 470 C${cx + 56} 458 ${cx + 66} 452 ${cx + 76} 450`} stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".6" />
       <Box x={x + 18} y={520} w={300} h={G - 520} color="#7fd3ee" />
       <path d={`M${x + 18} 540 l30 18 l30 -18 l30 18 l30 -18 l30 18 l30 -18 l30 18 l30 -18 l30 18 l30 -18`} fill="none" stroke="#ff8fc0" strokeWidth="6" className="neon" />
       {/* lane windows with pins */}
       {[x + 36, x + 222].map((wx) => (
         <Win key={wx} x={wx} y={584} w={80} h={90} glass="#2e3a6e" bars={false}>
-          <path d={`M${wx + 10} 668 L${wx + 30} 610 H${wx + 50} L${wx + 70} 668 Z`} fill="#c98b4a" opacity=".9" />
+          <path d={`M${wx + 10} 668 L${wx + 30} 610 H${wx + 50} L${wx + 70} 668 Z`} fill="#d9a878" opacity=".9" />
           {[[34, 616], [46, 616], [40, 606]].map(([dx, dy], i) => <ellipse key={i} cx={wx + dx} cy={dy} rx="4" ry="7" fill="#fff" />)}
         </Win>
       ))}
-      <Door x={cx - 50} w={100} h={140} color="#5aa9ff" glass />
+      <Door x={cx - 50} w={100} h={140} color="#8cc4ff" glass />
       <path d={`M${cx} ${G - 140} V${G}`} stroke={OUT} strokeWidth="3" />
       {/* star sign */}
       <path d={star(x + 40, 470, 52, 26)} fill="#ffd84d" {...ol} />
@@ -258,7 +258,7 @@ export function BikeB({ x }: { x: number }) {
     <g>
       {/* graffiti wall */}
       <rect x={x + 20} y={520} width="310" height="120" rx="10" fill="#cfd8e3" {...ol} />
-      <path d={`M${x + 34} 600 C${x + 70} 540 ${x + 110} 640 ${x + 150} 570 C${x + 190} 520 ${x + 230} 620 ${x + 270} 560 C${x + 290} 540 ${x + 310} 560 ${x + 318} 580`} fill="none" stroke="#ff6fae" strokeWidth="14" strokeLinecap="round" />
+      <path d={`M${x + 34} 600 C${x + 70} 540 ${x + 110} 640 ${x + 150} 570 C${x + 190} 520 ${x + 230} 620 ${x + 270} 560 C${x + 290} 540 ${x + 310} 560 ${x + 318} 580`} fill="none" stroke="#ff9ccb" strokeWidth="14" strokeLinecap="round" />
       <path d={`M${x + 34} 620 C${x + 90} 580 ${x + 130} 650 ${x + 200} 600 C${x + 250} 570 ${x + 290} 630 ${x + 318} 610`} fill="none" stroke="#7fd3ee" strokeWidth="10" strokeLinecap="round" />
       <path d={star(x + 280, 548, 16, 7)} fill="#ffd84d" {...olThin} />
       {/* half-pipe */}
@@ -268,13 +268,13 @@ export function BikeB({ x }: { x: number }) {
       {/* entrance arch */}
       <rect x={x} y={400} width="22" height={G - 400} fill="#ffd84d" {...ol} />
       <rect x={x + 330} y={400} width="22" height={G - 400} fill="#ffd84d" {...ol} />
-      <path d={`M${x - 10} 430 C${x + 80} 350 ${x + 270} 350 ${x + 362} 430 L${x + 362} 470 C${x + 270} 392 ${x + 80} 392 ${x - 10} 470 Z`} fill="#5aa9ff" {...ol} />
+      <path d={`M${x - 10} 430 C${x + 80} 350 ${x + 270} 350 ${x + 362} 430 L${x + 362} 470 C${x + 270} 392 ${x + 80} 392 ${x - 10} 470 Z`} fill="#8cc4ff" {...ol} />
       <text x={x + 176} y={424} textAnchor="middle" fontSize="30" fontWeight="800" fill="#fff" stroke={OUT} strokeWidth="1.5">BIKE PARK</text>
       {/* bike */}
       {[x + 230, x + 290].map((wx) => <circle key={wx} cx={wx} cy={G - 26} r="22" fill="none" stroke={OUT} strokeWidth="6" />)}
-      <path d={`M${x + 230} ${G - 26} L${x + 256} ${G - 60} L${x + 290} ${G - 26} M${x + 256} ${G - 60} L${x + 250} ${G - 76} M${x + 278} ${G - 64} L${x + 286} ${G - 80}`} stroke="#ff6b6b" strokeWidth="6" strokeLinecap="round" fill="none" />
+      <path d={`M${x + 230} ${G - 26} L${x + 256} ${G - 60} L${x + 290} ${G - 26} M${x + 256} ${G - 60} L${x + 250} ${G - 76} M${x + 278} ${G - 64} L${x + 286} ${G - 80}`} stroke="#ff9aa6" strokeWidth="6" strokeLinecap="round" fill="none" />
       {/* skateboard */}
-      <rect x={x + 50} y={G - 22} width="70" height="10" rx="5" fill="#b48cff" {...olThin} />
+      <rect x={x + 50} y={G - 22} width="70" height="10" rx="5" fill="#c9b2ff" {...olThin} />
       <circle cx={x + 64} cy={G - 8} r="6" fill="#ffd84d" {...olThin} /><circle cx={x + 106} cy={G - 8} r="6" fill="#ffd84d" {...olThin} />
     </g>
   );
@@ -297,7 +297,7 @@ export function BoutiqueB({ x }: { x: number }) {
       <circle cx={cx} cy={322} r="18" fill="#fff" {...ol} /><circle cx={cx - 6} cy={316} r="5" fill="#ffd0e4" />
       <Box x={x + 30} y={440} w={280} h={G - 440} color="#d6fff4" />
       <path d={`M${x + 30} 440 H${x + 310}`} stroke="#ff8fc0" strokeWidth="8" />
-      <text x={cx} y={490} textAnchor="middle" fontSize="34" fontWeight="800" fontStyle="italic" fill="#ff6fae" stroke={OUT} strokeWidth="1.2">Boutique</text>
+      <text x={cx} y={490} textAnchor="middle" fontSize="34" fontWeight="800" fontStyle="italic" fill="#ff9ccb" stroke={OUT} strokeWidth="1.2">Boutique</text>
       <Awning x={x + 40} y={516} w={260} c1="#2fbfa0" c2="#fff" n={7} />
       {[x + 46, x + 214].map((wx, i) => (
         <Win key={wx} x={wx} y={596} w={84} h={116} glass="#fff8fc" bars={false}>
@@ -306,7 +306,7 @@ export function BoutiqueB({ x }: { x: number }) {
         </Win>
       ))}
       <Door x={cx - 36} w={72} h={150} color="#ff8fc0" glass handle="#ffd84d" />
-      <path d={`M${cx - 52} ${G + 6} H${cx + 52}`} stroke="#ff4d6d" strokeWidth="10" />
+      <path d={`M${cx - 52} ${G + 6} H${cx + 52}`} stroke="#ff8aa0" strokeWidth="10" />
       {[x + 14, x + 326].map((tx) => (
         <g key={tx}>
           <circle cx={tx} cy={G - 64} r="22" fill="#5cc98a" {...ol} />

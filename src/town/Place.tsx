@@ -20,7 +20,7 @@ import { OUT } from '../mermaid/style';
 import { useStageScale } from './useStageScale';
 
 const W = 1600, H = 900, ITEM = 96;
-const HAND = { x: 120, y: 165 }; // where held things sit, inside the mermaid's 160×264 box
+const HAND = { x: 114, y: 200 }; // where held things sit, inside the mermaid's 160×264 box
 
 
 type Drag = { id: string; dx: number; dy: number; x: number; y: number; sx: number; sy: number; moved: boolean; lean: number };

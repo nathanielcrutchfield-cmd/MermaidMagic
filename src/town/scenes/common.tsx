@@ -8,7 +8,7 @@ export const SceneSvg = ({ children, className }: { children: React.ReactNode; c
 
 /** A fish seen through a window. Faces right; `flip` faces left; `turn` makes it turn around with the back-and-forth "drift". */
 export function Fish({ x, y, color, flip = false, delay = 0, scale = 1, turn = false }: { x: number; y: number; color: string; flip?: boolean; delay?: number; scale?: number; turn?: boolean }) {
-  const species: Species = ({ '#ffd84d': 'butterfly', '#ff8fab': 'clown', '#b48cff': 'tang', '#7fd3ee': 'angel' } as Record<string, Species>)[color] ?? 'goldie';
+  const species: Species = ({ '#ffd84d': 'butterfly', '#ff8fab': 'clown', '#c9b2ff': 'tang', '#7fd3ee': 'angel' } as Record<string, Species>)[color] ?? 'goldie';
   const k = scale * 0.6;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`}>

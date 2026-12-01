@@ -97,4 +97,4 @@ export function Wisps() {
   );
 }
 
-export const Zzz = () => <text x="150" y="30" fontSize="22" fill="#fff" fontWeight="800" stroke="#4a2a45" strokeWidth="1">Z z z</text>;
+export const Zzz = () => <text x="160" y="10" fontSize="22" fill="#fff" fontWeight="800" stroke="#4a2a45" strokeWidth="1">Z z z</text>;

@@ -35,10 +35,11 @@ type Props = {
 };
 
 /** Body sizes: the head and the body scale separately around the neck (100,150). */
-const SIZE: Record<string, { head: string; body: string }> = {
-  kid: { head: 'translate(100 150) scale(1.14) translate(-100 -150)', body: 'translate(100 150) scale(0.8) translate(-100 -150)' },
-  baby: { head: 'translate(100 150) scale(1.2) translate(-100 -150)', body: 'translate(100 150) scale(0.56) translate(-100 -150)' },
-  grownup: { head: 'translate(100 150) scale(1) translate(-100 -150)', body: 'translate(100 150) scale(0.96 1.12) translate(-100 -150)' },
+const T = (k: number | string) => `translate(100 150) scale(${k}) translate(-100 -150)`;
+const SIZE: Record<string, { head: string; body: string; shift: string }> = {
+  kid: { head: T(1.3), body: T(0.68), shift: 'translate(0 30)' },
+  baby: { head: T(1.36), body: T(0.5), shift: 'translate(0 42)' },
+  grownup: { head: T(1.14), body: T('0.84 0.95'), shift: 'translate(0 12)' },
 };
 
 /** Where each outfit piece sits on her (centre x, centre y, size) in the 200×330 drawing. */
@@ -75,6 +76,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
     <svg className="mm" viewBox={viewBox ?? '0 0 200 330'} aria-hidden="true">
       <Defs uid={uid} />
       <g className={still ? '' : 'float'}>
+       <g transform={sz.shift}>
         {twin && <Wisps />}
         <g transform={sz.head}><HairBack style={r.hairStyle} fill={hair} /></g>
         <g transform={sz.body}>
@@ -98,6 +100,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
         <Pet emoji={r.pet} />
         {!twin && <Twinkles tier={tier} />}
         {sleeping && <Zzz />}
+       </g>
       </g>
     </svg>
   );

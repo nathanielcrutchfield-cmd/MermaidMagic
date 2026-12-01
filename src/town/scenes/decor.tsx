@@ -2,7 +2,7 @@
 import { OUT, ol, olThin } from '../../mermaid/style';
 import { star } from '../../mermaid/geometry';
 
-const BULBS = ['#ff8fc0', '#ffd84d', '#7fd3ee', '#9be87a', '#b48cff'];
+const BULBS = ['#ff8fc0', '#ffd84d', '#7fd3ee', '#9be87a', '#c9b2ff'];
 
 /** A droopy string of twinkling lights from x1 to x2. */
 export function StringLights({ x1, x2, y, sag = 40 }: { x1: number; x2: number; y: number; sag?: number }) {
@@ -32,7 +32,7 @@ export function Clock({ x, y, r = 40, face = '#fff', rim = '#ff8fc0' }: { x: num
       <circle cx={x} cy={y} r={r} fill={face} {...ol} />
       {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={x + (r - 9) * Math.cos((i * Math.PI) / 6)} cy={y + (r - 9) * Math.sin((i * Math.PI) / 6)} r={i % 3 ? 2 : 3.5} fill={OUT} />)}
       <path d={`M${x} ${y} L${x + r * 0.35} ${y - r * 0.3}`} stroke={OUT} strokeWidth="5" strokeLinecap="round" />
-      <g className="clockHand" style={{ transformOrigin: `${x}px ${y}px` }}><path d={`M${x} ${y} V${y - r * 0.7}`} stroke="#ff4d6d" strokeWidth="3.5" strokeLinecap="round" /></g>
+      <g className="clockHand" style={{ transformOrigin: `${x}px ${y}px` }}><path d={`M${x} ${y} V${y - r * 0.7}`} stroke="#ff8aa0" strokeWidth="3.5" strokeLinecap="round" /></g>
       <circle cx={x} cy={y} r="4" fill={OUT} />
     </g>
   );
@@ -58,7 +58,7 @@ export function HangingPlant({ x, len = 90 }: { x: number; len?: number }) {
     <g className="lamp" style={{ transformOrigin: `${x}px 0px` }}>
       <path d={`M${x} 0 V${len} M${x} ${len} L${x - 30} ${len + 20} M${x} ${len} L${x + 30} ${len + 20}`} stroke={OUT} strokeWidth="2" />
       {[-34, -14, 10, 30].map((dx, i) => (
-        <path key={dx} d={`M${x + dx} ${len + 40} C${x + dx - 10} ${len + 80} ${x + dx + 12} ${len + 110} ${x + dx} ${len + 140 + i * 18}`} fill="none" stroke="#3fb57a" strokeWidth="5" strokeLinecap="round" />
+        <path key={dx} d={`M${x + dx} ${len + 40} C${x + dx - 10} ${len + 80} ${x + dx + 12} ${len + 110} ${x + dx} ${len + 140 + i * 18}`} fill="none" stroke="#6ccc96" strokeWidth="5" strokeLinecap="round" />
       ))}
       {[-34, -14, 10, 30].flatMap((dx, i) => [60, 90, 120].map((dy) => <ellipse key={`${dx}${dy}`} cx={x + dx + (dy % 60 ? 6 : -6)} cy={len + dy + i * 4} rx="8" ry="5" fill="#5cc98a" stroke={OUT} strokeWidth="1.4" />))}
       <path d={`M${x - 36} ${len + 18} H${x + 36} L${x + 28} ${len + 52} H${x - 28} Z`} fill="#ff9e8a" {...ol} />
@@ -72,7 +72,7 @@ export function BigPlant({ x, y, pot = '#7fd3ee', leaf = '#5cc98a' }: { x: numbe
   return (
     <g>
       {leaves.map(([dx, dy], i) => (
-        <path key={i} d={`M${x} ${y - 60} C${x + dx * 0.3} ${y - 60 + dy * 0.6} ${x + dx * 0.8} ${y - 60 + dy * 0.8} ${x + dx} ${y - 60 + dy * 0.6} C${x + dx * 0.6} ${y - 60 + dy * 0.3} ${x + dx * 0.2} ${y - 70} ${x} ${y - 60} Z`} fill={i % 2 ? leaf : '#3fb57a'} {...olThin} />
+        <path key={i} d={`M${x} ${y - 60} C${x + dx * 0.3} ${y - 60 + dy * 0.6} ${x + dx * 0.8} ${y - 60 + dy * 0.8} ${x + dx} ${y - 60 + dy * 0.6} C${x + dx * 0.6} ${y - 60 + dy * 0.3} ${x + dx * 0.2} ${y - 70} ${x} ${y - 60} Z`} fill={i % 2 ? leaf : '#6ccc96'} {...olThin} />
       ))}
       <path d={`M${x - 44} ${y - 66} H${x + 44} L${x + 34} ${y} H${x - 34} Z`} fill={pot} {...ol} />
       <rect x={x - 50} y={y - 74} width="100" height="16" rx="6" fill={pot} {...ol} />
@@ -135,7 +135,7 @@ export function Mobile({ x }: { x: number }) {
   return (
     <g className="lamp" style={{ transformOrigin: `${x}px 0px` }}>
       <path d={`M${x} 0 V60 M${x - 90} 60 H${x + 90}`} stroke={OUT} strokeWidth="3" />
-      {[[-90, 120, '#ffd84d'], [-30, 150, '#ff8fc0'], [30, 110, '#7fd3ee'], [90, 140, '#b48cff']].map(([dx, len, c], i) => (
+      {[[-90, 120, '#ffd84d'], [-30, 150, '#ff8fc0'], [30, 110, '#7fd3ee'], [90, 140, '#c9b2ff']].map(([dx, len, c], i) => (
         <g key={i}>
           <path d={`M${x + Number(dx)} 60 V${len}`} stroke={OUT} strokeWidth="2" />
           {i % 2

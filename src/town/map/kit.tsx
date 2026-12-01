@@ -41,8 +41,8 @@ export function Win({ x, y, w, h, glass = '#9fe3ff', frame = '#fff', curtain, fl
       {bars && <path d={`M${x + w / 2} ${y + (arch ? 6 : 0)} V${y + h} M${x} ${y + h * 0.55} H${x + w}`} stroke={frame} strokeWidth="5" />}
       <path d={`M${x + 8} ${y + h * 0.2 + (arch ? w * 0.2 : 0)} l${Math.min(16, w * 0.25)} -${Math.min(12, h * 0.15)}`} stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".75" />
       {flowers && <>
-        <rect x={x - 6} y={y + h} width={w + 12} height="14" rx="4" fill="#a8744a" {...olThin} />
-        {Array.from({ length: Math.max(2, Math.floor(w / 16)) }, (_, i) => <circle key={i} cx={x + 4 + i * 16} cy={y + h - 2} r="6" fill={['#ff8fc0', '#ffd84d', '#b48cff'][i % 3]} stroke={OUT} strokeWidth="1.4" />)}
+        <rect x={x - 6} y={y + h} width={w + 12} height="14" rx="4" fill="#c9a07a" {...olThin} />
+        {Array.from({ length: Math.max(2, Math.floor(w / 16)) }, (_, i) => <circle key={i} cx={x + 4 + i * 16} cy={y + h - 2} r="6" fill={['#ff8fc0', '#ffd84d', '#c9b2ff'][i % 3]} stroke={OUT} strokeWidth="1.4" />)}
       </>}
     </g>
   );
@@ -97,17 +97,21 @@ export function Plant({ x, color = '#ff8fc0' }: { x: number; color?: string }) {
   );
 }
 
-/** Glowing anglerfish street lamp. */
+/** Street lamp topped with a smiling jellyfish (chibi style). */
 export function Lamp({ x }: { x: number }) {
+  const y = GROUND - 176;
   return (
     <g>
-      <path d={`M${x} ${GROUND + 20} V${GROUND - 150}`} stroke={OUT} strokeWidth="9" strokeLinecap="round" />
-      <path d={`M${x} ${GROUND + 20} V${GROUND - 150}`} stroke="#6b5bd6" strokeWidth="4" strokeLinecap="round" />
-      <path d={`M${x - 28} ${GROUND - 160} C${x - 30} ${GROUND - 196} ${x + 24} ${GROUND - 204} ${x + 30} ${GROUND - 170} C${x + 20} ${GROUND - 150} ${x - 18} ${GROUND - 146} ${x - 28} ${GROUND - 160} Z`} fill="#6b5bd6" {...ol} />
-      <circle cx={x + 8} cy={GROUND - 178} r="5" fill="#fff" /><circle cx={x + 9} cy={GROUND - 178} r="2.5" fill={OUT} />
-      <path d={`M${x - 10} ${GROUND - 190} C${x - 20} ${GROUND - 222} ${x + 6} ${GROUND - 236} ${x + 18} ${GROUND - 218}`} fill="none" stroke={OUT} strokeWidth="3" />
-      <circle className="lampGlow" cx={x + 18} cy={GROUND - 214} r="20" fill="#fff6a8" opacity=".5" />
-      <circle cx={x + 18} cy={GROUND - 214} r="9" fill="#fff6a8" {...olThin} />
+      <path d={`M${x} ${GROUND + 20} V${y + 10}`} stroke={OUT} strokeWidth="8" strokeLinecap="round" />
+      <path d={`M${x} ${GROUND + 20} V${y + 10}`} stroke="#a39af0" strokeWidth="4" strokeLinecap="round" />
+      {[-14, -4, 6, 16].map((d) => <path key={d} d={`M${x + d} ${y + 14} q-4 12 2 22`} fill="none" stroke="#c9b2ff" strokeWidth="4" strokeLinecap="round" />)}
+      <circle className="lampGlow" cx={x} cy={y} r="40" fill="#fff6a8" opacity=".35" />
+      <path d={`M${x - 30} ${y + 14} C${x - 32} ${y - 30} ${x + 32} ${y - 30} ${x + 30} ${y + 14} Z`} fill="#b9a8ff" {...ol} />
+      <path d={`M${x - 20} ${y - 8} C${x - 14} ${y - 20} ${x - 4} ${y - 24} ${x + 4} ${y - 24}`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" />
+      <circle cx={x - 9} cy={y - 2} r="3" fill={OUT} /><circle cx={x + 9} cy={y - 2} r="3" fill={OUT} />
+      <path d={`M${x - 5} ${y + 5} q5 5 10 0`} fill="none" stroke={OUT} strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx={x - 17} cy={y + 4} rx="5" ry="3" fill="#ff8fab" opacity=".6" /><ellipse cx={x + 17} cy={y + 4} rx="5" ry="3" fill="#ff8fab" opacity=".6" />
+      <circle cx={x} cy={y + 30} r="11" fill="#fff6c2" {...olThin} />
     </g>
   );
 }
@@ -122,7 +126,13 @@ export function Bench({ x }: { x: number }) {
   );
 }
 
-export const Starfish = ({ x, y, c = '#ff9f6b', s = 14 }: { x: number; y: number; c?: string; s?: number }) => <path d={star(x, y, s, s * 0.45)} fill={c} {...olThin} />;
+export const Starfish = ({ x, y, c = '#ff9f6b', s = 14 }: { x: number; y: number; c?: string; s?: number }) => (
+  <g>
+    <path d={star(x, y, s, s * 0.5)} fill={c} {...olThin} />
+    <path d={`M${x - s * 0.3} ${y - s * 0.05} q${s * 0.1} -${s * 0.15} ${s * 0.2} 0 M${x + s * 0.1} ${y - s * 0.05} q${s * 0.1} -${s * 0.15} ${s * 0.2} 0`} fill="none" stroke={OUT} strokeWidth="1.4" strokeLinecap="round" />
+    <path d={`M${x - s * 0.1} ${y + s * 0.15} q${s * 0.1} ${s * 0.12} ${s * 0.2} 0`} fill="none" stroke={OUT} strokeWidth="1.2" strokeLinecap="round" />
+  </g>
+);
 
 /** Yellow-and-black "coming soon" tape across a closed building. */
 export function SoonTape({ cx, y }: { cx: number; y: number }) {

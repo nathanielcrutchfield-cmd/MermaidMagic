@@ -37,3 +37,7 @@ Applies everywhere. Key traits:
 - Sea creatures and objects have kawaii faces (happy closed eyes, little smiles, blush).
 - UI: puffy pastel panels, shell-topped title banners, sparkles.
 Stage 1 (done): the mermaid, twin, family, mermaid friends.
+Stage 2–5 (Dec 2026): more chibi (head ~60% of figure, short chubby tail, shorter long hair); rounder fish with
+bigger eyes; jellyfish with happy closed eyes; pastel palette pass on town, buildings, rooms (scripts/soften.py);
+smiling jellyfish street lamps and starfish; pastel puffy UI with shell-topped title banners; Lagoon sea-floor
+scene with moon and stars at bedtime.

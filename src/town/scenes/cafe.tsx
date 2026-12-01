@@ -22,7 +22,7 @@ export function CafeBack() {
       <g clipPath="url(#cafePort)">
         <rect x="620" y="60" width="300" height="300" fill="url(#cafeSea)" />
         <Kelp x={680} y={330} h={150} delay={0.4} />
-        <Kelp x={840} y={330} h={120} color="#3fb57a" />
+        <Kelp x={840} y={330} h={120} color="#6ccc96" />
         <g className="drift"><Fish x={720} y={170} color="#ffd84d" turn /><Fish x={800} y={240} color="#ff8fab" turn delay={1} scale={0.8} /></g>
       </g>
       <circle cx="760" cy="200" r="118" fill="none" stroke="#f4c96b" strokeWidth="22" />
@@ -30,21 +30,21 @@ export function CafeBack() {
       <circle cx="760" cy="200" r="107" fill="none" stroke={OUT} strokeWidth="3" />
       {[0, 60, 120, 180, 240, 300].map((a) => <circle key={a} cx={760 + 119 * Math.cos((a * Math.PI) / 180)} cy={200 + 119 * Math.sin((a * Math.PI) / 180)} r="5" fill="#fff6c2" {...olThin} />)}
       {/* menu board */}
-      <rect x="1100" y="60" width="330" height="200" rx="14" fill="#a8744a" {...ol} />
+      <rect x="1100" y="60" width="330" height="200" rx="14" fill="#c9a07a" {...ol} />
       <rect x="1116" y="76" width="298" height="168" rx="8" fill="#2f5d5a" />
       <text x="1265" y="120" textAnchor="middle" fontSize="34" fontWeight="800" fill="#fff">MENU</text>
       <path d="M1150 150 h36 l-4 40 h-28 z M1186 160 c14 0 14 20 0 20" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
       <path d="M1240 190 l8 -30 h34 l8 30 z M1244 160 c0 -24 42 -24 42 0" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
       <circle cx="1370" cy="172" r="22" fill="none" stroke="#fff" strokeWidth="4" /><circle cx="1370" cy="172" r="7" fill="none" stroke="#fff" strokeWidth="4" />
       {/* pantry shelf (ingredients sit on it) and egg carton */}
-      <rect x="30" y="170" width="610" height="16" rx="5" fill="#a8744a" {...ol} />
+      <rect x="30" y="170" width="610" height="16" rx="5" fill="#c9a07a" {...ol} />
       <path d="M60 186 l14 24 M610 186 l-14 24" stroke={OUT} strokeWidth="6" strokeLinecap="round" />
       <rect x="545" y="120" width="85" height="50" rx="8" fill="#e8d2b0" {...ol} />
       {[565, 588, 611].map((x) => <ellipse key={x} cx={x} cy="118" rx="10" ry="13" fill="#fffaf0" {...olThin} />)}
       <path d="M545 120 L630 120" stroke={OUT} strokeWidth="3" />
       {/* fruit crates at the back */}
-      <rect x="1110" y="393" width="460" height="14" rx="5" fill="#a8744a" {...ol} />
-      {[['#ff5f7a', 1175], ['#ffe066', 1285], ['#5a6cff', 1395], ['#ffa53b', 1505]].map(([c, x]) => (
+      <rect x="1110" y="393" width="460" height="14" rx="5" fill="#c9a07a" {...ol} />
+      {[['#ff5f7a', 1175], ['#ffe066', 1285], ['#5a6cff', 1395], ['#ffbb6b', 1505]].map(([c, x]) => (
         <g key={String(x)}>
           {[[-24, 318], [0, 310], [24, 318], [-12, 300], [12, 300]].map(([dx, y], i) => <circle key={i} cx={Number(x) + dx} cy={y} r="15" fill={String(c)} {...olThin} />)}
           <rect x={Number(x) - 48} y="322" width="96" height="71" rx="8" fill="#d9a066" {...ol} />
@@ -56,15 +56,15 @@ export function CafeBack() {
       <HangingPlant x={1530} len={24} />
       <Clock x={995} y={250} r={34} />
       {/* mug shelf under the porthole */}
-      <rect x="700" y="356" width="170" height="12" rx="4" fill="#a8744a" {...ol} />
-      {['#ff8fc0', '#7fd3ee', '#ffd84d', '#b48cff'].map((c, i) => (
+      <rect x="700" y="356" width="170" height="12" rx="4" fill="#c9a07a" {...ol} />
+      {['#ff8fc0', '#7fd3ee', '#ffd84d', '#c9b2ff'].map((c, i) => (
         <g key={c}>
           <path d={`M${712 + i * 40} 322 h26 l-2 34 h-22 z`} fill={c} {...olThin} />
           <path d={`M${738 + i * 40} 330 c8 0 8 14 0 14`} fill="none" stroke={OUT} strokeWidth="3" />
         </g>
       ))}
       <Frame x={905} y={330} w={70} h={42} bg="#fff4f8">
-        <path d="M925 366 l4 -16 h22 l4 16 z" fill="#ff9ec4" stroke={OUT} strokeWidth="1.4" /><circle cx="940" cy="346" r="4" fill="#ff4d6d" />
+        <path d="M925 366 l4 -16 h22 l4 16 z" fill="#ff9ec4" stroke={OUT} strokeWidth="1.4" /><circle cx="940" cy="346" r="4" fill="#ff8aa0" />
       </Frame>
       {/* floor */}
       <WoodFloor y={660} id="cafe" />
@@ -80,7 +80,7 @@ export function CafeBack() {
       <rect x="880" y="396" width="180" height="40" rx="12" fill="#ffc2b5" {...olThin} />
       {[905, 945, 985].map((x) => <circle key={x} cx={x} cy="416" r="9" fill="#fff" {...olThin} />)}
       <circle cx="1035" cy="416" r="8" fill="#9be87a" {...olThin} />
-      <rect x="895" y="455" width="150" height="160" rx="18" fill="#5b3a52" {...ol} />
+      <rect x="895" y="455" width="150" height="160" rx="18" fill="#8a6a86" {...ol} />
       <rect x="908" y="468" width="124" height="134" rx="12" fill="#7a4a6a" />
       <rect x="905" y="628" width="130" height="14" rx="7" fill="#fff" {...olThin} />
       <path d="M915 480 L940 470" stroke="#fff" strokeOpacity=".5" strokeWidth="5" strokeLinecap="round" />
@@ -91,7 +91,7 @@ export function CafeBack() {
       {[1170, 1250, 1330, 1410, 1490].map((x, i) => (
         <g key={x}>
           <ellipse cx={x} cy="515" rx="30" ry="16" fill={['#e0a368', '#ff8fc0', '#e0a368', '#c98b5a', '#ff8fc0'][i]} {...olThin} />
-          <ellipse cx={x} cy="508" rx="22" ry="10" fill={['#ff8fc0', '#fff4f8', '#b48cff', '#fff4f8', '#ffd84d'][i]} {...olThin} />
+          <ellipse cx={x} cy="508" rx="22" ry="10" fill={['#ff8fc0', '#fff4f8', '#c9b2ff', '#fff4f8', '#ffd84d'][i]} {...olThin} />
         </g>
       ))}
       <path d="M1140 450 L1170 440" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
@@ -128,7 +128,7 @@ export function CafeFront() {
       <rect x="140" y="360" width="60" height="22" rx="6" fill="#cfd8e3" {...ol} />
       <path d="M160 382 v10 M180 382 v10" stroke={OUT} strokeWidth="5" strokeLinecap="round" />
       <rect x="80" y="440" width="180" height="14" rx="6" fill="#cfd8e3" {...ol} />
-      {[115, 150, 185, 220].map((x, i) => <circle key={x} cx={x} cy="322" r="11" fill={['#ff6fae', '#ffd84d', '#9be87a', '#fff'][i]} {...olThin} />)}
+      {[115, 150, 185, 220].map((x, i) => <circle key={x} cx={x} cy="322" r="11" fill={['#ff9ccb', '#ffd84d', '#9be87a', '#fff'][i]} {...olThin} />)}
       <path d="M100 300 L130 296" stroke="#fff" strokeOpacity=".7" strokeWidth="6" strokeLinecap="round" />
       {/* ice bucket on the coffee machine */}
       <path d="M200 240 H258 L252 285 H206 Z" fill="#cfe9f5" {...ol} />
@@ -147,7 +147,7 @@ export function CafeFront() {
       <rect x="585" y="410" width="90" height="44" rx="12" fill="#ff8fc0" {...ol} />
       <circle cx="630" cy="432" r="9" fill="#fff" {...olThin} />
       <path d="M592 410 L586 290 C586 270 674 270 674 290 L668 410 Z" fill="#e8f8ff" fillOpacity=".55" {...ol} />
-      <rect x="590" y="262" width="80" height="22" rx="8" fill="#ff6fae" {...ol} />
+      <rect x="590" y="262" width="80" height="22" rx="8" fill="#ff9ccb" {...ol} />
       <path d="M600 300 L604 396" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".8" />
     </SceneSvg>
   );

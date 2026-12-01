@@ -2,13 +2,13 @@
 import { useId } from 'react';
 import { OUT } from '../mermaid/style';
 
-const o = { stroke: OUT, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
-const thin = { stroke: OUT, strokeWidth: 1.6, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
+const o = { stroke: OUT, strokeWidth: 2.1, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
+const thin = { stroke: OUT, strokeWidth: 1.3, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 const uidOf = () => useId().replace(/:/g, '');
 
 export type Species = 'clown' | 'tang' | 'butterfly' | 'angel' | 'goldie' | 'puffer';
 
-function Eye({ x, y, r = 7.5 }: { x: number; y: number; r?: number }) {
+function Eye({ x, y, r = 10 }: { x: number; y: number; r?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r} fill="#fff" {...thin} />
@@ -22,7 +22,7 @@ function Eye({ x, y, r = 7.5 }: { x: number; y: number; r?: number }) {
 /** Rows of little scale arcs (drawn inside a clipped body). */
 function Scales({ x1, x2, y1, y2, color }: { x1: number; x2: number; y1: number; y2: number; color: string }) {
   const out: JSX.Element[] = [];
-  for (let y = y1, r = 0; y <= y2; y += 8, r++) for (let x = x1 + (r % 2) * 5; x <= x2; x += 10) out.push(<path key={`${x},${y}`} d={`M${x - 5} ${y} a5 5 0 0 0 10 0`} fill="none" stroke={color} strokeWidth="1.4" opacity=".35" />);
+  for (let y = y1, r = 0; y <= y2; y += 8, r++) for (let x = x1 + (r % 2) * 5; x <= x2; x += 10) out.push(<path key={`${x},${y}`} d={`M${x - 5} ${y} a5 5 0 0 0 10 0`} fill="none" stroke={color} strokeWidth="1.2" opacity=".2" />);
   return <>{out}</>;
 }
 
@@ -30,8 +30,8 @@ const FISH_BODY = 'M40 0 C40 -21 12 -29 -12 -24 C-25 -21 -32 -11 -34 0 C-32 11 -
 const TALL_BODY = 'M38 0 C38 -28 10 -36 -12 -30 C-26 -25 -32 -12 -33 0 C-32 12 -26 25 -12 30 C10 36 38 28 38 0 Z';
 
 const PAL: Record<Exclude<Species, 'puffer' | 'angel'>, { body: string; belly: string; fin: string; back: string; tail?: string }> = {
-  clown: { body: '#ff8a3d', belly: '#ffc08a', fin: '#ff8a3d', back: '#e0641f' },
-  tang: { body: '#3d6fe0', belly: '#7fa8ff', fin: '#2a4fb8', back: '#2a4fb8', tail: '#ffd84d' },
+  clown: { body: '#ffa865', belly: '#ffc08a', fin: '#ffa865', back: '#f08a4a' },
+  tang: { body: '#7fa8f0', belly: '#7fa8ff', fin: '#5f86d8', back: '#5f86d8', tail: '#ffd84d' },
   butterfly: { body: '#ffd84d', belly: '#fff6c2', fin: '#ffc22e', back: '#f2b31c' },
   goldie: { body: '#ff9f4d', belly: '#ffd9a8', fin: '#ffb878', back: '#ef7f2a' },
 };
@@ -45,7 +45,7 @@ export function SeaFish({ species }: { species: Species }) {
   const body = species === 'butterfly' || species === 'tang' ? TALL_BODY : FISH_BODY;
   const tailFill = p.tail ?? p.fin;
   return (
-    <g>
+    <g transform="scale(0.84 1.1)">
       <defs><clipPath id={`fb${id}`}><path d={body} /></clipPath></defs>
       {/* tail */}
       <g className="tailFlap">
@@ -69,12 +69,12 @@ export function SeaFish({ species }: { species: Species }) {
         {species === 'clown' && [16, -6, -27].map((x) => (
           <path key={x} d={`M${x + 6} -40 C${x + 12} -14 ${x + 12} 14 ${x + 6} 40 L${x - 3} 40 C${x + 3} 14 ${x + 3} -14 ${x - 3} -40 Z`} fill="#fff" stroke={OUT} strokeWidth="2" />
         ))}
-        {species === 'tang' && <path d="M32 -12 C10 -24 -16 -22 -28 -8 C-14 -12 2 -8 6 0 C-6 6 -18 14 -24 20 C-6 18 18 8 32 -12 Z" fill="#1d1d4a" />}
+        {species === 'tang' && <path d="M32 -12 C10 -24 -16 -22 -28 -8 C-14 -12 2 -8 6 0 C-6 6 -18 14 -24 20 C-6 18 18 8 32 -12 Z" fill="#3b3f7a" />}
         {species === 'butterfly' && (
           <>
-            <path d="M30 -40 C24 -10 24 10 30 40 L20 40 C15 10 15 -10 20 -40 Z" fill="#3b2a5a" />
-            <circle cx="-14" cy="-14" r="5" fill="#3b2a5a" stroke="#fff" strokeWidth="2" />
-            <path d="M-30 -30 C-26 -10 -26 10 -30 30" fill="none" stroke="#ff8a3d" strokeWidth="4" />
+            <path d="M30 -40 C24 -10 24 10 30 40 L20 40 C15 10 15 -10 20 -40 Z" fill="#6d5a96" />
+            <circle cx="-14" cy="-14" r="5" fill="#6d5a96" stroke="#fff" strokeWidth="2" />
+            <path d="M-30 -30 C-26 -10 -26 10 -30 30" fill="none" stroke="#ffa865" strokeWidth="4" />
           </>
         )}
         <path d="M14 -16 C8 -6 8 6 14 16" fill="none" stroke={OUT} strokeOpacity=".35" strokeWidth="2" />
@@ -83,8 +83,8 @@ export function SeaFish({ species }: { species: Species }) {
       {/* side fin flutters */}
       <path className="finFlap" d="M10 6 C2 10 -2 18 6 18 C10 16 12 12 10 6 Z" fill={species === 'tang' ? '#ffd84d' : p.fin} {...thin} />
       <Eye x={species === 'butterfly' ? 24 : 25} y={-5} />
-      <ellipse cx="22" cy="7" rx="4" ry="2.4" fill="#ff7f9f" opacity=".45" />
-      <path d="M38 4 q-3 3 -6 1" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="21" cy="7" rx="5" ry="3" fill="#ff8fab" opacity=".55" />
+      <path d="M38 2 q-3 6 -9 2" fill="none" stroke={OUT} strokeWidth="2" strokeLinecap="round" />
     </g>
   );
 }
@@ -100,7 +100,7 @@ function Angel() {
       <path d="M-4 29 C-14 50 -34 66 -44 64 C-30 50 -24 36 -20 24 Z" fill="#ffd84d" {...o} />
       <path d={body} fill="#ffe680" {...o} />
       <g clipPath={`url(#ab${id})`}>
-        {[16, 2, -12, -26].map((x) => <path key={x} d={`M${x} -36 C${x - 6} -10 ${x - 6} 10 ${x} 36`} fill="none" stroke="#5aa9ff" strokeWidth="5" />)}
+        {[16, 2, -12, -26].map((x) => <path key={x} d={`M${x} -36 C${x - 6} -10 ${x - 6} 10 ${x} 36`} fill="none" stroke="#8cc4ff" strokeWidth="5" />)}
         <path d="M40 8 C26 30 -10 34 -36 14 L-36 40 H40 Z" fill="#fff8d6" opacity=".7" />
         <path d="M24 -12 C18 -20 8 -24 -2 -24" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6" />
       </g>
@@ -144,11 +144,10 @@ export function Jellyfish({ color = '#ffb3e0' }: { color?: string }) {
       ))}
       <path d={`M-40 0 C-40 -52 40 -52 40 0 ${scallops} Z`} fill={color} fillOpacity=".7" {...o} />
       <path d="M-30 -4 C-30 -40 30 -40 30 -4 Z" fill="#fff" opacity=".3" />
-      {[-15, -5, 5, 15].map((x) => <path key={x} d={`M${x - 4} -14 a4 5 0 1 1 8 0`} fill="none" stroke="#ff6fae" strokeWidth="2.6" opacity=".7" />)}
+      {[-15, -5, 5, 15].map((x) => <path key={x} d={`M${x - 4} -14 a4 5 0 1 1 8 0`} fill="none" stroke="#ff9ccb" strokeWidth="2.6" opacity=".7" />)}
       <path d="M-26 -22 C-20 -32 -10 -36 0 -37" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".75" />
-      <circle cx="-9" cy="-14" r="3" fill={OUT} /><circle cx="9" cy="-14" r="3" fill={OUT} />
-      <circle cx="-8" cy="-15" r="1" fill="#fff" /><circle cx="10" cy="-15" r="1" fill="#fff" />
-      <path d="M-4 -8 q4 4 8 0" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M-14 -13 q5 -6 10 0 M4 -13 q5 -6 10 0" fill="none" stroke={OUT} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M-4 -7 q4 5 8 0" fill="none" stroke={OUT} strokeWidth="2" strokeLinecap="round" />
       <ellipse cx="-16" cy="-8" rx="4" ry="2.4" fill="#ff6f9f" opacity=".5" /><ellipse cx="16" cy="-8" rx="4" ry="2.4" fill="#ff6f9f" opacity=".5" />
     </g>
   );
@@ -176,7 +175,7 @@ export function Seahorse({ color = '#ffd84d' }: { color?: string }) {
 }
 
 /** Crab: shaded shell with spots, stalk eyes, big pincers, jointed legs. ~90 wide. */
-export function Crab({ color = '#ff7a6b' }: { color?: string }) {
+export function Crab({ color = '#ff9b8f' }: { color?: string }) {
   const id = uidOf();
   const shell = 'M-30 4 C-34 -18 -12 -26 0 -26 C12 -26 34 -18 30 4 C26 16 -26 16 -30 4 Z';
   const leg = (s: number, i: number) => `M${s * 22} ${4 + i * 4} l${s * 12} ${-2 + i * 2} l${s * 6} ${10}`;
@@ -201,8 +200,8 @@ export function Crab({ color = '#ff7a6b' }: { color?: string }) {
       </g>
       <defs><clipPath id={`cs${id}`}><path d={shell} /></clipPath></defs>
       <path d="M-20 -16 C-14 -22 -6 -24 2 -24" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" opacity=".6" />
-      <path d="M-5 2 q5 5 10 0" fill="none" stroke={OUT} strokeWidth="2" strokeLinecap="round" />
-      <ellipse cx="-14" cy="0" rx="4" ry="2.4" fill="#ff4d6d" opacity=".4" /><ellipse cx="14" cy="0" rx="4" ry="2.4" fill="#ff4d6d" opacity=".4" />
+      <path d="M-7 0 q7 9 14 0 q-7 3 -14 0 z" fill="#8a2a4c" stroke={OUT} strokeWidth="1.6" strokeLinejoin="round" />
+      <ellipse cx="-14" cy="0" rx="4" ry="2.4" fill="#ff8aa0" opacity=".4" /><ellipse cx="14" cy="0" rx="4" ry="2.4" fill="#ff8aa0" opacity=".4" />
     </g>
   );
 }
@@ -215,14 +214,14 @@ export function Manta() {
     <g>
       <defs><clipPath id={`mr${id}`}><path d={wings} /></clipPath></defs>
       <path d="M-44 0 C-70 2 -90 -4 -110 6" fill="none" stroke={OUT} strokeWidth="5" strokeLinecap="round" />
-      <path d="M-44 0 C-70 2 -90 -4 -110 6" fill="none" stroke="#6b5bd6" strokeWidth="2.4" strokeLinecap="round" />
-      <g className="mantaWings"><path d={wings} fill="#6b5bd6" {...o} /></g>
+      <path d="M-44 0 C-70 2 -90 -4 -110 6" fill="none" stroke="#a39af0" strokeWidth="2.4" strokeLinecap="round" />
+      <g className="mantaWings"><path d={wings} fill="#a39af0" {...o} /></g>
       <g clipPath={`url(#mr${id})`}>
         <path d="M-34 -70 C-24 -50 -26 -30 -34 -12 L-60 -12 V-80 Z M-34 70 C-24 50 -26 30 -34 12 L-60 12 V80 Z" fill="#fff" opacity=".35" />
         {[[-4, -30, 4], [-14, -44, 3], [2, 28, 4], [-12, 40, 3], [14, -14, 2.6], [12, 16, 2.6]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity=".4" />)}
         <path d="M40 -4 C20 -10 4 -24 -8 -44" fill="none" stroke="#fff" strokeWidth="4" opacity=".4" strokeLinecap="round" />
       </g>
-      <path d="M46 -6 C56 -10 60 -4 54 -2 M46 6 C56 10 60 4 54 2" fill="#5a4ac0" {...thin} />
+      <path d="M46 -6 C56 -10 60 -4 54 -2 M46 6 C56 10 60 4 54 2" fill="#8a80e0" {...thin} />
       <circle cx="40" cy="-8" r="3.4" fill="#fff" {...thin} /><circle cx="40.6" cy="-8" r="1.8" fill="#1d0e26" />
       <circle cx="40" cy="8" r="3.4" fill="#fff" {...thin} /><circle cx="40.6" cy="8" r="1.8" fill="#1d0e26" />
     </g>
@@ -250,11 +249,11 @@ export function TurtleBus() {
         <ellipse cx="134" cy="-8" rx="6" ry="3.4" fill="#ff7f9f" opacity=".5" />
       </g>
       {/* shell */}
-      <path d={shell} fill="#4fbf7a" {...o} />
+      <path d={shell} fill="#7fd6a0" {...o} />
       <g clipPath={`url(#tb${id})`}>
         <path d="M-60 -50 L-20 -66 L24 -66 L64 -48 L50 -10 L10 0 L-30 0 L-70 -14 Z" fill="#6fd08f" {...thin} />
         <path d="M-20 -66 L-30 0 M24 -66 L10 0 M-70 -14 L-110 -10 M64 -48 L100 -30 M50 -10 L100 0" fill="none" stroke={OUT} strokeOpacity=".45" strokeWidth="2.4" />
-        <path d="M-120 -4 H110 V20 H-120 Z" fill="#2f9a5a" opacity=".5" />
+        <path d="M-120 -4 H110 V20 H-120 Z" fill="#5cbf82" opacity=".5" />
         <path d="M-80 -44 C-60 -66 -30 -74 0 -76" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".4" />
       </g>
       <path d="M-116 6 H106 C106 18 -116 18 -116 6 Z" fill="#ffe39a" {...o} />
@@ -269,7 +268,7 @@ export function TurtleBus() {
 }
 
 /** Axolotl facing right: frilly gills, big smile, little legs, long finned tail. ~110 wide. */
-export function Axolotl({ color = '#ffb3d1', gill = '#ff6fae' }: { color?: string; gill?: string }) {
+export function Axolotl({ color = '#ffb3d1', gill = '#ff9ccb' }: { color?: string; gill?: string }) {
   const id = uidOf();
   const body = 'M30 -6 C10 -20 -30 -18 -50 -8 C-62 -2 -64 8 -52 10 C-30 14 10 18 30 10 Z';
   const head = 'M60 -2 C60 -26 18 -30 14 -10 C10 10 30 22 46 18 C58 14 60 8 60 -2 Z';
@@ -387,7 +386,7 @@ export function SeaTurtle() {
       <path d="M36 -8 C42 -22 64 -22 68 -10 C72 2 60 8 50 6 C42 4 36 0 36 -8 Z" fill="#8fdc8a" {...o} />
       <circle cx="58" cy="-11" r="4.6" fill="#1d0e26" /><circle cx="59.6" cy="-12.6" r="1.6" fill="#fff" />
       <path d="M62 0 q4 1 6 -3" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
-      <path d={shell} fill="#4fbf7a" {...o} />
+      <path d={shell} fill="#7fd6a0" {...o} />
       <g clipPath={`url(#st${id})`}>
         <path d="M-24 -22 L-6 -30 L14 -30 L30 -20 L24 -2 L4 2 L-14 2 L-30 -6 Z" fill="#6fd08f" {...thin} />
         <path d="M-6 -30 L-14 2 M14 -30 L4 2" stroke={OUT} strokeOpacity=".45" strokeWidth="1.8" />

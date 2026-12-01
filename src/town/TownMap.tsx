@@ -22,11 +22,11 @@ const W = MAP_W, H = 900;
 function Skyline() {
   const towers = Array.from({ length: Math.ceil(W / 120) }, (_, i) => ({ x: i * 120 + ((i * 37) % 50), h: 120 + ((i * 53) % 140), dome: i % 3 === 0 }));
   return (
-    <g opacity=".35">
+    <g opacity=".28">
       {towers.map((t, i) => (
         <g key={i}>
-          <rect x={t.x} y={560 - t.h} width="70" height={t.h + 140} rx="18" fill="#2f86b8" />
-          {t.dome && <circle cx={t.x + 35} cy={560 - t.h} r="40" fill="#2f86b8" />}
+          <rect x={t.x} y={560 - t.h} width="70" height={t.h + 140} rx="18" fill="#7aaee0" />
+          {t.dome && <circle cx={t.x + 35} cy={560 - t.h} r="40" fill="#7aaee0" />}
           {[0, 1, 2].map((r) => <rect key={r} x={t.x + 18} y={590 - t.h + r * 40} width="12" height="18" rx="5" fill="#bfefff" opacity=".6" />)}
         </g>
       ))}
@@ -55,7 +55,7 @@ function BrainCoral({ x, c }: { x: number; c: string }) {
 function Chest({ x }: { x: number }) {
   return (
     <g>
-      <rect x={x} y={GROUND + 60} width="70" height="40" rx="6" fill="#c98b4a" {...ol} />
+      <rect x={x} y={GROUND + 60} width="70" height="40" rx="6" fill="#d9a878" {...ol} />
       <path d={`M${x} ${GROUND + 62} C${x} ${GROUND + 36} ${x + 70} ${GROUND + 36} ${x + 70} ${GROUND + 62} Z`} fill="#d9a066" {...ol} />
       <rect x={x + 30} y={GROUND + 58} width="10" height="14" fill="#ffd84d" {...olThin} />
       <circle className="lampGlow" cx={x + 35} cy={GROUND + 44} r="16" fill="#fff6a8" opacity=".4" />
@@ -68,14 +68,14 @@ function MapBack() {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="sceneSvg" aria-hidden="true">
       <defs>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fe3f5" /><stop offset=".55" stopColor="#4fbfe3" /><stop offset="1" stopColor="#2f9fd0" /></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfeeff" /><stop offset=".55" stopColor="#a9dcf6" /><stop offset="1" stopColor="#b5c9f5" /></linearGradient>
         <pattern id="sand" width="60" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.5" fill="#f2cf9a" /><circle cx="40" cy="28" r="2" fill="#f2cf9a" /><circle cx="52" cy="8" r="1.6" fill="#e8bd84" /></pattern>
       </defs>
       <rect width={W} height={H} fill="url(#sea)" />
       {Array.from({ length: Math.ceil(W / 550) }, (_, i) => <path key={i} className="ray" style={{ animationDelay: `${i * 0.8}s` }} d={`M${200 + i * 550} 0 L${320 + i * 550} 0 L${500 + i * 550} 700 L${360 + i * 550} 700 Z`} fill="#fff" opacity=".12" />)}
       <Skyline />
-      <path d={`M0 560 ${Array.from({ length: Math.ceil(W / 200) + 1 }, (_, i) => `Q${i * 200 + 100} ${520 + (i % 3) * 20} ${i * 200 + 200} ${560 + (i % 2) * 14}`).join(' ')} V720 H0 Z`} fill="#3fa7cf" opacity=".5" />
-      <rect y="700" width={W} height="200" fill="#ffe6b3" />
+      <path d={`M0 560 ${Array.from({ length: Math.ceil(W / 200) + 1 }, (_, i) => `Q${i * 200 + 100} ${520 + (i % 3) * 20} ${i * 200 + 200} ${560 + (i % 2) * 14}`).join(' ')} V720 H0 Z`} fill="#8cc8ec" opacity=".5" />
+      <rect y="700" width={W} height="200" fill="#fdebc9" />
       <rect y="700" width={W} height="200" fill="url(#sand)" />
       <path d={`M0 700 ${Array.from({ length: Math.ceil(W / 400) }, (_, i) => `C${i * 400 + 130} 686 ${i * 400 + 270} 714 ${i * 400 + 400} 700`).join(' ')}`} fill="none" stroke={OUT} strokeWidth="3" />
       {/* the road */}
@@ -85,8 +85,8 @@ function MapBack() {
       {/* between buildings: kelp, coral, lamps */}
       {gaps.map((gx, i) => (
         <g key={gx}>
-          <Kelp x={gx - 22} y={712} h={150 + (i % 3) * 40} color={i % 2 ? '#5cc98a' : '#3fb57a'} delay={i * 0.4} />
-          <Kelp x={gx + 6} y={712} h={110 + (i % 2) * 50} color="#4fbf7a" delay={i * 0.4 + 0.6} />
+          <Kelp x={gx - 22} y={712} h={150 + (i % 3) * 40} color={i % 2 ? '#5cc98a' : '#6ccc96'} delay={i * 0.4} />
+          <Kelp x={gx + 6} y={712} h={110 + (i % 2) * 50} color="#7fd6a0" delay={i * 0.4 + 0.6} />
           {i % 2 ? <Coral x={gx + 30} y={GROUND} c="#ff8fab" s={0.8} /> : <BrainCoral x={gx + 26} c="#ffb86b" />}
         </g>
       ))}
@@ -95,7 +95,7 @@ function MapBack() {
         <g key={i}>
           <Starfish x={90 + i * 260} y={862 + (i % 2) * 14} c={['#ff9f6b', '#ff8fc0', '#ffd84d'][i % 3]} s={12} />
           <path d={`M${190 + i * 260} 880 c-12 -18 24 -18 12 0 z`} fill="#fff4f8" {...olThin} />
-          {i % 3 === 1 && <Coral x={150 + i * 260} y={900} c={['#b48cff', '#ff8fab'][i % 2]} s={0.7} />}
+          {i % 3 === 1 && <Coral x={150 + i * 260} y={900} c={['#c9b2ff', '#ff8fab'][i % 2]} s={0.7} />}
         </g>
       ))}
       <Chest x={W - 300} />
@@ -184,7 +184,7 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
   }
 
   return (
-    <div className="townRoot" style={{ background: '#4fbfe3' }}>
+    <div className="townRoot" style={{ background: '#9fd8f2' }}>
       <div className="scroller" ref={(el) => { if (el && !el.dataset.init) { el.dataset.init = '1'; el.scrollLeft = 200 * k; } }}>
         <div style={{ width: W * k, height: H * k, position: 'relative' }}>
           <div className="tstage" style={{ width: W, height: H, transform: `scale(${k})` }}>
