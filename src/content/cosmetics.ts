@@ -33,7 +33,7 @@ export const CATEGORIES = {
   ] },
   brows: { label: 'Eyebrows', icon: '〰️', type: 'style', preview: 'face', options: [s('soft', 'Soft'), s('thick', 'Thick'), s('arched', 'Arched'), s('straight', 'Straight'), s('none', 'None')] },
   cheeks: { label: 'Cheeks', icon: '😊', type: 'style', preview: 'face', options: [s('blush', 'Blush'), s('rosy', 'Rosy'), s('freckles', 'Freckles'), s('hearts', 'Hearts', 15), s('stars', 'Stars', 15), s('none', 'None')] },
-  mouth: { label: 'Lips', icon: '👄', type: 'style', preview: 'face', pair: 'lipColor', options: [s('smile', 'Smile'), s('grin', 'Big Grin'), s('cute', 'Cute'), s('cat', 'Kitty'), s('o', 'Ooh!'), s('tongue', 'Silly')] },
+  mouth: { label: 'Lips', icon: '👄', type: 'style', preview: 'face', pair: 'lipColor', options: [s('smile', 'Smile'), s('grin', 'Big Grin'), s('cute', 'Open Smile'), s('cat', 'Kitty'), s('o', 'Ooh!'), s('tongue', 'Silly')] },
   lipColor: { label: 'Lipstick', icon: '💄', type: 'color', paired: true, options: [
     c('natural', '#D0587A'), c('pink', '#FF6FAE'), c('coral', '#FF7F50'), c('red', '#E8334F', 'red', 10), c('berry', '#A3245B', 'berry', 10), c('purple', '#9B59D0', 'purple', 10),
   ] },

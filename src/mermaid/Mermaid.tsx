@@ -36,9 +36,9 @@ type Props = {
 
 /** Body sizes: the head and the body scale separately around the neck (100,150). */
 const SIZE: Record<string, { head: string; body: string }> = {
-  kid: { head: '', body: '' },
-  baby: { head: 'translate(100 150) scale(1.12) translate(-100 -150)', body: 'translate(100 150) scale(0.66) translate(-100 -150)' },
-  grownup: { head: 'translate(100 150) scale(0.84) translate(-100 -150)', body: 'translate(100 150) scale(1 1.24) translate(-100 -150)' },
+  kid: { head: 'translate(100 150) scale(1.14) translate(-100 -150)', body: 'translate(100 150) scale(0.8) translate(-100 -150)' },
+  baby: { head: 'translate(100 150) scale(1.2) translate(-100 -150)', body: 'translate(100 150) scale(0.56) translate(-100 -150)' },
+  grownup: { head: 'translate(100 150) scale(1) translate(-100 -150)', body: 'translate(100 150) scale(0.96 1.12) translate(-100 -150)' },
 };
 
 /** Where each outfit piece sits on her (centre x, centre y, size) in the 200×330 drawing. */

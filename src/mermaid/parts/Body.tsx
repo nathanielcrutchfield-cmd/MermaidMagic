@@ -37,9 +37,7 @@ export function ShellTop({ fill }: { fill: string }) {
 export function Head({ skin }: { skin: string }) {
   return (
     <>
-      <ellipse cx="40" cy="108" rx="9" ry="12" fill={skin} {...ol} />
-      <ellipse cx="160" cy="108" rx="9" ry="12" fill={skin} {...ol} />
-      <path d="M100 40 C139 40 163 64 163 99 C163 131 137 152 100 152 C63 152 37 131 37 99 C37 64 61 40 100 40 Z" fill={skin} {...ol} />
+      <path d="M100 40 C141 40 166 64 166 100 C166 133 139 153 100 153 C61 153 34 133 34 100 C34 64 59 40 100 40 Z" fill={skin} {...ol} />
       <ellipse cx="100" cy="84" rx="50" ry="10" {...SHADE} opacity={0.07} />
       <path d="M86 150 Q100 158 114 150" fill="none" stroke="#2a0f3a" strokeOpacity=".12" strokeWidth="6" />
     </>

@@ -26,3 +26,14 @@ Not committed (public repo, someone else's art). What we took from them:
 - Rooms: crowded with things to pick up; counters with machines; characters behind counters who idle and talk;
   everything gently moving (lamps, steam, fish in windows).
 Our version: an underwater town with our own buildings and characters (Ollie the Octopus, Coach Shelly).
+
+## New chibi style (Nate, Dec 2026) — style-town.png, style-lagoon-night.png, style-dressup.png, style-salon.png
+Applies everywhere. Key traits:
+- Head about half the figure; tiny body with hands held together; no ears showing.
+- Glossy "candy" hair with big white highlight shapes; soft scalloped fringe; long hair wide and wavy.
+- Big sparkly eyes (star + round highlights), soft round blush, tiny pink smile.
+- Tail: rounded two-lobe "bubble" fin with gloss.
+- Thinner, softer plum outlines; pastel palette (pink, lilac, mint, sky, butter yellow).
+- Sea creatures and objects have kawaii faces (happy closed eyes, little smiles, blush).
+- UI: puffy pastel panels, shell-topped title banners, sparkles.
+Stage 1 (done): the mermaid, twin, family, mermaid friends.

@@ -32,7 +32,8 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
     <>
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" stroke={OUT} strokeWidth="2" />
       <circle cx={cx} cy={cy + 2} r={ir} fill={color} />
-      <ellipse cx={cx} cy={cy + 7} rx={ir * 0.75} ry={ir * 0.45} fill="#fff" opacity=".28" />
+      <ellipse cx={cx} cy={cy + 7} rx={ir * 0.8} ry={ir * 0.5} fill="#fff" opacity=".35" />
+      <path d={`M${cx - ir} ${cy + 1} A${ir} ${ir} 0 0 1 ${cx + ir} ${cy + 1}`} fill="#1d0e26" opacity=".18" />
       {style === 6 && !twin
         ? <path d={star(cx, cy + 2, ir * 0.62, ir * 0.27)} fill="#1d0e26" />
         : <circle cx={cx} cy={cy + 2} r={ir * 0.45} fill="#1d0e26" />}
@@ -43,8 +44,8 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
         </>
       ) : (
         <>
-          <circle cx={cx + 4.5} cy={cy - 3} r={big ? 5 : 4.2} fill="#fff" />
-          <circle cx={cx - 4.5} cy={cy + 7} r={big ? 2.4 : 2} fill="#fff" />
+          <circle cx={cx + 4.5} cy={cy - 3} r={big ? 5 : 4.6} fill="#fff" />
+          <path d={star(cx - 4.5, cy + 6.5, 2.8, 1.1)} fill="#fff" />
           {big && <circle cx={cx + 7} cy={cy + 4} r="1.4" fill="#fff" />}
         </>
       )}
@@ -100,7 +101,7 @@ function Cheeks({ kind, twin }: { kind: string; twin: boolean }) {
     );
     case 'hearts': return <>{pts.map(([x, y]) => <Heart key={x} x={x} y={y} r={6} />)}</>;
     case 'stars': return <>{pts.map(([x, y]) => <path key={x} d={star(x, y, 7, 3)} fill="#ffd84d" stroke={OUT} strokeWidth="1" />)}</>;
-    default: return <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="10" ry="6" fill="#ff7f9f" opacity=".45" />)}</>;
+    default: return <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="13" ry="8" fill="#ff8fab" opacity=".42" />)}</>;
   }
 }
 
@@ -115,7 +116,12 @@ function Mouth({ kind, lip, sleeping }: { kind: string; lip: string; sleeping: b
         <path d="M88 129 Q100 133 112 129 L111 133 Q100 136 89 133 Z" fill="#fff" />
       </>
     );
-    case 'cute': return <path d="M93 131 Q100 138 107 131" fill="none" stroke={lip} strokeWidth="3.2" strokeLinecap="round" />;
+    case 'cute': return (
+      <>
+        <path d="M91 129 Q100 142 109 129 Q100 133 91 129 Z" fill="#8a2a4c" stroke={lip} strokeWidth="2.2" strokeLinejoin="round" />
+        <ellipse cx="100" cy="136" rx="4" ry="2" fill="#ff8fab" />
+      </>
+    );
     case 'cat': return <path d="M90 130 Q95 136 100 131 Q105 136 110 130" fill="none" stroke={lip} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />;
     case 'o': return <ellipse cx="100" cy="133" rx="5" ry="6" fill={mouthFill} stroke={lip} strokeWidth="2.6" />;
     case 'tongue': return (
@@ -124,12 +130,7 @@ function Mouth({ kind, lip, sleeping }: { kind: string; lip: string; sleeping: b
         <path d="M100 134 C98 144 110 146 108 134 Z" fill="#ff8fab" stroke={OUT} strokeWidth="1.6" />
       </>
     );
-    default: return (
-      <>
-        <path d="M88 129 Q100 146 112 129 Q100 133 88 129 Z" fill={mouthFill} stroke={lip} strokeWidth="2.4" strokeLinejoin="round" />
-        <ellipse cx="100" cy="138" rx="5.5" ry="2.6" fill="#ff8fab" />
-      </>
-    );
+    default: return <path d="M93 130 Q100 137 107 130" fill="none" stroke={lip} strokeWidth="3" strokeLinecap="round" />;
   }
 }
 
