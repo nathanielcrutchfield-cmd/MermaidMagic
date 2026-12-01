@@ -58,7 +58,7 @@ export function CafeB({ x }: { x: number }) {
       <path d={`M${cx - 30} 254 C${cx - 30} 246 ${cx - 18} 246 ${cx - 18} 254`} stroke="#ff9ccb" strokeWidth="5" fill="none" />
       {/* upstairs */}
       {[x + 84, x + 196].map((wx) => <Win key={wx} x={wx} y={378} w={60} h={50} curtain="#ff8fc0" flowers />)}
-      <Sign cx={cx} y={462} text="Bubble Café" color="#ff8fab" ink="#fff" size={26} />
+      <Sign cx={cx} y={462} text="Ocean Café" color="#ff8fab" ink="#fff" size={26} />
       <Awning x={x + 34} y={520} w={272} c1="#ff9ccb" c2="#fff" n={8} />
       {/* cake window */}
       <Win x={x + 44} y={590} w={150} h={110} glass="#e8fbff" bars={false}>

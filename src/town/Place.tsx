@@ -317,6 +317,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
       <div className="scroller">
         <div style={{ width: W * k, height: H * k, position: 'relative' }}>
           <div className="tstage" ref={stageRef} style={{ width: W, height: H, transform: `scale(${k})` }}>
+            {art.photo && <img className="roomPhoto" src={`${import.meta.env.BASE_URL}scenes/${art.photo}`} alt="" draggable={false} />}
             <div className="layer"><art.Back /></div>
             <button className="npcBtn" style={{ left: place.npc.x, top: place.npc.y, width: place.npc.w, height: place.npc.h }} onClick={() => talk(true)} aria-label={place.npc.name}>
               <art.Npc talking={talking} />
@@ -372,7 +373,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
               </div>
             )}
             {pit && <button className="hit" style={{ left: pit.x, top: pit.y + 220, width: pit.w, height: pit.h - 220, zIndex: 5001 }} onClick={() => { setSplash((n) => n + 1); chime(2); say('Splash!'); }} aria-label="Ball pit" />}
-            {cooking.some((id) => scene.items.find((i) => i.id === id)?.station === 'oven') && <div className="ovenGlow" />}
+            {cooking.some((id) => scene.items.find((i) => i.id === id)?.station === 'oven') && <div className="ovenGlow" style={art.ovenGlow ? { left: art.ovenGlow.x, top: art.ovenGlow.y, width: art.ovenGlow.w, height: art.ovenGlow.h } : undefined} />}
             <div className="roomShade" />
             <SceneBubbles w={W} h={H} />
 

@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react';
-import { CafeBack, CafeFront } from './cafe';
-import { PlayBack, PlayOver } from './playplace';
-import { DinerBack, DinerFront } from './diner';
-import { SalonBack, MIRROR } from './salon';
-import { BoutiqueBack, BOUTIQUE_MIRROR } from './boutique';
+import { CafePhotoBack, CafePhotoFront } from './cafePhoto';
+import { PlayPhotoBack, PlayPhotoOver } from './playPhoto';
+import { DinerPhotoBack, DinerPhotoFront } from './dinerPhoto';
+import { SalonPhotoBack, SALON_MIRROR } from './salonPhoto';
+import { BoutiquePhotoBack, BOUTIQUE_PHOTO_MIRROR } from './boutiquePhoto';
 import { Crab, Jellyfish, Octopus, Seahorse, Turtle } from '../npcs';
 
 /** Drawing layers for each place: Back (walls), Npc, Front (counters), [things you move], Over. */
@@ -11,12 +11,16 @@ export type SceneArt = {
   Back: ComponentType; Front?: ComponentType; Over?: ComponentType; Npc: ComponentType<{ talking: boolean }>; bg: string;
   /** A mirror that shows the mermaid's reflection. */
   mirror?: { x: number; y: number; w: number; h: number };
+  /** Nate's painted background (file in public/scenes/). */
+  photo?: string;
+  /** Where the oven window glows while baking. */
+  ovenGlow?: { x: number; y: number; w: number; h: number };
 };
 
 export const SCENE_ART: Record<string, SceneArt> = {
-  cafe: { Back: CafeBack, Front: CafeFront, Npc: Octopus, bg: '#bfeaf3' },
-  playplace: { Back: PlayBack, Over: PlayOver, Npc: Turtle, bg: '#e6d8ff' },
-  diner: { Back: DinerBack, Front: DinerFront, Npc: Crab, bg: '#fff4d6' },
-  salon: { Back: SalonBack, Npc: Seahorse, bg: '#f1e4ff', mirror: MIRROR },
-  boutique: { Back: BoutiqueBack, Npc: Jellyfish, bg: '#d6fff4', mirror: BOUTIQUE_MIRROR },
+  cafe: { Back: CafePhotoBack, Front: CafePhotoFront, Npc: Octopus, bg: '#e9dcff', photo: 'cafe.webp', ovenGlow: { x: 1110, y: 444, w: 120, h: 88 } },
+  playplace: { Back: PlayPhotoBack, Over: PlayPhotoOver, Npc: Turtle, bg: '#e9dcff', photo: 'playplace.webp' },
+  diner: { Back: DinerPhotoBack, Front: DinerPhotoFront, Npc: Crab, bg: '#e9dcff', photo: 'diner.webp' },
+  salon: { Back: SalonPhotoBack, Npc: Seahorse, bg: '#e9dcff', mirror: SALON_MIRROR, photo: 'salon.webp' },
+  boutique: { Back: BoutiquePhotoBack, Npc: Jellyfish, bg: '#e9dcff', mirror: BOUTIQUE_PHOTO_MIRROR, photo: 'boutique.webp' },
 };

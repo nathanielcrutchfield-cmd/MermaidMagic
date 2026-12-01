@@ -10,7 +10,9 @@ export const WEARABLES: Record<string, WearSlot> = {
   'necklace-pearls': 'necklace', 'necklace-shell': 'necklace', 'necklace-heart': 'necklace',
 };
 
-const TOP = 215, MID = 395, LOW = 575;
+// Positions match the painted room (public/scenes/boutique.webp): three cabinets and two wall shelves.
+const C1 = 324, C2 = 428, C3 = 526; // middle cabinet shelves
+const L1 = 292, L2 = 399;           // left cabinet shelves
 
 export const BOUTIQUE: PlaceDef = {
   id: 'boutique',
@@ -18,7 +20,7 @@ export const BOUTIQUE: PlaceDef = {
   welcome: 'Welcome to the Shell Boutique!',
   npc: {
     name: 'Jade the Jellyfish',
-    x: 1180, y: 330, w: 170, h: 260,
+    x: 1085, y: 470, w: 170, h: 260,
     lines: [
       'Hi, darling! I am Jade! Try anything on!',
       'Drag tail bling onto your tail!',
@@ -29,21 +31,21 @@ export const BOUTIQUE: PlaceDef = {
     ],
   },
   toys: [
-    { id: 'register', x: 1395, y: 495, w: 80, h: 60, say: 'Ka-ching!', fx: 'sparkle' },
-    { id: 'chandelier', x: 740, y: 40, w: 120, h: 100, say: 'Sparkle sparkle!', fx: 'sparkle' },
-    { id: 'flowers', x: 1485, y: 480, w: 90, h: 70, say: 'Smell the flowers!', fx: 'hearts' },
-    { id: 'sketches', x: 610, y: 185, w: 360, h: 135, say: 'Pretty dress designs!', fx: 'hearts' },
-    { id: 'hatboxes', x: 1245, y: 595, w: 120, h: 160, say: 'Surprise hat boxes!', fx: 'sparkle' },
-    { id: 'bags', x: 1390, y: 695, w: 110, h: 80, say: 'Shopping bags!', fx: 'notes' },
-{ id: 'speaker', x: 1440, y: 120, w: 130, h: 170, say: 'Dance party!', fx: 'notes' }],
+    { id: 'sign', x: 550, y: 40, w: 500, h: 120, say: 'Boutique! So many pretty things!', fx: 'hearts' },
+    { id: 'hatboxes', x: 345, y: 180, w: 200, h: 90, say: 'Surprise hat boxes!', fx: 'sparkle' },
+    { id: 'bags', x: 1055, y: 300, w: 205, h: 92, say: 'Shopping bags!', fx: 'notes' },
+    { id: 'lights', x: 0, y: 30, w: 1600, h: 90, say: 'Twinkle twinkle!', fx: 'sparkle' },
+  ],
   rules: {
     surfaces: [
-      { x1: 40, x2: 560, y: TOP }, { x1: 40, x2: 560, y: MID }, { x1: 40, x2: 560, y: LOW },
-      { x1: 600, x2: 1000, y: 395 },
-      { x1: 0, x2: 1600, y: 800 },
+      { x1: 605, x2: 995, y: C1 }, { x1: 605, x2: 995, y: C2 }, { x1: 605, x2: 995, y: C3 },
+      { x1: 60, x2: 290, y: L1 }, { x1: 60, x2: 290, y: L2 }, { x1: 60, x2: 290, y: 504 },
+      { x1: 1310, x2: 1540, y: 292 }, { x1: 1310, x2: 1540, y: 399 }, { x1: 1310, x2: 1540, y: 504 },
+      { x1: 340, x2: 550, y: 224 }, { x1: 340, x2: 550, y: 348 }, { x1: 1050, x2: 1265, y: 224 }, { x1: 1050, x2: 1265, y: 348 },
+      { x1: 0, x2: 1600, y: 860 },
     ],
-    swimMaxY: 600,
-    floorY: 870,
+    swimMaxY: 640,
+    floorY: 890,
     stations: [],
     dispensers: [],
     zones: [],
@@ -51,12 +53,14 @@ export const BOUTIQUE: PlaceDef = {
     eat: {},
     wearables: WEARABLES,
     start: {
-      mermaid: { x: 860, y: 600 },
+      mermaid: { x: 800, y: 640 },
       items: [
-        ...['hat-sun', 'hat-beanie', 'hat-cap', 'hat-party'].map((k, i) => ({ kind: k, x: 95 + i * 128, y: TOP, tool: true })),
-        ...['glasses-heart', 'glasses-star', 'glasses-round'].map((k, i) => ({ kind: k, x: 110 + i * 160, y: MID, tool: true })),
-        ...['necklace-pearls', 'necklace-shell', 'necklace-heart'].map((k, i) => ({ kind: k, x: 110 + i * 160, y: LOW, tool: true })),
-        ...['fins-sneakers', 'fins-sparkle', 'fins-boots', 'fins-flower'].map((k, i) => ({ kind: k, x: 650 + i * 100, y: 395, tool: true })),
+        ...['hat-sun', 'hat-beanie', 'hat-cap', 'hat-party'].map((k, i) => ({ kind: k, x: 655 + i * 97, y: C1, tool: true })),
+        ...['fins-sneakers', 'fins-sparkle', 'fins-boots', 'fins-flower'].map((k, i) => ({ kind: k, x: 655 + i * 97, y: C2, tool: true })),
+        ...['necklace-pearls', 'necklace-shell', 'necklace-heart'].map((k, i) => ({ kind: k, x: 700 + i * 100, y: C3, tool: true })),
+        { kind: 'glasses-heart', x: 118, y: L1, tool: true },
+        { kind: 'glasses-star', x: 232, y: L1, tool: true },
+        { kind: 'glasses-round', x: 175, y: L2, tool: true },
       ],
     },
   },

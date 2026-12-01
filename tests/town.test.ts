@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as T from '../src/lib/town';
 import { CAFE } from '../src/content/places/cafe';
 import { PLAYPLACE } from '../src/content/places/playplace';
+import { DINER } from '../src/content/places/diner';
 
 const R = CAFE.rules;
 const station = (k: string) => R.stations.find((s) => s.kind === k)!;
@@ -79,9 +80,10 @@ describe('café', () => {
     expect(s.items.filter((i) => i.kind === 'cup').length).toBe(disp('cup').max ?? 6);
   });
 
-  it('mermaid sits when dropped on a chair', () => {
-    const seat = R.zones.find((z) => z.kind === 'seat')!;
-    const r = T.dropMermaid(T.initialScene(R), R, { x: seat.x + 10, y: seat.y + 10 });
+  it('mermaid sits when dropped on a seat (diner booth)', () => {
+    const D = DINER.rules;
+    const seat = D.zones.find((z) => z.kind === 'seat')!;
+    const r = T.dropMermaid(T.initialScene(D), D, { x: seat.x + 10, y: seat.y + 10 });
     expect(r.state.mermaid).toMatchObject({ ...seat.snap, zone: seat.id });
   });
 });
@@ -89,21 +91,21 @@ describe('café', () => {
 describe('underwater: floating and sinking', () => {
   it('things let go in open water sink to the floor', () => {
     const s = T.spawn(T.initialScene(R), R, disp('cup').id);
-    const r = T.dropItem(s, R, newest(s).id, { x: 1000, y: 300 });
-    expect(r.state.items.find((i) => i.id === newest(s).id)).toMatchObject({ x: 1000, y: 800 });
+    const r = T.dropItem(s, R, newest(s).id, { x: 100, y: 600 });
+    expect(r.state.items.find((i) => i.id === newest(s).id)).toMatchObject({ x: 100, y: 845 });
   });
   it('things let go above the counter land on the counter', () => {
     const s = T.spawn(T.initialScene(R), R, disp('cup').id);
     const r = T.dropItem(s, R, newest(s).id, { x: 500, y: 250 });
-    expect(r.state.items.find((i) => i.id === newest(s).id)?.y).toBe(418);
+    expect(r.state.items.find((i) => i.id === newest(s).id)?.y).toBe(520);
   });
   it('the mermaid floats back up if let go near the floor', () => {
     const r = T.dropMermaid(T.initialScene(R), R, { x: 900, y: 860 });
     expect(r.state.mermaid.y).toBe(R.swimMaxY);
   });
   it('she hovers above a chair, not on it', () => {
-    const seat = R.zones.find((z) => z.kind === 'seat')!;
-    expect(seat.snap!.y).toBeLessThanOrEqual(R.swimMaxY);
+    const seat = DINER.rules.zones.find((z) => z.kind === 'seat')!;
+    expect(seat.snap!.y).toBeLessThanOrEqual(DINER.rules.swimMaxY);
   });
 });
 

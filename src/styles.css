@@ -475,3 +475,7 @@ body.night .speech,body.night .nameplate{background:rgba(255,255,255,.92)}
 .ticket.done{animation:ticketDone 1.8s ease-in forwards}
 @keyframes ticketDone{0%{transform:translate(-50%,-100%)}70%{transform:translate(-50%,-100%) scale(1.06)}100%{transform:translate(-50%,-130%) scale(.6);opacity:0}}
 .tkStamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font-size:40px;font-weight:800;color:#2fbf71;border:5px solid #2fbf71;border-radius:14px;padding:0 14px;background:rgba(255,255,255,.85);animation:pop .3s}
+.roomPhoto{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.streetPhoto{background-repeat:repeat-x;background-size:1600px 900px;background-position:0 0}
+.titlePhoto{background-size:cover;background-position:center 30%;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}
+.titlePhoto .playBtn{width:120px;height:120px}

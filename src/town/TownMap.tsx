@@ -18,22 +18,6 @@ const W = MAP_W, H = 900;
 
 
 
-/** Far-away reef city, drawn faint so the buildings stand out. */
-function Skyline() {
-  const towers = Array.from({ length: Math.ceil(W / 120) }, (_, i) => ({ x: i * 120 + ((i * 37) % 50), h: 120 + ((i * 53) % 140), dome: i % 3 === 0 }));
-  return (
-    <g opacity=".28">
-      {towers.map((t, i) => (
-        <g key={i}>
-          <rect x={t.x} y={560 - t.h} width="70" height={t.h + 140} rx="18" fill="#7aaee0" />
-          {t.dome && <circle cx={t.x + 35} cy={560 - t.h} r="40" fill="#7aaee0" />}
-          {[0, 1, 2].map((r) => <rect key={r} x={t.x + 18} y={590 - t.h + r * 40} width="12" height="18" rx="5" fill="#bfefff" opacity=".6" />)}
-        </g>
-      ))}
-    </g>
-  );
-}
-
 function Coral({ x, y, c, s = 1 }: { x: number; y: number; c: string; s?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -71,13 +55,6 @@ function MapBack() {
         <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfeeff" /><stop offset=".55" stopColor="#a9dcf6" /><stop offset="1" stopColor="#b5c9f5" /></linearGradient>
         <pattern id="sand" width="60" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.5" fill="#f2cf9a" /><circle cx="40" cy="28" r="2" fill="#f2cf9a" /><circle cx="52" cy="8" r="1.6" fill="#e8bd84" /></pattern>
       </defs>
-      <rect width={W} height={H} fill="url(#sea)" />
-      {Array.from({ length: Math.ceil(W / 550) }, (_, i) => <path key={i} className="ray" style={{ animationDelay: `${i * 0.8}s` }} d={`M${200 + i * 550} 0 L${320 + i * 550} 0 L${500 + i * 550} 700 L${360 + i * 550} 700 Z`} fill="#fff" opacity=".12" />)}
-      <Skyline />
-      <path d={`M0 560 ${Array.from({ length: Math.ceil(W / 200) + 1 }, (_, i) => `Q${i * 200 + 100} ${520 + (i % 3) * 20} ${i * 200 + 200} ${560 + (i % 2) * 14}`).join(' ')} V720 H0 Z`} fill="#8cc8ec" opacity=".5" />
-      <rect y="700" width={W} height="200" fill="#fdebc9" />
-      <rect y="700" width={W} height="200" fill="url(#sand)" />
-      <path d={`M0 700 ${Array.from({ length: Math.ceil(W / 400) }, (_, i) => `C${i * 400 + 130} 686 ${i * 400 + 270} 714 ${i * 400 + 400} 700`).join(' ')}`} fill="none" stroke={OUT} strokeWidth="3" />
       {/* the road */}
       <rect y="772" width={W} height="62" fill="#e9d2b0" />
       {Array.from({ length: Math.ceil(W / 46) }, (_, i) => <ellipse key={i} cx={i * 46 + 23} cy={803 + (i % 2) * 6} rx="18" ry="9" fill="#d9bd94" stroke={OUT} strokeOpacity=".2" strokeWidth="2" />)}
@@ -188,6 +165,7 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
       <div className="scroller" ref={(el) => { if (el && !el.dataset.init) { el.dataset.init = '1'; el.scrollLeft = 200 * k; } }}>
         <div style={{ width: W * k, height: H * k, position: 'relative' }}>
           <div className="tstage" style={{ width: W, height: H, transform: `scale(${k})` }}>
+            <div className="layer streetPhoto" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}scenes/street.webp)` }} />
             <div className="layer"><MapBack /></div>
             <div className="layer"><MapLife /></div>
             {MAP_PLACES.map((p) => (

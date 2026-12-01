@@ -2,8 +2,9 @@
 import type { PlaceDef } from './types';
 import type { Mix } from '../../lib/town';
 
-const COUNTER_Y = 418; // centre of an item standing on the counter
-const SHELF_Y = 122;   // pantry shelf (top left)
+const COUNTER_Y = 520; // centre of an item standing on the counter
+const SHELF_Y = 214;   // top shelves (left and right)
+const SHELF2_Y = 336;  // second shelves
 
 
 /** Bowl recipes: put these in a bowl, stir (or bake). The biggest match wins; anything else is a surprise. */
@@ -24,11 +25,11 @@ export const BAKING_MIXES: Mix[] = [
 export const CAFE: PlaceDef = {
   id: 'cafe',
   smoothies: [['strawberry', 'milk', 'ice'], ['banana', 'blueberry', 'milk'], ['orange', 'banana', 'ice'], ['strawberry', 'banana', 'ice']],
-  name: 'Bubble Café',
-  welcome: 'Welcome to the Bubble Café!',
+  name: 'Ocean Café',
+  welcome: 'Welcome to the Ocean Café!',
   npc: {
     name: 'Ollie the Octopus',
-    x: 395, y: 205, w: 170, h: 250,
+    x: 725, y: 335, w: 170, h: 250,
     lines: [
       'Hi! I can bake with eight arms at once!',
       'Put flour, eggs and milk in a bowl, then into the oven for a cake!',
@@ -41,43 +42,44 @@ export const CAFE: PlaceDef = {
     ],
   },
   toys: [
-    { id: 'clock', x: 950, y: 205, w: 90, h: 90, say: 'Tick tock! It is snack time!', fx: 'notes' },
-    { id: 'porthole', x: 640, y: 80, w: 240, h: 230, say: 'Hello, little fishies!', fx: 'bubbles' },
-    { id: 'plant', x: 1470, y: 20, w: 110, h: 200, say: 'What a pretty plant!', fx: 'sparkle' },
-    { id: 'menu', x: 1100, y: 60, w: 330, h: 200, say: 'Coffee, cakes, cookies and smoothies!', fx: 'notes' },
-    { id: 'mugs', x: 700, y: 318, w: 170, h: 50, say: 'Clink clink! So many mugs!', fx: 'notes' },
-    { id: 'lights', x: 20, y: 30, w: 540, h: 50, say: 'Twinkle twinkle!', fx: 'sparkle' },
+    { id: 'sign', x: 520, y: 50, w: 560, h: 130, say: 'Ocean Café! Yummy treats!', fx: 'sparkle' },
+    { id: 'menu', x: 490, y: 240, w: 620, h: 210, say: 'Coffee, cakes, cookies and smoothies!', fx: 'notes' },
+    { id: 'lightsL', x: 20, y: 30, w: 480, h: 90, say: 'Twinkle twinkle!', fx: 'sparkle' },
+    { id: 'lightsR', x: 1110, y: 30, w: 470, h: 90, say: 'Twinkle twinkle!', fx: 'sparkle' },
+    { id: 'coral', x: 1400, y: 610, w: 200, h: 120, say: 'Pretty coral!', fx: 'bubbles' },
   ],
   rules: {
+    // Positions match the painted room (public/scenes/cafe.webp).
     surfaces: [
-      { x1: 40, x2: 630, y: SHELF_Y },
-      { x1: 1110, x2: 1560, y: 345 },
-      { x1: 40, x2: 810, y: COUNTER_Y },
-      { x1: 1250, x2: 1450, y: 712 },
-      { x1: 0, x2: 1600, y: 800 },
+      { x1: 30, x2: 370, y: SHELF_Y },
+      { x1: 30, x2: 355, y: SHELF2_Y },
+      { x1: 1230, x2: 1570, y: SHELF_Y },
+      { x1: 1245, x2: 1570, y: SHELF2_Y },
+      { x1: 330, x2: 1270, y: COUNTER_Y },
+      { x1: 0, x2: 1600, y: 845 },
     ],
-    swimMaxY: 600,
-    floorY: 870,
+    swimMaxY: 640,
+    floorY: 885,
     stations: [
-      { id: 'machine', kind: 'coffee', x: 70, y: 280, w: 200, h: 200, slot: { x: 170, y: COUNTER_Y } },
-      { id: 'oven', kind: 'oven', x: 860, y: 380, w: 220, h: 280, slot: { x: 970, y: 535 } },
-      { id: 'blender', kind: 'blender', x: 575, y: 250, w: 110, h: 230, slot: { x: 630, y: 380 },
-        multi: { max: 4, makes: 'smoothie', out: { x: 520, y: COUNTER_Y }, say: 'Whirrrr! A smoothie!' } },
+      { id: 'machine', kind: 'coffee', x: 350, y: 365, w: 175, h: 200, slot: { x: 437, y: COUNTER_Y } },
+      { id: 'oven', kind: 'oven', x: 1080, y: 390, w: 180, h: 175, slot: { x: 1170, y: 497 } },
+      { id: 'blender', kind: 'blender', x: 545, y: 370, w: 90, h: 195, slot: { x: 590, y: 480 },
+        multi: { max: 4, makes: 'smoothie', out: { x: 690, y: COUNTER_Y }, say: 'Whirrrr! A smoothie!' } },
     ],
     dispensers: [
-      { id: 'ice', spawns: 'ice', x: 190, y: 222, w: 80, h: 64, out: { x: 230, y: 800 }, max: 6, say: 'Ice cubes!' },
-      { id: 'cups', spawns: 'cup', x: 285, y: 300, w: 95, h: 180, out: { x: 330, y: 800 }, max: 6, say: 'A cup!' },
-      { id: 'bowls', spawns: 'bowl', x: 690, y: 360, w: 115, h: 120, out: { x: 745, y: 800 }, max: 4, say: 'A mixing bowl!' },
-      { id: 'eggs', spawns: 'egg', x: 540, y: 64, w: 90, h: 100, out: { x: 585, y: 800 }, max: 6, say: 'An egg!' },
-      { id: 'strawberries', spawns: 'strawberry', x: 1125, y: 270, w: 100, h: 110, out: { x: 1175, y: 800 }, max: 6, say: 'A strawberry!' },
-      { id: 'bananas', spawns: 'banana', x: 1235, y: 270, w: 100, h: 110, out: { x: 1285, y: 800 }, max: 6, say: 'A banana!' },
-      { id: 'blueberries', spawns: 'blueberry', x: 1345, y: 270, w: 100, h: 110, out: { x: 1395, y: 800 }, max: 6, say: 'Blueberries!' },
-      { id: 'oranges', spawns: 'orange', x: 1455, y: 270, w: 100, h: 110, out: { x: 1505, y: 800 }, max: 6, say: 'An orange!' },
-      { id: 'case', spawns: 'donut', x: 1120, y: 430, w: 440, h: 210, out: { x: 1350, y: 712 }, max: 4, say: 'A donut!' },
+      { id: 'eggs', spawns: 'egg', x: 205, y: 286, w: 110, h: 58, out: { x: 1010, y: COUNTER_Y }, max: 6, say: 'An egg!' },
+      ...(['strawberry', 'banana', 'blueberry', 'orange'] as const).map((f, i) => ({
+        id: `crate-${f}`, spawns: f, x: 1240 + i * 82, y: 150, w: 80, h: 110, out: { x: 1290 + i * 30, y: 845 }, max: 6,
+        say: { strawberry: 'A strawberry!', banana: 'A banana!', blueberry: 'Blueberries!', orange: 'An orange!' }[f],
+      })),
+      { id: 'cups', spawns: 'cup', x: 1250, y: 270, w: 70, h: 112, out: { x: 860, y: COUNTER_Y }, max: 6, say: 'A cup!' },
+      { id: 'bowls', spawns: 'bowl', x: 1325, y: 300, w: 92, h: 82, out: { x: 940, y: COUNTER_Y }, max: 4, say: 'A mixing bowl!' },
+      { id: 'ice', spawns: 'ice', x: 1422, y: 306, w: 70, h: 76, out: { x: 790, y: COUNTER_Y }, max: 6, say: 'Ice cubes!' },
+      { id: 'case', spawns: 'donut', x: 1496, y: 284, w: 74, h: 98, out: { x: 1060, y: COUNTER_Y }, max: 4, say: 'A donut!' },
     ],
-    zones: [{ id: 'chairL', kind: 'seat', x: 1120, y: 620, w: 140, h: 270, snap: { x: 1190, y: 595 } }],
-    customers: [{ id: 'pearl', name: 'Pearl', x: 1440, y: 455, w: 150, h: 300, look: { skin: 'cocoa', hairStyle: 'bun', hairColor: 'lilac', eyes: 'sparkly', eyeColor: 'green', tailStyle: 'flowy', tailColor: 'rose', acc: 'flower', pet: 'none' } }],
-    trash: { x: 10, y: 760, w: 110, h: 135 },
+    zones: [],
+    customers: [{ id: 'pearl', name: 'Pearl', x: 1430, y: 490, w: 150, h: 300, look: { skin: 'cocoa', hairStyle: 'bun', hairColor: 'lilac', eyes: 'sparkly', eyeColor: 'green', tailStyle: 'flowy', tailColor: 'rose', acc: 'flower', pet: 'none' } }],
+    trash: { x: 205, y: 775, w: 100, h: 122 },
     ingredients: ['flour', 'sugar', 'butter', 'milk', 'egg', 'chocolate', 'sprinkles', 'strawberry', 'banana', 'blueberry', 'orange', 'ice'],
     containers: ['bowl'],
     mixes: BAKING_MIXES,
@@ -107,16 +109,15 @@ export const CAFE: PlaceDef = {
       strawberry: null, banana: null, blueberry: null, orange: null,
     },
     start: {
-      mermaid: { x: 560, y: 600 },
+      mermaid: { x: 200, y: 600 },
       items: [
-        { kind: 'flour', x: 80, y: SHELF_Y, tool: true },
-        { kind: 'sugar', x: 160, y: SHELF_Y, tool: true },
-        { kind: 'chocolate', x: 240, y: SHELF_Y, tool: true },
-        { kind: 'butter', x: 320, y: SHELF_Y, tool: true },
-        { kind: 'milk', x: 400, y: SHELF_Y, tool: true },
-        { kind: 'sprinkles', x: 480, y: SHELF_Y, tool: true },
-        { kind: 'bowl', x: 500, y: COUNTER_Y, contents: [] },
-        { kind: 'cup', x: 1350, y: 712 },
+        { kind: 'flour', x: 70, y: SHELF_Y, tool: true },
+        { kind: 'sugar', x: 150, y: SHELF_Y, tool: true },
+        { kind: 'chocolate', x: 230, y: SHELF_Y, tool: true },
+        { kind: 'butter', x: 315, y: SHELF_Y, tool: true },
+        { kind: 'milk', x: 65, y: SHELF2_Y, tool: true },
+        { kind: 'sprinkles', x: 145, y: SHELF2_Y, tool: true },
+        { kind: 'bowl', x: 760, y: COUNTER_Y, contents: [] },
       ],
     },
   },

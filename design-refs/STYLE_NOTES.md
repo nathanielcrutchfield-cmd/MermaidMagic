@@ -41,3 +41,10 @@ Stage 2–5 (Dec 2026): more chibi (head ~60% of figure, short chubby tail, shor
 bigger eyes; jellyfish with happy closed eyes; pastel palette pass on town, buildings, rooms (scripts/soften.py);
 smiling jellyfish street lamps and starfish; pastel puffy UI with shell-topped title banners; Lagoon sea-floor
 scene with moon and stars at bedtime.
+
+## Painted backgrounds (Nate, Dec 2026)
+Nate made empty rooms in ChatGPT; they are the real backgrounds now (public/scenes/*.webp, 1600×900,
+originals in design-refs/painted/). Interactive pieces are drawn on top (src/town/scenes/*Photo.tsx) and
+room layouts (src/content/places/*.ts) are positioned to match each painting's shelves and counters.
+Counter fronts are re-drawn from the painting on top of the shop characters (PhotoCutout) so they stand behind.
+To change a room's painting: replace the .webp and re-check the shelf/counter positions.

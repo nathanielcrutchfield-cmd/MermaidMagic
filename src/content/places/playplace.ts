@@ -7,7 +7,7 @@ export const PLAYPLACE: PlaceDef = {
   welcome: 'Welcome to the Splash Play Place!',
   npc: {
     name: 'Coach Shelly',
-    x: 1270, y: 170, w: 210, h: 220,
+    x: 1385, y: 610, w: 210, h: 220,
     lines: [
       'Hi! I am Coach Shelly! Let’s play!',
       'Put your mermaid at the top of the slide!',
@@ -18,34 +18,36 @@ export const PLAYPLACE: PlaceDef = {
     ],
   },
   toys: [
-    { id: 'teddy', x: 290, y: 655, w: 80, h: 125, say: 'A big teddy bear hug!', fx: 'hearts' },
-    { id: 'blocks', x: 60, y: 650, w: 225, h: 150, say: 'A, B, C, D!', fx: 'notes' },
-    { id: 'mobile', x: 830, y: 60, w: 200, h: 170, say: 'Stars and moons!', fx: 'sparkle' },
-    { id: 'cushions', x: 520, y: 690, w: 400, h: 80, say: 'Boing! So squishy!', fx: 'bubbles' },
-    { id: 'flags', x: 560, y: 30, w: 140, h: 90, say: 'Hooray! A party!', fx: 'sparkle' },
+    { id: 'sign', x: 580, y: 50, w: 440, h: 150, say: 'Underwater Play Place! Let us play!', fx: 'sparkle' },
+    { id: 'windowL', x: 0, y: 260, w: 270, h: 250, say: 'Hello, little fishies!', fx: 'bubbles' },
+    { id: 'windowR', x: 1325, y: 260, w: 275, h: 250, say: 'Hello, little fishies!', fx: 'bubbles' },
+    { id: 'flagsL', x: 60, y: 140, w: 270, h: 110, say: 'Hooray! A party!', fx: 'sparkle' },
+    { id: 'flagsR', x: 1270, y: 140, w: 270, h: 110, say: 'Hooray! A party!', fx: 'sparkle' },
+    { id: 'star', x: 430, y: 230, w: 120, h: 90, say: 'A shiny star!', fx: 'sparkle' },
   ],
   rules: {
-    surfaces: [{ x1: 0, x2: 1600, y: 840 }],
-    swimMaxY: 580,
-    floorY: 875,
+    surfaces: [{ x1: 0, x2: 1600, y: 860 }],
+    swimMaxY: 640,
+    floorY: 890,
     stations: [],
     dispensers: [],
+    // Positions match the painted room (public/scenes/playplace.webp): castle, bridge and slide.
     zones: [
-      { id: 'slide', kind: 'slide', x: 400, y: 120, w: 240, h: 260, snap: { x: 560, y: 195 }, to: { x: 1040, y: 575 },
-        // follows the curve of the chute
-        path: [{ x: 560, y: 195 }, { x: 640, y: 212 }, { x: 710, y: 250 }, { x: 762, y: 330 }, { x: 805, y: 450 }, { x: 848, y: 560 }, { x: 905, y: 645 }, { x: 975, y: 650 }, { x: 1040, y: 575 }] },
-      { id: 'tramp', kind: 'trampoline', x: 1000, y: 540, w: 210, h: 340, snap: { x: 1105, y: 575 } },
-      { id: 'pit', kind: 'pit', x: 1220, y: 500, w: 370, h: 390, snap: { x: 1400, y: 690 } },
-      { id: 'wall', kind: 'wall', x: 40, y: 40, w: 340, h: 700 },
+      { id: 'slide', kind: 'slide', x: 960, y: 300, w: 200, h: 200, snap: { x: 1065, y: 410 }, to: { x: 1390, y: 600 },
+        // follows the curve of the painted slide
+        path: [{ x: 1065, y: 410 }, { x: 1110, y: 460 }, { x: 1160, y: 530 }, { x: 1210, y: 600 }, { x: 1260, y: 660 }, { x: 1310, y: 690 }, { x: 1390, y: 600 }] },
+      { id: 'tramp', kind: 'trampoline', x: 650, y: 540, w: 280, h: 340, snap: { x: 790, y: 580 } },
+      { id: 'pit', kind: 'pit', x: 10, y: 520, w: 330, h: 380, snap: { x: 170, y: 700 } },
+      { id: 'wall', kind: 'wall', x: 345, y: 150, w: 280, h: 380 },
     ],
     recipes: [],
     eat: {},
     start: {
-      mermaid: { x: 720, y: 570 },
+      mermaid: { x: 520, y: 600 },
       items: [
-        { kind: 'ball-red', x: 640, y: 840 },
-        { kind: 'ball-blue', x: 820, y: 850 },
-        { kind: 'ball-yellow', x: 300, y: 850 },
+        { kind: 'ball-red', x: 480, y: 860 },
+        { kind: 'ball-blue', x: 1010, y: 860 },
+        { kind: 'ball-yellow', x: 1200, y: 860 },
       ],
     },
   },

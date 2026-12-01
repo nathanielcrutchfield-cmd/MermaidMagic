@@ -15,7 +15,7 @@ export const PLATE_MIXES: Mix[] = [
   { needs: ['lettuce'], makes: 'salad', say: 'A crunchy salad!' },
 ];
 
-const COUNTER_Y = 418;
+const COUNTER_Y = 422;
 
 export const DINER: PlaceDef = {
   id: 'diner',
@@ -38,7 +38,7 @@ export const DINER: PlaceDef = {
   welcome: 'Welcome to the Sunny Side Diner!',
   npc: {
     name: 'Chef Pinchy',
-    x: 600, y: 300, w: 210, h: 170,
+    x: 1395, y: 292, w: 205, h: 166,
     lines: [
       'Hi! I am Chef Pinchy! What do you want for breakfast?',
       'Put an egg in the frying pan!',
@@ -54,15 +54,15 @@ export const DINER: PlaceDef = {
     ],
   },
   toys: [
-    { id: 'bell', x: 545, y: 380, w: 70, h: 70, say: 'Ding! Order up!', fx: 'notes' },
-    { id: 'window', x: 1110, y: 90, w: 440, h: 230, say: 'Look! Fishies swimming by!', fx: 'bubbles' },
-    { id: 'neon', x: 610, y: 50, w: 410, h: 120, say: 'Sunny Side Diner! Best breakfast in the sea!', fx: 'sparkle' },
-    { id: 'clock', x: 540, y: 200, w: 70, h: 70, say: 'Tick tock! Breakfast o clock!', fx: 'notes' },
-    { id: 'poster1', x: 1132, y: 344, w: 94, h: 86, say: 'A yummy milkshake!', fx: 'hearts' },
-    { id: 'juicerTop', x: 1040, y: 320, w: 110, h: 50, say: 'Juicy oranges!', fx: 'sparkle' },
+    { id: 'bell', x: 220, y: 400, w: 70, h: 60, say: 'Ding! Order up!', fx: 'notes' },
+    { id: 'windows', x: 100, y: 220, w: 740, h: 190, say: 'Look! Fishies swimming by!', fx: 'bubbles' },
+    { id: 'porthole', x: 890, y: 190, w: 190, h: 180, say: 'A round window!', fx: 'bubbles' },
+    { id: 'lampL', x: 40, y: 60, w: 190, h: 110, say: 'A shell lamp!', fx: 'sparkle' },
+    { id: 'lampR', x: 1410, y: 60, w: 180, h: 110, say: 'A shell lamp!', fx: 'sparkle' },
+    { id: 'shell', x: 1220, y: 120, w: 160, h: 110, say: 'Sunny Side Diner! Best breakfast in the sea!', fx: 'sparkle' },
   ],
   cabinets: [{
-    id: 'fridge', name: 'fridge', x: 840, y: 260, w: 165, h: 400, color: '#9fe6d0', out: { x: 922, y: 800 },
+    id: 'fridge', name: 'fridge', x: 10, y: 380, w: 155, h: 380, color: '#a8ecd6', out: { x: 250, y: 860 },
     shelves: [
       [{ kind: 'milk', say: 'Milk!' }, { kind: 'egg', say: 'An egg!' }],
       [{ kind: 'cheese', say: 'Cheese!' }, { kind: 'ham', say: 'Ham!' }],
@@ -71,28 +71,32 @@ export const DINER: PlaceDef = {
     ],
   }],
   rules: {
+    // Positions match the painted room (public/scenes/diner.webp).
     surfaces: [
-      { x1: 40, x2: 800, y: COUNTER_Y },
-      { x1: 1290, x2: 1470, y: 650 },
-      { x1: 0, x2: 1600, y: 800 },
+      { x1: 1140, x2: 1395, y: 252 },
+      { x1: 1140, x2: 1395, y: 344 },
+      { x1: 840, x2: 1600, y: COUNTER_Y },
+      { x1: 140, x2: 370, y: 455 },
+      { x1: 580, x2: 790, y: 455 },
+      { x1: 0, x2: 1600, y: 860 },
     ],
-    swimMaxY: 600,
-    floorY: 870,
+    swimMaxY: 640,
+    floorY: 890,
     stations: [
-      { id: 'stove', kind: 'stove', x: 60, y: 300, w: 190, h: 180, slot: { x: 155, y: 410 } },
-      { id: 'griddle', kind: 'griddle', x: 265, y: 300, w: 180, h: 180, slot: { x: 355, y: 412 } },
-      { id: 'toaster', kind: 'toaster', x: 455, y: 280, w: 95, h: 200, slot: { x: 500, y: 395 } },
-      { id: 'juicer', kind: 'juicer', x: 1030, y: 320, w: 130, h: 200, slot: { x: 1095, y: 440 } },
+      { id: 'stove', kind: 'stove', x: 855, y: 350, w: 150, h: 115, slot: { x: 930, y: 425 } },
+      { id: 'griddle', kind: 'griddle', x: 1010, y: 350, w: 155, h: 115, slot: { x: 1088, y: 425 } },
+      { id: 'toaster', kind: 'toaster', x: 1170, y: 330, w: 95, h: 135, slot: { x: 1217, y: 405 } },
+      { id: 'juicer', kind: 'juicer', x: 1272, y: 300, w: 105, h: 165, slot: { x: 1324, y: 420 } },
     ],
     dispensers: [
-      { id: 'plates', spawns: 'plate', x: 870, y: 200, w: 105, h: 60, out: { x: 760, y: 800 }, max: 4, say: 'A plate!' },
-      { id: 'breadbag', spawns: 'bread', x: 90, y: 90, w: 130, h: 90, out: { x: 160, y: 800 }, max: 6, say: 'Bread!' },
-      { id: 'jug', spawns: 'pancake-batter', x: 260, y: 80, w: 100, h: 100, out: { x: 310, y: 800 }, max: 6, say: 'Pancake batter!' },
-      { id: 'glasses', spawns: 'glass', x: 400, y: 90, w: 110, h: 90, out: { x: 455, y: 800 }, max: 6, say: 'A glass!' },
+      { id: 'breadbag', spawns: 'bread', x: 1145, y: 196, w: 90, h: 60, out: { x: 1050, y: 860 }, max: 6, say: 'Bread!' },
+      { id: 'jug', spawns: 'pancake-batter', x: 1245, y: 184, w: 66, h: 72, out: { x: 1120, y: 860 }, max: 6, say: 'Pancake batter!' },
+      { id: 'glasses', spawns: 'glass', x: 1318, y: 206, w: 74, h: 50, out: { x: 1190, y: 860 }, max: 6, say: 'A glass!' },
+      { id: 'plates', spawns: 'plate', x: 1145, y: 318, w: 110, h: 34, out: { x: 1260, y: 860 }, max: 4, say: 'A plate!' },
     ],
-    zones: [{ id: 'boothL', kind: 'seat', x: 1170, y: 470, w: 130, h: 400, snap: { x: 1230, y: 560 } }],
-    customers: [{ id: 'coral', name: 'Coral', x: 1465, y: 420, w: 150, h: 300, look: { skin: 'peach', hairStyle: 'pigtails', hairColor: 'sky', eyes: 'happy', eyeColor: 'blue', tailStyle: 'classic', tailColor: 'apricot', acc: 'bow', pet: 'none' } }],
-    trash: { x: 10, y: 760, w: 110, h: 135 },
+    zones: [{ id: 'booth2', kind: 'seat', x: 470, y: 380, w: 180, h: 260, snap: { x: 560, y: 470 } }],
+    customers: [{ id: 'coral', name: 'Coral', x: 735, y: 300, w: 150, h: 300, look: { skin: 'peach', hairStyle: 'pigtails', hairColor: 'sky', eyes: 'happy', eyeColor: 'blue', tailStyle: 'classic', tailColor: 'apricot', acc: 'bow', pet: 'none' } }],
+    trash: { x: 760, y: 775, w: 100, h: 122 },
     ingredients: ['bread', 'toast', 'cheese', 'ham', 'lettuce', 'tomato', 'egg-fried'],
     containers: ['plate'],
     mixes: PLATE_MIXES,
@@ -115,11 +119,11 @@ export const DINER: PlaceDef = {
       'sandwich-ham': 'plate', 'sandwich-egg': 'plate', 'sandwich-veggie': 'plate', 'sandwich-cheese': 'plate', 'grilled-cheese': 'plate', salad: 'plate', 'snack-plate': 'plate',
     },
     start: {
-      mermaid: { x: 700, y: 600 },
+      mermaid: { x: 400, y: 640 },
       items: [
-        { kind: 'syrup', x: 655, y: COUNTER_Y, tool: true },
-        { kind: 'butter', x: 735, y: COUNTER_Y, tool: true },
-        { kind: 'plate', x: 1380, y: 650, contents: [] },
+        { kind: 'syrup', x: 1290, y: 344, tool: true },
+        { kind: 'butter', x: 1355, y: 344, tool: true },
+        { kind: 'plate', x: 690, y: 455, contents: [] },
       ],
     },
   },
