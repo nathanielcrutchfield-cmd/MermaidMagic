@@ -8,16 +8,18 @@ import { TwinMermaid } from '../mermaid/TwinMermaid';
 import { FamilyPortrait } from './FamilyPortrait';
 import { tierIndex } from '../lib/game';
 
+const STORY_BG = { backgroundImage: `url(${import.meta.env.BASE_URL}scenes/story.webp)` };
+
 function Art({ p }: { p: Page }) {
   const g = useGame();
   const me = <Mermaid look={g.look} tier={tierIndex(g.sparkle)} />;
   const twin = <TwinMermaid />;
   if (p.art === 'family') {
     const f = g.family.find((x) => x.id === p.familyId);
-    return <div className="storyArt"><div className="sa">{me}</div><div className="sa">{f && <FamilyPortrait member={f} />}</div></div>;
+    return <div className="storyArt" style={STORY_BG}><div className="sa">{me}</div><div className="sa">{f && <FamilyPortrait member={f} />}</div></div>;
   }
-  if (p.art === 'both') return <div className="storyArt"><div className="sa">{me}</div><div className="sa">{twin}</div></div>;
-  return <div className="storyArt"><div className="sa">{p.art === 'twin' ? twin : me}</div></div>;
+  if (p.art === 'both') return <div className="storyArt" style={STORY_BG}><div className="sa">{me}</div><div className="sa">{twin}</div></div>;
+  return <div className="storyArt" style={STORY_BG}><div className="sa">{p.art === 'twin' ? twin : me}</div></div>;
 }
 
 /** One or more story pages with Next, and a "Hear it" voice button. */

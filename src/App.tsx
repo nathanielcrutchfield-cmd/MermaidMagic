@@ -50,6 +50,12 @@ export function App() {
 
   const night = ui.tab === 'home' && isAsleep(g);
   useEffect(() => { document.body.classList.toggle('night', night); }, [night]);
+  // Painted background for each screen (public/scenes/*.webp).
+  const bg = ui.tab === 'home' ? (night ? 'lagoon-night' : 'lagoon-day') : ui.tab === 'chores' ? 'chores' : ui.tab === 'rescue' ? 'rescue' : ui.tab === 'dress' ? 'lagoon-day' : '';
+  useEffect(() => {
+    document.body.style.backgroundImage = bg ? `url(${import.meta.env.BASE_URL}scenes/${bg}.webp)` : '';
+    document.body.classList.toggle('painted', !!bg);
+  }, [bg]);
 
   if (!hydrated) return <div className="loading">🧜‍♀️</div>;
   if (!ui.started) return <><Bubbles /><TitleScreen onPlay={() => ui.set({ started: true })} /><Caption /></>;

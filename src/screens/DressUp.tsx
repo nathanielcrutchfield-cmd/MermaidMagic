@@ -20,23 +20,9 @@ const ZOOM: Record<Preview, string> = {
 const RAINBOW = 'linear-gradient(#FFB3C7,#FFE4A8,#B8F2C2,#A8D4F5,#D3B8F5)';
 const MAIN = CATEGORY_IDS.filter((k) => !(CATEGORIES[k] as { paired?: boolean }).paired);
 
+/** Nate's painted dressing room (mirror and pearl stand); she floats above the stand. */
 function Room() {
-  return (
-    <svg className="drRoom" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="600" height="700" fill="#bfeaf3" />
-      <path d="M90 470 V170 C90 80 270 80 270 170 V470 Z" fill="#5ec8e8" stroke={OUT} strokeWidth="4" />
-      <path d="M180 100 V470 M90 300 H270" stroke="#e8f8ff" strokeWidth="10" />
-      <path d="M90 470 V170 C90 80 270 80 270 170 V470 Z" fill="none" stroke="#e8f8ff" strokeWidth="12" />
-      <path d="M120 470 C110 420 130 400 122 360 M240 470 C250 420 232 400 244 370" stroke="#3fb57a" strokeWidth="10" strokeLinecap="round" fill="none" />
-      <rect x="400" y="150" width="130" height="320" rx="65" fill="#ffd84d" {...ol} />
-      <rect x="414" y="164" width="102" height="292" rx="51" fill="#e8f8ff" {...ol} />
-      <path d="M430 240 C436 210 450 196 466 190" stroke="#fff" strokeWidth="8" fill="none" strokeLinecap="round" />
-      <rect y="500" width="600" height="200" fill="#9fd8e6" />
-      <path d="M0 500 H600" stroke={OUT} strokeWidth="3" />
-      <ellipse cx="300" cy="610" rx="170" ry="36" fill="#e8f8ff" {...ol} />
-      <ellipse cx="300" cy="600" rx="150" ry="26" fill="#fff" />
-    </svg>
-  );
+  return <img className="drRoom" src={`${import.meta.env.BASE_URL}scenes/dressup.webp`} alt="" draggable={false} />;
 }
 
 function OptionTile({ cat, o, look, sel, owned, twinLook }: { cat: CategoryId; o: Option; look: Look; sel: boolean; owned: boolean; twinLook?: Partial<Look> }) {

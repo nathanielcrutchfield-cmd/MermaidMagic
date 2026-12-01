@@ -3,7 +3,6 @@ import { choresToday, isAsleep, tierIndex } from '../lib/game';
 import { twinNameOf } from '../lib/twin';
 import { say, speak, speakable } from '../lib/sound';
 import { Mermaid } from '../mermaid/Mermaid';
-import { LagoonScene } from '../ui/LagoonScene';
 import { TwinMermaid } from '../mermaid/TwinMermaid';
 
 export function Lagoon() {
@@ -22,7 +21,6 @@ export function Lagoon() {
 
   return (
     <div className="home">
-      <LagoonScene night={asleep} />
       <div className="stage"><Mermaid look={s.look} tier={tierIndex(s.sparkle)} sleeping={asleep} /></div>
       <div className="nameplate">{s.mermaidName}</div>
       <button className="speech" onClick={() => speak(speakable(msg))}><span>💬</span>{msg}</button>
