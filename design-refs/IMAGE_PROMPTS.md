@@ -49,3 +49,14 @@ Prompt: "A cute [ITEM] in this style, square, transparent background, centred, n
 Her mermaid, the twin, Dress Up parts (hair, eyes, tails, tops), family, mermaid friends — they change
 colour/shape when she taps options, so a painted picture can't be used. Shop characters and sea creatures
 also stay drawn so they can blink, talk and swim.
+
+# Characters (batch 2)
+Style line: "...soft kawaii chibi, glossy and detailed, pastel, soft plum outlines. Every character: full body,
+transparent background, nothing else, square image." Shop characters: also ask for a mouth-open copy (`name-talk`).
+1 ollie (octopus chef: chef hat, pink bow tie, apron) · 2 pinchy (crab chef) · 3 stella (pink seahorse stylist, comb)
+4 shelly (green turtle coach, pink cap, whistle) · 5 jade (lilac jellyfish, pink bow, pearls)
+6 pearl (mermaid: brown skin, lilac space buns + flower, green eyes, rose tail, sitting)
+7 coral (mermaid: peach skin, sky-blue pigtails + bow, closed happy eyes, apricot tail, sitting)
+Pets, "swimming, facing RIGHT": clownfish, crab, sea turtle, pufferfish, octopus, pink axolotl, dolphin, grey shark (twin)
+Town swimmers, facing RIGHT: blue tang, butterflyfish, angelfish, goldfish, jellyfish, seahorse, manta ray, turtle bus
+NOT painted: her mermaid, twin, family (they change with Dress Up) — upgraded in code instead.
