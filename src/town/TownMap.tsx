@@ -15,6 +15,8 @@ import { Axolotl, Crab, Dolphin, Jellyfish, Manta, SeaFish, Seahorse, TurtleBus,
 import { useStageScale } from './useStageScale';
 
 const W = MAP_W, H = 900;
+/** Buildings Nate painted (public/buildings/*.webp); the rest are still drawn. */
+const PAINTED = new Set(['home', 'cafe', 'salon', 'diner', 'school', 'bowling', 'bikepark', 'boutique']);
 
 
 
@@ -171,7 +173,9 @@ export function TownMap({ onEnter, onExit }: { onEnter: (id: string) => void; on
             {MAP_PLACES.map((p) => (
               <button key={p.id} className={`hit building ${wobble === p.id ? 'wobble' : ''}`} style={{ left: p.x - 30, top: 200, width: LOT_W + 60, height: 580 }} onClick={() => go(p)} aria-label={p.name}>
                 <svg viewBox={`${p.x - 30} 200 ${LOT_W + 60} 580`} className="sceneSvg">
-                  {(() => { const B = BUILDINGS[p.id]; return B ? <B x={p.x} /> : null; })()}
+                  {PAINTED.has(p.id)
+                    ? <image href={`${import.meta.env.BASE_URL}buildings/${p.id}.webp`} x={p.x - 30} y={338} width={420} height={428} preserveAspectRatio="xMidYMax meet" />
+                    : (() => { const B = BUILDINGS[p.id]; return B ? <B x={p.x} /> : null; })()}
                   {!p.open && <SoonTape cx={p.x + LOT_W / 2} y={640} />}
                 </svg>
               </button>
