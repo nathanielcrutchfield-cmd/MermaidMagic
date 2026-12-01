@@ -16,7 +16,7 @@ import { useStageScale } from './useStageScale';
 
 const W = MAP_W, H = 900;
 /** Buildings Nate painted (public/buildings/*.webp); the rest are still drawn. */
-const PAINTED = new Set(['home', 'cafe', 'salon', 'diner', 'school', 'bowling', 'bikepark', 'boutique']);
+const PAINTED = new Set(['home', 'cafe', 'salon', 'playplace', 'diner', 'school', 'bowling', 'bikepark', 'boutique']);
 
 
 
