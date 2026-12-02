@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { edgeOf, skinEdge, tone } from './tone';
 import type { Look } from '../content/cosmetics';
 import { resolveLook } from '../lib/twin';
 import { fillFor } from './geometry';
@@ -65,7 +66,22 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
   const r = resolveLook(look, twin, twinLook);
   if (chomp) r.mouth = 'o';
   if (shortHair) r.hairStyle = 8;
-  const hair = fillFor(r.hair, uid), tail = fillFor(r.tail, uid);
+  // Soft painted shading: each colour fades lighter on top and deeper underneath.
+  const grad = (id: string, c: string, y1: number, y2: number) =>
+    c === 'rainbow' ? null : (
+      <linearGradient id={`${id}${uid}`} gradientUnits="userSpaceOnUse" x1="0" y1={y1} x2="0" y2={y2}>
+        <stop offset="0" stopColor={tone(c, 0.32)} />
+        <stop offset=".45" stopColor={c} />
+        <stop offset="1" stopColor={tone(c, -0.18)} />
+      </linearGradient>
+    );
+  const shaded = (id: string, c: string) => (c === 'rainbow' ? fillFor(c, uid) : `url(#${id}${uid})`);
+  const hair = shaded('hg', r.hair), tail = shaded('tg', r.tail);
+  const top = shaded('pg', r.topColor);
+  const edges = {
+    ['--hair-edge' as string]: edgeOf(r.hair), ['--tail-edge' as string]: edgeOf(r.tail),
+    ['--top-edge' as string]: edgeOf(r.topColor), ['--skin-edge' as string]: skinEdge(r.skin),
+  } as React.CSSProperties;
   const hairSheen = tier >= 2 && r.hairStyle !== 1 ? `url(#sh${uid})` : undefined;
 
   const sz = SIZE[r.size] ?? SIZE.kid;
@@ -75,25 +91,31 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
   return (
     <svg className="mm" viewBox={viewBox ?? '0 0 200 330'} aria-hidden="true">
       <Defs uid={uid} />
-      <g className={still ? '' : 'float'}>
+      <defs>
+        {grad('hg', r.hair, 20, 240)}
+        {grad('tg', r.tail, 190, 330)}
+        {grad('pg', r.topColor, 150, 210)}
+        <radialGradient id={`sk${uid}`} cx=".45" cy=".4" r=".65"><stop offset="0" stopColor={tone(r.skin, 0.12)} /><stop offset="1" stopColor={r.skin} /></radialGradient>
+      </defs>
+      <g className={still ? '' : 'float'} style={edges}>
        <g transform={sz.shift}>
         {twin && <Wisps />}
-        <g transform={sz.head}><HairBack style={r.hairStyle} fill={hair} /></g>
+        <g transform={sz.head} className="hairLayer"><HairBack style={r.hairStyle} fill={hair} /></g>
         <g transform={sz.body}>
-          <g className={still ? '' : 'tailSwish'}>
+          <g className={`tailLayer ${still ? '' : 'tailSwish'}`}>
             <Tail style={r.tailStyle} fill={tail} uid={uid} shimmer={tier >= 1} />
             {worn.fins && <g transform="translate(100 277) scale(1.2)"><TailBling kind={worn.fins} /></g>}
           </g>
-          <Torso skin={r.skin} />
-          <Top kind={r.top} color={r.topColor} tail={tail} />
+          <g className="skinLayer"><Torso skin={r.skin} /></g>
+          <g className={r.top === 'shells' ? 'tailLayer' : 'topLayer'}><Top kind={r.top} color={top} tail={tail} /></g>
           <Sash />
           <Worn wear={worn} slots={['necklace']} />
         </g>
         <g transform={sz.head}>
-          <Head skin={r.skin} />
+          <g className="skinLayer"><Head skin={`url(#sk${uid})`} /></g>
           {beard && <path d="M44 112 C46 150 70 164 100 164 C130 164 154 150 156 112 C146 132 128 140 116 138 C108 134 92 134 84 138 C72 140 54 132 44 112 Z" fill={hair} stroke="#4a2a45" strokeWidth="3" strokeLinejoin="round" />}
           <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
-          <HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} />
+          <g className="hairLayer"><HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} /></g>
           <Accessory index={r.acc} twin={r.twinCrown} />
           <Worn wear={worn} slots={['glasses', 'hat']} />
         </g>

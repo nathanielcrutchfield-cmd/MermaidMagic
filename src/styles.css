@@ -487,3 +487,8 @@ body.painted{background-size:cover;background-position:center bottom;background-
 body.painted .chore{background:rgba(255,255,255,.93)}
 .npcPhoto{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;pointer-events:none;user-select:none}
 .speechBubble{width:max-content}
+/* painted look: outlines in a deep shade of each part's own colour */
+.hairLayer [stroke="#4a2a45"]{stroke:var(--hair-edge)}
+.tailLayer [stroke="#4a2a45"]{stroke:var(--tail-edge)}
+.topLayer [stroke="#4a2a45"]{stroke:var(--top-edge)}
+.skinLayer [stroke="#4a2a45"]{stroke:var(--skin-edge)}

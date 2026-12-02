@@ -1,5 +1,6 @@
 import { star } from '../geometry';
 import { OUT } from '../style';
+import { tone } from '../tone';
 
 // Eye style index: 0 Round, 1 Sparkly, 2 Happy, 3 Big, 4 Long Lashes, 5 Wink, 6 Starry, 7 Sleepy.
 type EyeProps = { cx: number; cy: number; right: boolean; style: number; color: string; skin: string; twin: boolean; sleeping: boolean };
@@ -27,16 +28,25 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
   }
   if (!twin && (style === 2 || (style === 5 && right))) return <ClosedEye cx={cx} cy={cy} s={s} />;
   const big = style === 3 || style === 6;
+  const iris = `ir${color.replace(/[^a-z0-9]/gi, '')}`;
   const rx = big ? 15 : 13.5, ry = big ? 18 : 16, ir = big ? 12.5 : 11;
   return (
     <>
+      {/* gem eye: deep at the top, glowing at the bottom, like Nate's paintings */}
+      <defs>
+        <linearGradient id={iris} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={tone(color, -0.55)} />
+          <stop offset=".45" stopColor={color} />
+          <stop offset="1" stopColor={tone(color, 0.55)} />
+        </linearGradient>
+      </defs>
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" stroke={OUT} strokeWidth="2" />
-      <circle cx={cx} cy={cy + 2} r={ir} fill={color} />
-      <ellipse cx={cx} cy={cy + 7} rx={ir * 0.8} ry={ir * 0.5} fill="#fff" opacity=".35" />
-      <path d={`M${cx - ir} ${cy + 1} A${ir} ${ir} 0 0 1 ${cx + ir} ${cy + 1}`} fill="#1d0e26" opacity=".18" />
+      <ellipse cx={cx} cy={cy + 1.5} rx={ir} ry={ir * 1.08} fill={`url(#${iris})`} />
+      <ellipse cx={cx} cy={cy + 1.5} rx={ir} ry={ir * 1.08} fill="none" stroke={tone(color, -0.6)} strokeWidth="1.4" />
+      <path d={`M${cx - ir * 0.7} ${cy + 6} Q${cx} ${cy + ir + 1} ${cx + ir * 0.7} ${cy + 6}`} fill="none" stroke="#fff" strokeWidth="2" opacity=".55" strokeLinecap="round" />
       {style === 6 && !twin
-        ? <path d={star(cx, cy + 2, ir * 0.62, ir * 0.27)} fill="#1d0e26" />
-        : <circle cx={cx} cy={cy + 2} r={ir * 0.45} fill="#1d0e26" />}
+        ? <path d={star(cx, cy + 1, ir * 0.62, ir * 0.27)} fill={tone(color, -0.75)} />
+        : <ellipse cx={cx} cy={cy} rx={ir * 0.42} ry={ir * 0.5} fill={tone(color, -0.75)} />}
       {style === 1 && !twin ? (
         <>
           <path d={star(cx + 4.5, cy - 3, 5.5, 2.2)} fill="#fff" />
@@ -44,8 +54,9 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
         </>
       ) : (
         <>
-          <circle cx={cx + 4.5} cy={cy - 3} r={big ? 5 : 4.6} fill="#fff" />
-          <path d={star(cx - 4.5, cy + 6.5, 2.8, 1.1)} fill="#fff" />
+          <ellipse cx={cx + 4} cy={cy - 4} rx={big ? 5.6 : 5} ry={big ? 6.4 : 5.8} fill="#fff" />
+          <path d={star(cx - 4.5, cy + 5.5, 3.6, 1.3)} fill="#fff" />
+          <circle cx={cx + 6} cy={cy + 6} r="1.4" fill="#fff" opacity=".9" />
           {big && <circle cx={cx + 7} cy={cy + 4} r="1.4" fill="#fff" />}
         </>
       )}

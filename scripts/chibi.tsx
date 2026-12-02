@@ -14,5 +14,6 @@ const looks: [string, Look, boolean?][] = [
   ['Twin', lily, true],
 ];
 const ref = Buffer.from(readFileSync(process.argv[3])).toString('base64');
-const cells = looks.map(([t, l, tw]) => `<figure><div class=m>${renderToStaticMarkup(<Mermaid look={l} twin={tw} still tier={1} />)}</div><figcaption>${t}</figcaption></figure>`).join('');
-writeFileSync(process.argv[2], `<!doctype html><style>body{margin:0;padding:14px;background:linear-gradient(#d8ecff,#e9d8ff);display:grid;grid-template-columns:repeat(4,230px);gap:10px;font:800 14px system-ui;color:#4a2a45}figure{margin:0;text-align:center}.m{height:330px;aspect-ratio:200/330;margin:auto}svg{width:100%;height:100%;overflow:visible}img{height:360px;border-radius:16px}</style><figure><img src="data:image/png;base64,${ref}"><figcaption>Your picture</figcaption></figure>${cells}`);
+const cells = renderToStaticMarkup(<>{looks.map(([t, l, tw]) => <figure key={t}><div className="m"><Mermaid look={l} twin={tw} still tier={1} /></div><figcaption>{t}</figcaption></figure>)}</>);
+const css = readFileSync('src/styles.css', 'utf8').split('\n').filter((l) => l.includes('Layer [stroke')).join('');
+writeFileSync(process.argv[2], `<!doctype html><style>${css}body{margin:0;padding:14px;background:linear-gradient(#d8ecff,#e9d8ff);display:grid;grid-template-columns:repeat(4,230px);gap:10px;font:800 14px system-ui;color:#4a2a45}figure{margin:0;text-align:center}.m{height:330px;aspect-ratio:200/330;margin:auto}svg{width:100%;height:100%;overflow:visible}img{height:360px;border-radius:16px}</style><figure><img src="data:image/png;base64,${ref}"><figcaption>Your picture</figcaption></figure>${cells}`);
