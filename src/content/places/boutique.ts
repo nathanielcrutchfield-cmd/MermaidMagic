@@ -20,7 +20,7 @@ export const BOUTIQUE: PlaceDef = {
   welcome: 'Welcome to the Shell Boutique!',
   npc: {
     name: 'Jade the Jellyfish',
-    x: 1085, y: 470, w: 170, h: 260,
+    x: 1060, y: 440, w: 244, h: 280,
     lines: [
       'Hi, darling! I am Jade! Try anything on!',
       'Drag tail bling onto your tail!',

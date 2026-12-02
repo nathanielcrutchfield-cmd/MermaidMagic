@@ -29,7 +29,7 @@ export const CAFE: PlaceDef = {
   welcome: 'Welcome to the Ocean Café!',
   npc: {
     name: 'Ollie the Octopus',
-    x: 725, y: 335, w: 170, h: 250,
+    x: 705, y: 322, w: 204, h: 260,
     lines: [
       'Hi! I can bake with eight arms at once!',
       'Put flour, eggs and milk in a bowl, then into the oven for a cake!',

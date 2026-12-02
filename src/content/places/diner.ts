@@ -38,7 +38,7 @@ export const DINER: PlaceDef = {
   welcome: 'Welcome to the Sunny Side Diner!',
   npc: {
     name: 'Chef Pinchy',
-    x: 1395, y: 292, w: 205, h: 166,
+    x: 1380, y: 240, w: 214, h: 230,
     lines: [
       'Hi! I am Chef Pinchy! What do you want for breakfast?',
       'Put an egg in the frying pan!',

@@ -320,7 +320,9 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             {art.photo && <img className="roomPhoto" src={`${import.meta.env.BASE_URL}scenes/${art.photo}`} alt="" draggable={false} />}
             <div className="layer"><art.Back /></div>
             <button className="npcBtn" style={{ left: place.npc.x, top: place.npc.y, width: place.npc.w, height: place.npc.h }} onClick={() => talk(true)} aria-label={place.npc.name}>
-              <art.Npc talking={talking} />
+              {art.npcPhoto
+                ? <img className="npcPhoto" src={`${import.meta.env.BASE_URL}characters/${art.npcPhoto}${talking ? '-talk' : ''}.webp`} alt="" draggable={false} />
+                : <art.Npc talking={talking} />}
             </button>
             {art.Front && <div className="layer"><art.Front /></div>}
             {rules.dispensers.map((d) => <button key={d.id} className="hit" style={{ left: d.x, top: d.y, width: d.w, height: d.h }} onClick={() => dispense(d)} aria-label={d.say} />)}
@@ -407,7 +409,7 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
             {art.Over && <div className="layer" style={{ zIndex: 5000 }}><art.Over /></div>}
             {splash > 0 && pit && <Splash key={splash} x={pit.x + pit.w / 2} y={pit.y + 250} />}
             {fx && <FxBurst key={fx.n} x={fx.x} y={fx.y} kind={fx.kind} />}
-            {bubble && <div className="speechBubble" style={{ left: place.npc.x + place.npc.w * 0.5, top: place.npc.y - 20 }}>{bubble}</div>}
+            {bubble && <div className="speechBubble" style={{ left: clamp(place.npc.x + place.npc.w * 0.5, 260, 1340), top: Math.max(place.npc.y - 20, 150) }}>{bubble}</div>}
           </div>
         </div>
       </div>

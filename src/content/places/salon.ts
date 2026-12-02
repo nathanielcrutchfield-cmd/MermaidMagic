@@ -13,7 +13,7 @@ export const SALON: PlaceDef = {
   welcome: 'Welcome to the Seashell Salon!',
   npc: {
     name: 'Stella the Seahorse',
-    x: 960, y: 450, w: 150, h: 300,
+    x: 950, y: 440, w: 190, h: 300,
     lines: [
       'Hello, gorgeous! I am Stella!',
       'Float into the chair and look in the mirror!',

@@ -7,7 +7,7 @@ export const PLAYPLACE: PlaceDef = {
   welcome: 'Welcome to the Splash Play Place!',
   npc: {
     name: 'Coach Shelly',
-    x: 1385, y: 610, w: 210, h: 220,
+    x: 1410, y: 600, w: 158, h: 235,
     lines: [
       'Hi! I am Coach Shelly! Let’s play!',
       'Put your mermaid at the top of the slide!',
