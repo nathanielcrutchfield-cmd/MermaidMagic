@@ -9,6 +9,10 @@ import { useUI } from '../ui/uiStore';
 import { Mermaid } from '../mermaid/Mermaid';
 import { TwinMermaid } from '../mermaid/TwinMermaid';
 import { twinName } from '../lib/twin';
+import { useTown } from '../town/townStore';
+
+/** Dress Up categories that the Boutique's pretend outfits also use. */
+const WORN = ['hat', 'glasses', 'necklace', 'fins'] as const;
 import { OUT, ol } from '../mermaid/style';
 import { PetArt } from '../town/sealife';
 
@@ -52,6 +56,9 @@ export function DressUp() {
   const twin = who === 'twin';
   const setUI = useUI((s) => s.set);
   const g = useGame();
+  const wear = useTown((t) => t.wear);
+  /** What she's actually wearing: a Boutique pretend item, otherwise her Dress Up choice. */
+  const current = (k: CategoryId) => (!twin && (WORN as readonly string[]).includes(k) && wear[k as (typeof WORN)[number]]) || (twin ? g.twinLook[k] : g.look[k]);
   const C = CATEGORIES[cat];
   const pairId = (C as { pair?: CategoryId }).pair;
 
@@ -65,6 +72,11 @@ export function DressUp() {
       chime(1);
       if (CATEGORIES[k].type !== 'color') say(o.label);
       return;
+    }
+    // Her Dress Up choice wins: take off any Boutique pretend item in the same spot.
+    if ((WORN as readonly string[]).includes(k)) {
+      const w = useTown.getState().wear;
+      if (w[k as (typeof WORN)[number]]) useTown.setState({ wear: { ...w, [k]: undefined } });
     }
     const before = snap();
     const r = pickOption(g, k, o.id);
@@ -93,8 +105,8 @@ export function DressUp() {
   const grid = (k: CategoryId, className: string) => (
     <div className={className}>
       {(CATEGORIES[k].options as Option[]).map((o) => (
-        <button key={o.id} className={`drOpt ${(twin ? g.twinLook[k] : g.look[k]) === o.id ? 'sel' : ''}`} onClick={() => pick(k, o)} aria-label={o.label}>
-          <OptionTile cat={k} o={o} look={g.look} twinLook={twin ? g.twinLook : undefined} sel={(twin ? g.twinLook[k] : g.look[k]) === o.id} owned={twin || isOwned(g, k, o.id)} />
+        <button key={o.id} className={`drOpt ${current(k) === o.id ? 'sel' : ''}`} onClick={() => pick(k, o)} aria-label={o.label}>
+          <OptionTile cat={k} o={o} look={g.look} twinLook={twin ? g.twinLook : undefined} sel={current(k) === o.id} owned={twin || isOwned(g, k, o.id)} />
         </button>
       ))}
     </div>
@@ -104,7 +116,7 @@ export function DressUp() {
     <div className="dressRoom">
       <div className={`drStage ${twin ? 'twinMode' : ''}`}>
         <Room />
-        <div className="drMermaid"><div className="swimBob">{twin ? <TwinMermaid /> : <Mermaid look={g.look} tier={tierIndex(g.sparkle)} />}</div></div>
+        <div className="drMermaid"><div className="swimBob">{twin ? <TwinMermaid /> : <Mermaid look={g.look} tier={tierIndex(g.sparkle)} wear={wear} />}</div></div>
         <div className="drWho">
           <button className={!twin ? 'on' : ''} onClick={() => { setWho('me'); say('Dress up your mermaid!'); }}>🧜‍♀️ Me</button>
           <button className={twin ? 'on twin' : ''} onClick={() => { setWho('twin'); say('Design your evil twin!'); }}>😈 Twin</button>

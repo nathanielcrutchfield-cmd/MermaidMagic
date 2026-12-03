@@ -63,3 +63,11 @@ describe('cookbook', () => {
     expect(cookbook(PLACES.diner).some((r) => r.out.kind === 'sandwich-ham' && r.via[0] === 'plate')).toBe(true);
   });
 });
+
+describe('twin face is fully customizable', () => {
+  it('picked eyebrows, cheeks, lips and eyes are used; unpicked stay sneaky', () => {
+    const t = resolveLook(DEFAULT_LOOK, true, { brows: 'arched', cheeks: 'hearts', mouth: 'grin', eyes: 'sparkly' });
+    expect(t).toMatchObject({ brows: 'arched', cheeks: 'hearts', mouth: 'grin', twinEyes: false });
+    expect(resolveLook(DEFAULT_LOOK, true)).toMatchObject({ brows: 'angry', mouth: 'smirk', twinEyes: true });
+  });
+});

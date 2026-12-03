@@ -114,7 +114,7 @@ export function Mermaid({ look, twin = false, tier = 0, sleeping = false, still 
         <g transform={sz.head}>
           <g className="skinLayer"><Head skin={`url(#sk${uid})`} /></g>
           {beard && <path d="M44 112 C46 150 70 164 100 164 C130 164 154 150 156 112 C146 132 128 140 116 138 C108 134 92 134 84 138 C72 140 54 132 44 112 Z" fill={hair} stroke="#4a2a45" strokeWidth="3" strokeLinejoin="round" />}
-          <Face style={r.eyes} color={r.eye} skin={r.skin} twin={twin} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
+          <Face style={r.eyes} color={r.eye} skin={r.skin} twin={r.twinEyes} sleeping={sleeping} brows={r.brows} cheeks={r.cheeks} mouth={r.mouth} lip={r.lip} />
           <g className="hairLayer"><HairFront style={r.hairStyle} fill={hair} sheen={hairSheen} /></g>
           <Accessory index={r.acc} twin={r.twinCrown} />
           <Worn wear={worn} slots={['glasses', 'hat']} />

@@ -47,6 +47,8 @@ export type Resolved = {
   hat?: string; glasses?: string; necklace?: string; fins?: string;
   /** The twin wears her dark crown unless the child picked hair clips for her. */
   twinCrown: boolean;
+  /** The twin's sneaky half-closed eyes, unless the child picked eyes for her. */
+  twinEyes: boolean;
 };
 
 const wornOrNone = (v: string) => (v === 'none' ? undefined : v);
@@ -87,5 +89,6 @@ export function resolveLook(look: Look, twin = false, twinPicks: Partial<Look> =
     necklace: auto('necklace') ? undefined : wornOrNone(val('necklace')),
     fins: auto('fins') ? undefined : wornOrNone(val('fins')),
     twinCrown: twin && !picked('acc'),
+    twinEyes: twin && !picked('eyes'),
   };
 }

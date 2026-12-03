@@ -149,12 +149,12 @@ export function Face(p: { style: number; color: string; skin: string; twin: bool
   const { brows = 'soft', cheeks = 'blush', mouth = 'smile', lip = '#D0587A', ...eye } = p;
   return (
     <>
-      <Brows kind={p.twin ? 'angry' : brows} />
+      <Brows kind={brows} />
       <Eye cx={76} cy={106} right={false} {...eye} />
       <Eye cx={124} cy={106} right {...eye} />
-      <Cheeks kind={p.twin ? 'none' : cheeks} twin={p.twin} />
+      <Cheeks kind={cheeks} twin={p.twin} />
       <path d="M98 120 q2 2.5 4 0" {...LASH} strokeWidth="2" strokeOpacity=".5" />
-      <Mouth kind={p.twin ? 'smirk' : mouth} lip={lip} sleeping={p.sleeping} />
+      <Mouth kind={mouth} lip={lip} sleeping={p.sleeping} />
     </>
   );
 }
