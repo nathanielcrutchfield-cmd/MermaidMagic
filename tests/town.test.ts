@@ -137,3 +137,12 @@ describe('saving rooms', () => {
     expect(T.finishAll(s, R)).toBe(s);
   });
 });
+
+describe('room layout changes', () => {
+  it('the layout key changes when shelves or start positions move', () => {
+    const k = T.layoutKey(R);
+    expect(T.layoutKey(R)).toBe(k);
+    const moved = { ...R, start: { ...R.start, items: R.start.items.map((i, n) => (n === 0 ? { ...i, y: i.y + 50 } : i)) } };
+    expect(T.layoutKey(moved)).not.toBe(k);
+  });
+});

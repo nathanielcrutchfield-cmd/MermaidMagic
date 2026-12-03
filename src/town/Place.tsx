@@ -39,10 +39,12 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   // Rooms are saved on the device, so they're as she left them after reopening the app.
   const [scene, setSceneRaw] = useState<T.SceneState>(() => {
     const saved = useTown.getState().scenes[place.id];
-    return saved ? T.finishAll({ ...saved, mermaid: { ...saved.mermaid, holding: saved.mermaid.holding } }, rules) : T.initialScene(rules);
+    const key = T.layoutKey(rules);
+    // A room saved before its layout changed starts fresh, so things sit on the new shelves.
+    return saved && saved.layout === key ? T.finishAll(saved, rules) : { ...T.initialScene(rules), layout: key };
   });
   const sceneRef = useRef(scene);
-  const setScene = (s: T.SceneState) => { sceneRef.current = s; useTown.getState().saveScene(place.id, s); setSceneRaw(s); };
+  const setScene = (s0: T.SceneState) => { const s = { ...s0, layout: T.layoutKey(rules) }; sceneRef.current = s; useTown.getState().saveScene(place.id, s); setSceneRaw(s); };
   const [drag, setDrag] = useState<Drag | null>(null);
   const [cooking, setCooking] = useState<string[]>([]);
   const [bubble, setBubble] = useState<string | null>(null);

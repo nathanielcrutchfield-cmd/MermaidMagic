@@ -9,6 +9,8 @@ export type SceneState = {
   items: Item[]; mermaid: MermaidState; nextId: number;
   /** What's inside machines that take several things (the smoothie maker). */
   pots?: Record<string, string[]>;
+  /** layoutKey() of the room this was saved in. */
+  layout?: string;
 };
 
 export type Station = Rect & { id: string; kind: string; slot: Pt; /** Takes several ingredients, then you tap it (blender). */ multi?: { max: number; makes: string; out: Pt; say: string } };
@@ -285,4 +287,17 @@ export function eatItem(s: SceneState, rules: PlaceRules, id: string): { state: 
   if (!item || !(item.kind in rules.eat) || item.station) return { state: s, ate: false };
   const after = rules.eat[item.kind];
   return { state: after === null ? remove(s, id) : update(s, id, { kind: after, contents: undefined }), ate: true };
+}
+
+/** A fingerprint of a room's layout. Saved rooms from a different layout are reset (shelves may have moved). */
+export function layoutKey(rules: PlaceRules): string {
+  const parts = [
+    rules.start.mermaid.x, rules.start.mermaid.y,
+    ...rules.start.items.flatMap((i) => [i.kind, i.x, i.y]),
+    ...rules.surfaces.flatMap((sf) => [sf.x1, sf.x2, sf.y]),
+    ...rules.stations.flatMap((st) => [st.id, st.x, st.y]),
+  ].join('|');
+  let h = 0;
+  for (let i = 0; i < parts.length; i++) h = (h * 31 + parts.charCodeAt(i)) | 0;
+  return String(h >>> 0);
 }
