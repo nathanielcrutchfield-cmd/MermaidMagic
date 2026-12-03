@@ -1,4 +1,4 @@
-import { SHINE, ol } from '../style';
+import { OUT, SHINE, ol } from '../style';
 
 // Hair is two layers: behind the head and in front (bangs).
 // Style index: 0 Long, 1 Curly, 2 Pigtails, 3 Bob, 4 Space Buns, 5 Mega Waves, 6 Ponytail, 7 Braids.
@@ -81,6 +81,7 @@ export function HairBack({ style, fill }: { style: number; fill: string }) {
       return (
         <>
           <path d={LONG} fill={fill} {...ol} />
+          <path d="M48 120 C46 150 48 176 54 196 M70 150 C70 172 72 188 76 204 M152 120 C154 150 152 176 146 196 M130 150 C130 172 128 188 124 204" fill="none" stroke={OUT} strokeOpacity=".2" strokeWidth="1.8" strokeLinecap="round" />
           <path d="M30 140 C30 160 34 176 40 190 M170 140 C170 160 166 176 160 190" {...SHINE} strokeWidth="5" />
         </>
       );
@@ -125,6 +126,8 @@ export function HairFront({ style, fill, sheen }: { style: number; fill: string;
       ))}
       <path d={d} fill={fill} {...ol} />
       {sheen && <path d={d} fill={sheen} />}
+      {/* layered strands */}
+      <path d="M76 44 C72 58 70 72 72 86 M100 40 C100 54 100 64 100 76 M124 44 C128 58 130 72 128 84 M58 70 C54 82 50 94 48 102 M142 70 C146 82 150 94 152 102" fill="none" stroke={OUT} strokeOpacity=".22" strokeWidth="1.6" strokeLinecap="round" />
       <Shine big={style === 3} />
     </>
   );

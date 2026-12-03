@@ -1,3 +1,4 @@
+import { star } from '../geometry';
 import { MIRROR, OUT, SHADE, SHINE, ol } from '../style';
 
 // Tail style index: 0 Classic, 1 Flowy, 2 Butterfly, 3 Double Fins.
@@ -5,7 +6,7 @@ const BODY = 'M78 200 C72 236 84 268 97 292 L103 292 C116 268 128 236 122 200 Z'
 const BODY_SHADE = 'M104 204 C120 206 124 236 112 268 C108 278 104 286 103 290 C110 266 116 238 104 204 Z';
 // Two round, glossy lobes (the chibi "bubble" fin).
 const FIN = 'M100 286 C80 278 50 286 48 306 C46 324 70 328 86 316 C94 310 98 302 100 296 C102 302 106 310 114 316 C130 328 154 324 152 306 C150 286 120 278 100 286 Z';
-const FIN_GLOSS = <><path d="M60 296 C66 290 76 288 84 290" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" /><path d="M116 290 C124 288 134 290 140 296" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" /></>;
+const FIN_GLOSS = <><path d="M54 308 C56 322 74 324 86 314 M146 308 C144 322 126 324 114 314" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".55" /><path d="M60 296 C66 290 76 288 84 290" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" /><path d="M116 290 C124 288 134 290 140 296" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" /></>;
 const FLOWY = 'M100 284 C78 290 50 306 34 330 C52 322 68 324 82 316 C88 326 96 326 100 314 C104 326 112 326 118 316 C132 324 148 322 166 330 C150 306 122 290 100 284 Z';
 
 function Fin({ style, fill }: { style: number; fill: string }) {
@@ -41,9 +42,15 @@ export function Tail({ style, fill, uid, shimmer }: { style: number; fill: strin
       <path d={BODY_SHADE} {...SHADE} />
       {shimmer && <path d={BODY} fill={`url(#sh${uid})`} />}
       <path d="M86 216 C84 236 88 256 94 272" {...SHINE} strokeWidth="3.5" />
+      {/* glitter: tiny sparkles scattered over the scales */}
+      {GLITTER.map(([x, y, r], i) => <circle key={i} className="glint" style={{ animationDelay: `${i * 0.35}s` }} cx={x} cy={y} r={r} fill="#fff" />)}
+      <path d={star(108, 232, 3.4, 1.2)} fill="#fff" opacity=".9" />
+      <path d={star(92, 258, 2.6, 1)} fill="#fff" opacity=".8" />
     </>
   );
 }
+
+const GLITTER: [number, number, number][] = [[90, 214, 1.4], [112, 220, 1.1], [98, 238, 1.3], [116, 248, 1], [88, 236, 0.9], [106, 266, 1.2], [96, 280, 1], [110, 204, 1]];
 
 /** White sash covering the join between body and tail (drawn above the torso). */
 export const Sash = () => (

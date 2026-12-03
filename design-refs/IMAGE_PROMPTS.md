@@ -60,3 +60,8 @@ transparent background, nothing else, square image." Shop characters: also ask f
 Pets, "swimming, facing RIGHT": clownfish, crab, sea turtle, pufferfish, octopus, pink axolotl, dolphin, grey shark (twin)
 Town swimmers, facing RIGHT: blue tang, butterflyfish, angelfish, goldfish, jellyfish, seahorse, manta ray, turtle bus
 NOT painted: her mermaid, twin, family (they change with Dress Up) — upgraded in code instead.
+
+# Pearl and Coral (with a happy open-mouth "thank you" copy each)
+Pearl: warm brown skin, lilac space buns + pink flower clip, sparkly green eyes, rose-pink shell top and long flowing rose tail.
+Coral: peach skin, sky-blue pigtails + pink bow, happy closed eyes, apricot shell top and two-lobe apricot tail.
+Both: floating upright, hands together, facing forward, full body, transparent background, square.

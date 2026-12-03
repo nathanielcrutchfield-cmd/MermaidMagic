@@ -492,3 +492,6 @@ body.painted .chore{background:rgba(255,255,255,.93)}
 .tailLayer [stroke="#4a2a45"]{stroke:var(--tail-edge)}
 .topLayer [stroke="#4a2a45"]{stroke:var(--top-edge)}
 .skinLayer [stroke="#4a2a45"]{stroke:var(--skin-edge)}
+.glint{animation:glint 2.4s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.glint{animation:none}}

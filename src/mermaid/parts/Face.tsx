@@ -29,7 +29,7 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
   if (!twin && (style === 2 || (style === 5 && right))) return <ClosedEye cx={cx} cy={cy} s={s} />;
   const big = style === 3 || style === 6;
   const iris = `ir${color.replace(/[^a-z0-9]/gi, '')}`;
-  const rx = big ? 15 : 13.5, ry = big ? 18 : 16, ir = big ? 12.5 : 11;
+  const rx = big ? 17 : 15.5, ry = big ? 20.5 : 18.5, ir = big ? 14.5 : 13;
   return (
     <>
       {/* gem eye: deep at the top, glowing at the bottom, like Nate's paintings */}
@@ -77,6 +77,9 @@ function Eye({ cx, cy, right, style, color, skin, twin, sleeping }: EyeProps) {
         <>
           <path d={`M${cx - rx - 1} ${cy - 2} C${cx - rx + 2} ${cy - ry - 2} ${cx + rx - 2} ${cy - ry - 2} ${cx + rx + 1} ${cy - 4}`} {...LASH} strokeWidth="3.8" />
           <path d={`M${cx + s * (rx - 1)} ${cy - 8} l${s * 6} -5 M${cx + s * (rx + 1)} ${cy - 3} l${s * 6} -2`} {...LASH} strokeWidth="2.4" />
+          {/* soft lower lashes */}
+          <path d={`M${cx - rx * 0.55} ${cy + ry - 1} Q${cx} ${cy + ry + 2.5} ${cx + rx * 0.55} ${cy + ry - 1}`} fill="none" stroke={OUT} strokeWidth="1.4" strokeOpacity=".35" strokeLinecap="round" />
+          <path d={`M${cx + s * rx * 0.75} ${cy + ry - 4} l${s * 3} 2`} stroke={OUT} strokeWidth="1.4" strokeOpacity=".45" strokeLinecap="round" />
           {style === 4 && <path d={`M${cx + s * (rx - 5)} ${cy - 13} l${s * 5} -8 M${cx} ${cy - ry - 1} l${s * 1} -8 M${cx - s * 6} ${cy - ry} l${-s * 2} -7`} {...LASH} strokeWidth="2.4" />}
         </>
       )}
@@ -112,7 +115,12 @@ function Cheeks({ kind, twin }: { kind: string; twin: boolean }) {
     );
     case 'hearts': return <>{pts.map(([x, y]) => <Heart key={x} x={x} y={y} r={6} />)}</>;
     case 'stars': return <>{pts.map(([x, y]) => <path key={x} d={star(x, y, 7, 3)} fill="#ffd84d" stroke={OUT} strokeWidth="1" />)}</>;
-    default: return <>{pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="13" ry="8" fill="#ff8fab" opacity=".42" />)}</>;
+    default: return (
+      <>
+        {pts.map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="13" ry="8" fill="#ff8fab" opacity=".42" />)}
+        {pts.map(([x, y]) => <g key={`d${x}`}><circle cx={x - 4} cy={y - 1} r="1.3" fill="#fff" opacity=".85" /><circle cx={x + 1} cy={y - 2.5} r="1" fill="#fff" opacity=".75" /></g>)}
+      </>
+    );
   }
 }
 
@@ -153,7 +161,7 @@ export function Face(p: { style: number; color: string; skin: string; twin: bool
       <Eye cx={76} cy={106} right={false} {...eye} />
       <Eye cx={124} cy={106} right {...eye} />
       <Cheeks kind={cheeks} twin={p.twin} />
-      <path d="M98 120 q2 2.5 4 0" {...LASH} strokeWidth="2" strokeOpacity=".5" />
+      <ellipse cx="100" cy="121" rx="1.8" ry="1.3" fill="#c47a7a" opacity=".55" />
       <Mouth kind={mouth} lip={lip} sleeping={p.sleeping} />
     </>
   );
