@@ -25,14 +25,17 @@ const ItemArtInner = ({ kind }: { kind: string }) => <foreignObject x="0" y="0" 
 const VIA_WORD: Record<Via, string> = { bowl: 'bowl', plate: 'plate', oven: 'oven', griddle: 'griddle', stove: 'pan', toaster: 'toaster', juicer: 'juicer', coffee: 'coffee machine', blender: 'smoothie maker' };
 const word = (f: Food) => (f.kind === 'smoothie' && f.contents ? 'smoothie' : (ITEM_NAMES[f.kind] ?? f.kind).replace(/^(A|An) /, '').toLowerCase());
 
-function Card({ r }: { r: Recipe }) {
+function Card({ r, onFind }: { r: Recipe; onFind?: (kind: string) => void }) {
   const sentence = `${r.inputs.map(word).join(' plus ')}${r.via.length ? `, in the ${r.via.map((v) => VIA_WORD[v]).join(' then the ')},` : ''} makes ${word(r.out)}!`;
   return (
     <button className="recipe" onClick={() => say(sentence[0].toUpperCase() + sentence.slice(1))}>
       {r.inputs.map((f, i) => (
         <span key={i} className="rStep">
           {i > 0 && <b className="rSign">+</b>}
-          <span className="rFood"><ItemArt kind={f.kind} contents={f.contents} /><span>{word(f)}</span></span>
+          <span className="rFood rFind" role="button" aria-label={`Where is the ${word(f)}?`}
+            onClick={(e) => { if (!onFind) return; e.stopPropagation(); onFind(f.kind); }}>
+            <ItemArt kind={f.kind} contents={f.contents} /><span>{word(f)}</span>{onFind && <i className="rPin">🔍</i>}
+          </span>
         </span>
       ))}
       {r.via.map((v) => (
@@ -47,7 +50,7 @@ function Card({ r }: { r: Recipe }) {
   );
 }
 
-export function Cookbook({ place, onClose }: { place: PlaceDef; onClose: () => void }) {
+export function Cookbook({ place, onClose, onFind }: { place: PlaceDef; onClose: () => void; onFind?: (kind: string) => void }) {
   const recipes = cookbook(place);
   return (
     <div className="cookbookBack" onClick={onClose}>
@@ -56,8 +59,8 @@ export function Cookbook({ place, onClose }: { place: PlaceDef; onClose: () => v
           <h2>📖 {place.name} Cookbook</h2>
           <button className="cbClose" onClick={onClose} aria-label="Close the cookbook">✕</button>
         </div>
-        <p className="cbHint">Tap a recipe to read it!</p>
-        <div className="cbList">{recipes.map((r, i) => <Card key={i} r={r} />)}</div>
+        <p className="cbHint">Tap a recipe to read it. Tap 🔍 on a food to see where it is!</p>
+        <div className="cbList">{recipes.map((r, i) => <Card key={i} r={r} onFind={onFind} />)}</div>
       </div>
     </div>
   );

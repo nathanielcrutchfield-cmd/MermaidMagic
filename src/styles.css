@@ -495,3 +495,17 @@ body.painted .chore{background:rgba(255,255,255,.93)}
 .glint{animation:glint 2.4s ease-in-out infinite}
 @keyframes glint{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.glint{animation:none}}
+/* rooms: whole room always visible, soft blurred painting in any spare space */
+.roomBlur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.1);opacity:.9}
+.scroller.fitRoom{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.findSpot{position:absolute;z-index:4985;pointer-events:none;border-radius:28px;border:6px solid #ffe27a;box-shadow:0 0 0 6px rgba(255,255,255,.7),0 0 40px 14px rgba(255,226,122,.75);animation:findSpot 1s ease-in-out 4}
+@keyframes findSpot{50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,255,255,.5),0 0 60px 24px rgba(255,226,122,.9)}}
+.rFind{position:relative;cursor:pointer;border-radius:16px}
+.rFind:active{background:#fff6c2}
+.rPin{position:absolute;right:2px;top:-4px;font-style:normal;font-size:18px}
+@media(prefers-reduced-motion:reduce){.findSpot{animation:none}}
+.rotateHint{display:none}
+@media (orientation:portrait) and (min-width:600px){
+  .rotateHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 110px);transform:translateX(-50%);z-index:16;background:rgba(255,255,255,.92);border:3px solid var(--edge);border-radius:999px;padding:6px 20px;font-size:20px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:var(--puff)}
+  .rotateHint span{font-size:28px}
+}

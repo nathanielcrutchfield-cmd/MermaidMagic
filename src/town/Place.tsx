@@ -34,7 +34,7 @@ const SOUND = { pop: 1, grab: 1, trash: 2, magic: 3 } as const;
 export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }) {
   const art = SCENE_ART[place.id];
   const rules = place.rules;
-  const k = useStageScale(W, H);
+  const k = useStageScale(W, H, 'fit');
   const stageRef = useRef<HTMLDivElement>(null);
   // Rooms are saved on the device, so they're as she left them after reopening the app.
   const [scene, setSceneRaw] = useState<T.SceneState>(() => {
@@ -68,6 +68,27 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
   const [eatAnim, setEatAnim] = useState<{ kind: string; contents?: string[]; drink: boolean; n: number } | null>(null);
   const [chomp, setChomp] = useState(false);
   const [book, setBook] = useState(false);
+  /** Glowing ring showing where something is (from the cookbook). */
+  const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number; n: number } | null>(null);
+  function findThing(kind: string) {
+    const name = (ITEM_NAMES[kind] ?? kind).replace(/^(A|An) /, '').toLowerCase();
+    const show = (x: number, y: number, w: number, h: number, where: string) => {
+      setSpot({ x, y, w, h, n: Date.now() }); chime(2); say(`The ${name} ${where}`);
+      setTimeout(() => setSpot((sp) => (sp && Date.now() - sp.n >= 3900 ? null : sp)), 4000);
+    };
+    const it = sceneRef.current.items.find((i) => i.kind === kind && i.id !== sceneRef.current.mermaid.holding);
+    if (it) return show(it.x - 60, it.y - 60, 120, 120, 'is right here!');
+    const d = rules.dispensers.find((x) => x.spawns === kind);
+    if (d) return show(d.x - 10, d.y - 10, d.w + 20, d.h + 20, 'is here. Tap it!');
+    const c = (place.cabinets ?? []).find((x) => x.shelves.flat().some((i) => i.kind === kind));
+    if (c) return show(c.x - 10, c.y - 10, c.w + 20, c.h + 20, `is in the ${c.name}. Tap it to open!`);
+    const made = rules.recipes.find((r) => r.makes === kind && r.station);
+    const st = made && rules.stations.find((x) => x.kind === made.station);
+    if (st) return show(st.x - 10, st.y - 10, st.w + 20, st.h + 20, `is made here!`);
+    const bl = kind === 'smoothie' && rules.stations.find((x) => x.multi);
+    if (bl) return show(bl.x - 10, bl.y - 10, bl.w + 20, bl.h + 20, 'is made in the smoothie maker!');
+    say(`Look in the cookbook to see how to make the ${name}!`);
+  }
   // Order tickets (places with orders, e.g. the Diner).
   const ticketKind = useTown((t) => t.tickets[place.id]);
   const order = place.orders?.find((o) => o.kind === ticketKind);
@@ -316,8 +337,9 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
 
   return (
     <div className="townRoot" style={{ background: art.bg }} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-      <div className="scroller">
-        <div style={{ width: W * k, height: H * k, position: 'relative' }}>
+      {art.photo && <div className="roomBlur" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}scenes/${art.photo})` }} />}
+      <div className="scroller fitRoom">
+        <div style={{ width: W * k, height: H * k, position: 'relative', flex: 'none' }}>
           <div className="tstage" ref={stageRef} style={{ width: W, height: H, transform: `scale(${k})` }}>
             {art.photo && <img className="roomPhoto" src={`${import.meta.env.BASE_URL}scenes/${art.photo}`} alt="" draggable={false} />}
             <div className="layer"><art.Back /></div>
@@ -410,14 +432,16 @@ export function Place({ place, onExit }: { place: PlaceDef; onExit: () => void }
 
             {art.Over && <div className="layer" style={{ zIndex: 5000 }}><art.Over /></div>}
             {splash > 0 && pit && <Splash key={splash} x={pit.x + pit.w / 2} y={pit.y + 250} />}
+            {spot && <div key={spot.n} className="findSpot" style={{ left: spot.x, top: spot.y, width: spot.w, height: spot.h }} />}
             {fx && <FxBurst key={fx.n} x={fx.x} y={fx.y} kind={fx.kind} />}
             {bubble && <div className="speechBubble" style={{ left: clamp(place.npc.x + place.npc.w * 0.5, 260, 1340), top: Math.max(place.npc.y - 20, 150) }}>{bubble}</div>}
           </div>
         </div>
       </div>
       <button className="backBtn" onClick={onExit} aria-label="Back to town">⬅</button>
+      <div className="rotateHint" aria-hidden="true"><span>📱↻</span> Turn sideways for a bigger room!</div>
       {hasCookbook(place) && <button className="bookBtn" onClick={() => { setBook(true); chime(2); say('The cookbook! Let us make something yummy!'); }} aria-label="Cookbook">📖</button>}
-      {book && <Cookbook place={place} onClose={() => setBook(false)} />}
+      {book && <Cookbook place={place} onClose={() => setBook(false)} onFind={(kind) => { setBook(false); findThing(kind); }} />}
       {tried.length > 0 && (
         <div className="keepBar">
           <button className="keepBtn" onClick={keep}>💖 Keep it{cost ? ` · ${cost} 🐚` : ''}</button>
